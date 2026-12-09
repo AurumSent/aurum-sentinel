@@ -26,8 +26,8 @@ This is a Python paper simulation on end-of-hour market prices, not a broker acc
 - `ea/backups/vX.0/` — a backup of each major version.
 
 Latest version: **v5.1** (9 Dec 2026) — compiled-in licence (master key
-`230694` works on any account; any other account number binds the EA to
-that account; expiry date; activation warning).
+works on any account; any other account number binds the EA to that
+account; expiry date; activation warning).
 
 > **DO NOT INSTALL YET.** No certified strategy exists. The package is kept
 > install-ready so it can be used the moment a strategy is certified and the

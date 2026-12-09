@@ -15,8 +15,8 @@ https://AurumSent.github.io/aurum-sentinel/ (Version history tab).
 
 ## Versions
 
-- **V5.1** (9 Dec 2026) — compiled-in licence: master key `230694` works on
-  any account; any other account number binds the EA to that account;
+- **V5.1** (9 Dec 2026) — compiled-in licence: master key works on any
+  account; any other account number binds the EA to that account;
   expiry date; "Please activate the EA by contacting the admin." warning.
 - **V5.0** (6 Dec 2026) — growth profile, AI confirm/veto on every setup,
   signed risk policy, persistent risk state. Backup in `backups/v5.0/`.

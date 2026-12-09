@@ -57,9 +57,18 @@ Allow WebRequest for listed URL**, and add the provider hosts
 ## 4. Licence — account binding and expiry
 
 The EA is licensed to **one MT5 account** (your account number) until an
-expiry date, both set by the admin when your copy is compiled.
+expiry date, both set by the admin when your copy is compiled. The licence
+lines at the top of the source file look like this:
 
-- The master key `230694` works on any account — that is the admin's copy.
+```
+Account Number : "xxxxxxxx"
+Date of expiry : ""
+```
+
+The admin replaces `"xxxxxxxx"` with your account number (and sets an
+expiry date, or leaves it empty) before compiling your copy.
+
+- The admin's master key works on any account — that is the admin's copy.
 - Your copy only trades on **your** account. On any other account the EA
   shows: **"Please activate the EA by contacting the admin."**
   and it opens **no new trades**. Existing positions keep running to their
@@ -94,8 +103,8 @@ expiry date, both set by the admin when your copy is compiled.
 
 ## 7. Versions
 
-- **V5.1** (9 Dec 2026) — compiled-in licence (master key 230694, account
-  binding, expiry date, activation warning).
+- **V5.1** (9 Dec 2026) — compiled-in licence (master key works on any
+  account, account binding, expiry date, activation warning).
 - **V5.0** (6 Dec 2026) — growth profile, AI confirm/veto on every setup,
   signed risk policy, persistent risk state.
 - **V4.0** (5 Dec 2026) — "Fund Floor": institutional-grade risk engine.
