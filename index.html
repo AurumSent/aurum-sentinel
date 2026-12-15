@@ -112,6 +112,7 @@ html[data-theme="dark"]{--paper:#14120e;--surface:#201c15;--ink:#f4edde;--muted:
 <div class="wrap">
 <div id="live-note" class="ok" style="display:block">Loading latest record…</div>
 <div class="kpis" id="kpis"><p class="note">Loading…</p></div>
+<div class="panel" id="live-panel" style="display:none"><h3>Live mark</h3><div class="recon" id="live-mark"></div><div class="note" id="live-mark-note"></div></div>
 <div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
 <div class="tabs" id="tabs">
 <button data-tab="overview" class="active">Overview</button>
@@ -190,6 +191,13 @@ function render(d){lastData=d;
     ["Win rate",k.win_rate.toFixed(1)+"%",k.wins+" wins · "+k.losses+" losses closed",""]
   ];
   $("kpis").innerHTML=kpi.map(x=>'<div class="kpi"><div class="l">'+x[0]+'</div><div class="v '+x[3]+'">'+x[1]+'</div><div class="s">'+x[2]+'</div></div>').join("");
+  const lv=d.live;
+  if(lv&&lv.positions&&lv.positions.length){
+    const lbl=String(lv.marked_label||"").replace(/\s*Riyadh\s*$/,"")+" Saudi Time";
+    $("live-panel").style.display="block";
+    $("live-mark").innerHTML="Live mark <b>"+esc(lbl)+"</b> — floating <b class=\""+cls(lv.floating)+"\">"+signed(lv.floating)+"</b>, equity <b>"+money(lv.equity)+"</b>";
+    $("live-mark-note").textContent=lv.positions.map(p=>p.symbol+" "+price(p.symbol,p.price)+" ("+signed(p.floating)+")").join(" · ")+" — display only; official desk record above is marked hourly and desk decisions remain hourly. Press Refresh with PIN for a new live mark.";
+  }else{$("live-panel").style.display="none";}
   $("recon").innerHTML=money(r.start)+" "+(r.gross<0?"− ":" + ")+money(Math.abs(r.gross))+" gross − "+money(r.slippage)+" slippage = <b>"+money(r.balance)+"</b> balance + "+money(r.floating)+" floating = <b>"+money(r.equity)+"</b> equity";
   $("costline").textContent="Costs under the FBS-realistic model: entry spread "+money(c.entry_spread)+" · exit spread "+money(c.exit_spread)+" · slippage "+money(c.slippage)+" (closed "+money(c.slippage_closed)+" + open "+money(c.slippage_open)+") · all-in "+money(c.all_in);
   $("recon-note").textContent=r.gross_note;
