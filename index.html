@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aurum Sentinel — Track Record</title>
 <meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="page-build" content="2026-12-15.2">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#f8f3e8;--surface:#fffdf7;--ink:#17130c;--muted:#4d4433;--gold:#6b500d;--gold-soft:#86661a;--rule:#c3b495;--rule-soft:#d9cdb2;--pos:#2c5a3c;--neg:#8a2c1e;--chart-grid:#d9cdb2;--chart-axis:#4d4433;--chart-start:#4a6b45;--chart-balance:#8a7c5f;--chart-equity:#6b500d;--chart-fill:#86661a;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -69,7 +72,7 @@ h1{font-family:var(--serif);font-size:38px;font-weight:400;letter-spacing:.01em;
 .tab.active{display:block}
 .tab h2{font-family:var(--serif);font-size:21px;font-weight:400;margin-bottom:4px}
 .tab .hint{font-size:12.5px;color:var(--muted);margin-bottom:16px;font-style:italic}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
+ .tab{overflow-x:auto}table{width:100%;min-width:640px;border-collapse:collapse;font-size:13.5px}
 th{text-align:left;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);padding:8px;border-bottom:1px solid var(--ink)}
 td{padding:9px 8px;border-bottom:1px solid var(--rule-soft)}
 .num{text-align:right}
@@ -97,7 +100,7 @@ html[data-theme="dark"]{--paper:#14120e;--surface:#201c15;--ink:#f4edde;--muted:
 <div class="updated-pill" id="updated-pill"><span class="dot"></span><span id="updated-text">Loading latest record…</span></div>
 <button class="refresh-btn" id="refresh-btn" type="button"><span class="spin">↻</span><span id="refresh-label">Refresh</span></button>
 <div class="checked-line" id="checked-line" aria-live="polite"></div>
-<div class="sub" id="disclaimer">Simulated on end-of-hour market prices — not a broker account and no real funds are traded</div>
+<div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark on Refresh is display only. Not a broker account, no real funds traded.</div>
 <div class="meta" id="meta-line">Loading latest record…</div>
 </div></header>
 <div class="pin-overlay" id="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-title">
@@ -111,8 +114,8 @@ html[data-theme="dark"]{--paper:#14120e;--surface:#201c15;--ink:#f4edde;--muted:
 </div>
 <div class="wrap">
 <div id="live-note" class="ok" style="display:block">Loading latest record…</div>
-<div class="kpis" id="kpis"><p class="note">Loading…</p></div>
 <div class="panel" id="live-panel" style="display:none"><h3>Live mark</h3><div class="recon" id="live-mark"></div><div class="note" id="live-mark-note"></div></div>
+<div class="kpis" id="kpis"><p class="note">Loading…</p></div>
 <div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
 <div class="tabs" id="tabs">
 <button data-tab="overview" class="active">Overview</button>
@@ -167,7 +170,7 @@ html[data-theme="dark"]{--paper:#14120e;--surface:#201c15;--ink:#f4edde;--muted:
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-15.2 · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -176,19 +179,20 @@ function signed(n,dec){if(n===null||n===undefined)return "—";const d=(dec===un
 function cls(n){return n>0?"pos":(n<0?"neg":"")}
 function price(sym,n){if(n===null||n===undefined)return "—";const d=sym==="XAUUSD"?2:(String(sym).endsWith("JPY")?3:5);return Number(n).toFixed(d)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function saudiFromUtc(t){const d=new Date(String(t).replace(" UTC","Z").replace(" ","T"));return isNaN(d)?t:saudiLabel(d)}
 function updLabel(m){if(m&&m.updated_label)return String(m.updated_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time";if(m&&m.updated_at)return m.updated_at;return "—"}
 function render(d){lastData=d;
   const m=d.meta,k=d.kpis,r=d.reconciliation,c=d.costs;
-  $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · Last updated <b>"+esc(updLabel(m))+"</b> · "+esc(m.refresh);
-  $("updated-text").textContent="Data updated "+updLabel(m);
-  $("disclaimer").textContent=m.disclaimer;
+  $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · "+esc(m.refresh);
+  $("updated-text").textContent="Desk cycle "+updLabel(m)+(m.published_label?" · Published "+String(m.published_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":"");
+  $("disclaimer").textContent="Demo simulation — desk decisions hourly; live mark on Refresh is display only. Not a broker account, no real funds traded.";
   const kpi=[
     ["Balance",money(k.balance),"after closed trades & costs",""],
     ["Equity",money(k.equity),"incl. open positions",""],
     ["Floating P/L",signed(k.floating),d.open.length+" open position"+(d.open.length===1?"":"s"),cls(k.floating)],
-    ["Net return",(k.net_balance_pct>=0?"+":"−")+Math.abs(k.net_balance_pct).toFixed(2)+"%",money(k.net_balance)+" on balance",cls(k.net_balance)],
-    ["Max drawdown",k.max_dd_pct.toFixed(2)+"%","trough "+money(k.dd_trough)+" · "+esc(k.dd_trough_time),""],
-    ["Win rate",k.win_rate.toFixed(1)+"%",k.wins+" wins · "+k.losses+" losses closed",""]
+    ["Net return (equity)",(k.net_equity_pct>=0?"+":"−")+Math.abs(k.net_equity_pct).toFixed(2)+"%",signed(k.net_equity)+" on equity · "+(k.net_balance_pct>=0?"+":"−")+Math.abs(k.net_balance_pct).toFixed(2)+"% balance",cls(k.net_equity)],
+    ["Max drawdown",k.max_dd_pct.toFixed(2)+"%","trough "+money(k.dd_trough)+" · "+esc(saudiFromUtc(k.dd_trough_time)),""],
+    ["Win rate",k.win_rate.toFixed(1)+"%",k.wins+" wins · "+k.losses+" losses (gross)",""]
   ];
   $("kpis").innerHTML=kpi.map(x=>'<div class="kpi"><div class="l">'+x[0]+'</div><div class="v '+x[3]+'">'+x[1]+'</div><div class="s">'+x[2]+'</div></div>').join("");
   const lv=d.live;
@@ -245,7 +249,7 @@ function drawChart(pts){
   let grid="";
   [0.25,0.5,0.75].forEach(f=>{const v=mn+(mx-mn)*f;grid+='<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="'+cGrid+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">$'+Math.round(v).toLocaleString()+'</text>'});
   const startY=Y(10000);
-  const dots=pts.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.equity)+'" r="3" fill="'+cEq+'"><title>'+esc(p.time)+" — equity "+money(p.equity)+" · "+esc(p.label)+'</title></circle>').join("");
+  const dots=pts.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.equity)+'" r="3" fill="'+cEq+'"><title>'+esc(saudiFromUtc(p.time))+" — equity "+money(p.equity)+" · "+esc(p.label)+'</title></circle>').join("");
   const first=pts[0],last=pts[pts.length-1];
   const area=line("equity")+" L"+X(pts.length-1).toFixed(1)+","+(H-PB)+" L"+X(0).toFixed(1)+","+(H-PB)+" Z";
   $("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Equity curve from '+money(first.equity)+' to '+money(last.equity)+'">'
@@ -257,8 +261,8 @@ function drawChart(pts){
     +'<path d="'+line("balance")+'" fill="none" stroke="'+cBal+'" stroke-width="1.2"/>'
     +'<path d="'+line("equity")+'" fill="none" stroke="'+cEq+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
     +dots
-    +'<text x="'+PL+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'">'+esc(first.time)+'</text>'
-    +'<text x="'+(W-PR)+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">'+esc(last.time)+'</text>'
+    +'<text x="'+PL+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'">'+esc(saudiFromUtc(first.time))+'</text>'
+    +'<text x="'+(W-PR)+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">'+esc(saudiFromUtc(last.time))+'</text>'
     +'</svg><div class="note">Gold line: equity. Muted line: balance. Dashed line: $10,000 start. Hover a dot for the mark.</div>';
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
@@ -279,7 +283,7 @@ function loadFile(){
 function showLive(d,msg){
   render(d);
   const n=$("live-note");n.className="ok";n.style.display="block";
-  n.textContent=(msg||"Live data loaded")+" — data updated "+updLabel(d.meta)+". This page refreshes itself from the latest snapshot.";
+  n.textContent=(msg||"Record loaded")+" — desk cycle "+updLabel(d.meta)+(d.live?" · live mark "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":" · no live mark yet — press Refresh with PIN")+".";
 }
 function fetchLatest(){
   return loadLive().catch(()=>loadFile());
@@ -359,12 +363,12 @@ $("pin-go").addEventListener("click",async()=>{
       try{d=await loadLive();}catch(e){continue;}
       const pub=(d.meta&&(d.meta.published_at||d.meta.updated_at))||"";
       if(pub&&pub!==prevPub){fresh=true;break;}
-      if(!sent)break;
+      /* throttled insert: still poll for in-flight update */
     }
     if(!d)d=await fetchLatest();
     const checkedAt=new Date();
     try{localStorage.setItem("aurum-last-checked",checkedAt.toISOString());}catch(e){}
-    showLive(d,fresh?"Updated ✓ Current P&L loaded":"Checked ✓ Record is current");
+    showLive(d,fresh?"Updated ✓ New snapshot + live mark loaded":"Checked ✓ No newer snapshot yet");
     if(sent&&!fresh){
       note.textContent="Request sent, but no newer snapshot arrived within 90 seconds — showing latest record (data updated "+updLabel(d.meta)+"). Automatic updates continue; please try Refresh again in a minute.";
     }
