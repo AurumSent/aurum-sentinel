@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-15.7">
+<meta name="page-build" content="2026-12-15.8">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#F3EADB;--surface:#FFF9EE;--ink:#1E3329;--muted:#43564A;--forest:#2D493B;--forest2:#22392E;--gold:#2D493B;--gold-soft:#5A7A68;--coral:#FF7F50;--coral-ink:#A63E1F;--rule:#C4CDB9;--rule-soft:#E2DCC8;--pos:#1F6B3E;--neg:#A63A22;--chart-grid:#DDD6C2;--chart-axis:#43564A;--chart-start:#FF7F50;--chart-balance:#8A9A8C;--chart-equity:#2D493B;--chart-fill:#FF7F50;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--shadow:0 18px 40px rgba(45,73,59,.16),0 3px 10px rgba(45,73,59,.10)}
@@ -82,7 +82,7 @@ tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:#F8F0DC}
 .num{text-align:right}
 .buy{color:var(--pos);font-weight:700}.sell{color:var(--neg);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.chart-card{background:var(--surface);border:1px solid var(--rule-soft);border-top:4px solid var(--forest);border-radius:16px;box-shadow:0 10px 24px rgba(45,73,59,.09);padding:18px;margin-bottom:16px}.chart-card h3{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.22em;color:var(--coral-ink);margin-bottom:12px}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.chart-grid{grid-template-columns:1fr}}.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.ctl button{background:var(--surface);border:1.5px solid var(--rule);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.ctl button.active{background:var(--forest);color:#F3EADB;border-color:var(--forest)}.ctl button:hover{border-color:var(--coral)}th.sortable{cursor:pointer}th.sortable:hover{background:var(--forest2)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
 .stat{background:var(--surface);border:1px solid var(--rule-soft);border-left:4px solid var(--forest);border-radius:14px;padding:15px}
 .stat .l{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
 .stat .v{font-family:var(--serif);font-size:20px;margin-top:5px}
@@ -137,11 +137,25 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <div id="open-table"><p class="note">Loading…</p></div><div class="note" id="open-note"></div>
 </section>
 <section class="tab" id="tab-open">
-<h2>Open trades</h2><div class="hint">Positions currently open, marked at the latest hourly bar close.</div>
+<h2>Open trades</h2><div class="hint">Positions currently open — live prices, floating P/L matching the KPI exactly.</div>
 <div id="open-table-2"><p class="note">Loading…</p></div><div class="note" id="open-note-2"></div>
 </section>
 <section class="tab" id="tab-history">
-<h2>Trade history</h2><div class="hint">Every closed trade on the desk, latest first. Net is gross less costs.</div>
+<h2>Trade history</h2><div class="hint">Interactive: hover any chart for values, click a symbol to filter, click table headers to sort, switch views and range. All figures from the trade ledger; all times Saudi Time.</div>
+<div class="stats" id="history-stats"></div>
+<div class="ctl" id="view-ctl" role="group" aria-label="Chart view">
+<button data-view="cum" class="active">Cumulative P/L</button><button data-view="equity">Equity curve</button><button data-view="dd">Drawdown</button><button data-view="daily">Daily P/L</button>
+<span style="flex:1"></span>
+<button data-range="all" class="active">All</button><button data-range="7">Last 7 trades</button><button data-range="14">Last 14</button>
+</div>
+<div class="chart-card"><h3 id="main-chart-title">Cumulative net P/L by trade</h3><div id="main-chart"></div></div>
+<div class="chart-grid">
+<div class="chart-card"><h3>Daily P/L (equity change)</h3><div id="daily-chart"></div></div>
+<div class="chart-card"><h3>Daily drawdown (worst % each day)</h3><div id="daily-dd-chart"></div></div>
+<div class="chart-card"><h3>Net P/L by symbol — click to filter</h3><div id="symbol-chart"></div></div>
+<div class="chart-card"><h3>Wins vs losses · R distribution</h3><div id="wl-chart"></div></div>
+</div>
+<div class="ctl" id="sym-ctl" role="group" aria-label="Symbol filter"></div>
 <div id="history-table"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-daily">
@@ -173,7 +187,7 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-15.7 · All times Saudi Time</div>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-15.8 · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -214,11 +228,14 @@ function render(d){lastData=d;
   $("recon").innerHTML="Start "+money(r.start)+" · closed gross <b class=\""+cls(r.gross)+"\">"+signed(r.gross)+"</b> · slippage −"+money(r.slippage)+" → balance <b>"+money(r.balance)+"</b> · desk hourly floating <b class=\""+cls(r.floating)+"\">"+signed(r.floating)+"</b> → desk hourly equity <b>"+money(r.equity)+"</b>";
   $("costline").textContent="Costs under the FBS-realistic model: entry spread "+money(c.entry_spread)+" · exit spread "+money(c.exit_spread)+" · slippage "+money(c.slippage)+" (closed "+money(c.slippage_closed)+" + open "+money(c.slippage_open)+") · all-in "+money(c.all_in);
   $("recon-note").textContent=r.gross_note;
-  const openHtml=d.open.length?'<table><tr><th>Symbol</th><th>Direction</th><th class="num">Lot</th><th class="num">Entry</th><th class="num">Mark</th><th class="num">Floating P/L</th><th>Opened</th></tr>'+d.open.map(o=>'<tr><td><b>'+o.symbol+'</b></td><td class="'+(o.direction==="buy"?"buy":"sell")+'">'+o.direction+'</td><td class="num">'+o.lot+'</td><td class="num">'+price(o.symbol,o.entry)+'</td><td class="num">'+price(o.symbol,o.mark)+'</td><td class="num '+cls(o.floating)+'">'+signed(o.floating)+'</td><td>'+o.opened+'</td></tr>').join("")+'</table>':'<p>No open positions.</p>';
+  const useLive=!!(lv0&&d.open.every(o=>o.live_floating!==undefined));
+  const openSum=Math.round(d.open.reduce((a,o)=>a+(useLive?o.live_floating:o.floating),0)*100)/100;
+  console.assert(Math.abs(openSum-flNow)<0.02,"open sum != KPI floating",openSum,flNow);
+  const openHtml=d.open.length?'<table><tr><th>Symbol</th><th>Direction</th><th class="num">Lot</th><th class="num">Entry</th><th class="num">'+(useLive?"Live price":"Mark")+'</th><th class="num">Floating P/L ('+basis+')</th><th>Opened</th></tr>'+d.open.map(o=>{const px=useLive?o.live_price:o.mark,fl=useLive?o.live_floating:o.floating;return '<tr><td><b>'+o.symbol+'</b></td><td class="'+(o.direction==="buy"?"buy":"sell")+'">'+o.direction+'</td><td class="num">'+o.lot+'</td><td class="num">'+price(o.symbol,o.entry)+'</td><td class="num">'+price(o.symbol,px)+'</td><td class="num '+cls(fl)+'">'+signed(fl)+'</td><td>'+o.opened+'</td></tr>'}).join("")+'<tr><td colspan="5"><b>Total floating ('+basis+')</b></td><td class="num '+cls(openSum)+'"><b>'+signed(openSum)+'</b></td><td></td></tr></table>':'<p>No open positions.</p>';
   $("open-table").innerHTML=openHtml;$("open-table-2").innerHTML=openHtml;
-  $("open-hint").textContent=d.open.length+" open position"+(d.open.length===1?"":"s")+" · marks at the latest hourly bar close";
+  $("open-hint").textContent=d.open.length+" open position"+(d.open.length===1?"":"s")+" · "+(useLive?"live prices — floating matches KPI exactly":"hourly bar-close marks");
   $("open-note").textContent=d.open_note;$("open-note-2").textContent=d.open_note;
-  $("history-table").innerHTML='<table><tr><th>Symbol</th><th>Direction</th><th>Opened</th><th>Closed</th><th class="num">Lot</th><th class="num">Entry</th><th class="num">Exit</th><th class="num">Gross</th><th class="num">Costs</th><th class="num">Net</th></tr>'+d.closed.slice().reverse().map(t=>'<tr><td><b>'+t.symbol+'</b></td><td class="'+(t.direction==="buy"?"buy":"sell")+'">'+t.direction+'</td><td>'+t.opened+'</td><td>'+t.closed+'</td><td class="num">'+t.lot+'</td><td class="num">'+price(t.symbol,t.entry)+'</td><td class="num">'+price(t.symbol,t.exit)+'</td><td class="num '+cls(t.gross)+'">'+signed(t.gross)+'</td><td class="num">'+money(t.costs)+'</td><td class="num '+cls(t.net)+'"><b>'+signed(t.net)+'</b></td></tr>').join("")+'</table>';
+  renderHistory(d);;
   $("daily-table").innerHTML='<table><tr><th>Date</th><th class="num">Trades</th><th class="num">Gross</th><th class="num">Costs</th><th class="num">Net</th><th class="num">Balance Δ</th><th class="num">Equity Δ</th><th class="num">Balance</th><th class="num">Equity</th></tr>'+d.daily.map(x=>'<tr><td><b>'+x.date+'</b></td><td class="num">'+x.trades+'</td><td class="num '+cls(x.gross)+'">'+signed(x.gross)+'</td><td class="num">'+money(x.costs)+'</td><td class="num '+cls(x.net)+'">'+signed(x.net)+'</td><td class="num '+cls(x.balance_change)+'">'+signed(x.balance_change)+'</td><td class="num '+cls(x.equity_change)+'">'+signed(x.equity_change)+'</td><td class="num">'+money(x.balance)+'</td><td class="num">'+money(x.equity)+'</td></tr>').join("")+'</table>';
   $("daily-note").textContent=d.daily_note;
   $("monthly-table").innerHTML='<table><tr><th>Month</th><th class="num">Trades</th><th class="num">Gross</th><th class="num">Costs</th><th class="num">Net (balance)</th><th class="num">Net (equity)</th></tr>'+d.monthly.map(x=>'<tr><td><b>'+x.month+'</b></td><td class="num">'+x.trades+'</td><td class="num '+cls(x.gross)+'">'+signed(x.gross)+'</td><td class="num">'+money(x.costs)+'</td><td class="num '+cls(x.net_balance)+'">'+signed(x.net_balance)+'</td><td class="num '+cls(x.net_equity)+'">'+signed(x.net_equity)+'</td></tr>').join("")+'</table>';
@@ -243,6 +260,7 @@ function render(d){lastData=d;
   $("method-text").textContent=d.method.text;
   $("footer").textContent=m.footer;
   drawChart(d.chart);
+  drawHistoryCharts(d);
 }
 let lastData=null;
 function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
@@ -274,8 +292,148 @@ function drawChart(pts){
     +'<text x="'+(W-PR)+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">'+esc(saudiFromUtc(last.time))+'</text>'
     +'</svg><div class="note">Gold line: equity. Muted line: balance. Dashed line: $10,000 start. Hover a dot for the mark.</div>';
 }
+
+let histState={sym:"ALL",sort:"closed",dir:-1,view:"cum",range:"all"};
+function barChart(el,items,fmt,clickSym){
+  if(!items.length){el.innerHTML='<p class="note">No data yet.</p>';return;}
+  const W=460,H=190,PL=8,PR=8,PT=18,PB=34,bw=(W-PL-PR)/items.length;
+  const mx=Math.max(...items.map(x=>Math.abs(x.v)),1),zero=PT+(H-PT-PB)/2,sc=(H-PT-PB)/2/mx;
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
+   +'<line x1="'+PL+'" y1="'+zero+'" x2="'+(W-PR)+'" y2="'+zero+'" stroke="'+cssVar("--chart-grid")+'"/>'
+   +items.map((x,i)=>{const h=Math.abs(x.v)*sc,y=x.v>=0?zero-h:zero;return '<rect '+(clickSym?'data-sym="'+x.short+'" style="cursor:pointer" ':'')+'x="'+(PL+i*bw+3)+'" y="'+y+'" width="'+Math.max(bw-6,2)+'" height="'+Math.max(h,1)+'" rx="3" fill="'+(x.v>=0?cssVar("--pos"):cssVar("--coral"))+'"><title>'+esc(x.label)+": "+fmt(x.v)+'</title></rect><text x="'+(PL+i*bw+bw/2)+'" y="'+(H-18)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+esc(x.short)+'</text><text x="'+(PL+i*bw+bw/2)+'" y="'+(x.v>=0?y-4:y+h+12)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+fmt(x.v)+'</text>'}).join("")+'</svg>';
+  if(clickSym)el.querySelectorAll("rect[data-sym]").forEach(r=>r.addEventListener("click",()=>{histState.sym=(histState.sym===r.dataset.sym?"ALL":r.dataset.sym);renderHistory(lastData);syncSymCtl();}));
+}
+function lineChart(el,vals,fmt,color,labels){
+  if(vals.length<2){el.innerHTML='<p class="note">Not enough data yet.</p>';return;}
+  const W=960,H=220,PL=58,PR=14,PT=14,PB=26;
+  let mn=Math.min(...vals,0),mx=Math.max(...vals,0);const pad=(mx-mn)*0.15||1;mn-=pad;mx+=pad;
+  const X=i=>PL+i*(W-PL-PR)/(vals.length-1),Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
+  const path=vals.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
+   +'<line x1="'+PL+'" y1="'+Y(0)+'" x2="'+(W-PR)+'" y2="'+Y(0)+'" stroke="'+cssVar("--chart-start")+'" stroke-dasharray="5 4"/>'
+   +'<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/>'
+   +vals.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+color+'"><title>'+esc(labels&&labels[i]?labels[i]+" — ":"")+fmt(v)+'</title></circle>').join("")
+   +'<text x="'+(PL-6)+'" y="'+(Y(mx-pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mx-pad)+'</text>'
+   +'<text x="'+(PL-6)+'" y="'+(Y(mn+pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mn+pad)+'</text></svg>';
+}
+function drawMainChart(d){
+  const a=d.analytics||{},r=histState.range==="all"?1e9:+histState.range;
+  const titles={cum:"Cumulative net P/L by trade",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L (equity change)"};
+  $("main-chart-title").textContent=titles[histState.view];
+  if(histState.view==="cum"){const v=(a.cum_net||[]).slice(-r);lineChart($("main-chart"),v,x=>signed(x,0),cssVar("--chart-equity"),v.map((_,i)=>"Trade "+( (a.cum_net.length-v.length)+i+1)));}
+  else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)));}
+  else if(histState.view==="dd"){const s=(a.dd_series||[]).slice(-Math.max(r,2));lineChart($("main-chart"),s.map(x=>-x.dd_pct),x=>Math.abs(x).toFixed(1)+"%",cssVar("--coral"),s.map(x=>saudiFromUtc(x.time)));}
+  else barChart($("main-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
+}
+function syncSymCtl(){
+  document.querySelectorAll("#sym-ctl button").forEach(b=>b.classList.toggle("active",b.dataset.sym===histState.sym));
+}
+function renderHistory(d){
+  if(!d)return;
+  const syms=["ALL",...new Set(d.closed.map(t=>t.symbol))];
+  $("sym-ctl").innerHTML=syms.map(s=>'<button data-sym="'+s+'"'+(s===histState.sym?' class="active"':"")+'>'+s+'</button>').join("");
+  document.querySelectorAll("#sym-ctl button").forEach(b=>b.addEventListener("click",()=>{histState.sym=b.dataset.sym;renderHistory(lastData);}));
+  let rows=d.closed.map((t,i)=>({...t,_i:i})).filter(t=>histState.sym==="ALL"||t.symbol===histState.sym);
+  const key=histState.sort;
+  rows.sort((a,b)=>{const av=key==="closed"||key==="opened"?a._i:a[key],bv=key==="closed"||key==="opened"?b._i:b[key];return (av>bv?1:av<bv?-1:0)*histState.dir;});
+  const tot=Math.round(rows.reduce((a,t)=>a+t.net,0)*100)/100;
+  const cols=[["symbol","Symbol"],["direction","Direction"],["opened","Opened"],["closed","Closed"],["lot","Lot"],["entry","Entry"],["exit","Exit"],["gross","Gross"],["costs","Costs"],["net","Net"],["duration_h","Duration"],["r_multiple","R"]];
+  $("history-table").innerHTML='<table><tr>'+cols.map(c=>'<th class="sortable'+(["lot","entry","exit","gross","costs","net","duration_h","r_multiple"].includes(c[0])?" num":"")+'" data-sort="'+c[0]+'" title="Click to sort">'+c[1]+(histState.sort===c[0]?(histState.dir>0?" ▲":" ▼"):"")+'</th>').join("")+'</tr>'
+   +rows.map(t=>'<tr><td><b>'+t.symbol+'</b></td><td class="'+(t.direction==="buy"?"buy":"sell")+'">'+t.direction+'</td><td>'+t.opened+'</td><td>'+t.closed+'</td><td class="num">'+t.lot+'</td><td class="num">'+price(t.symbol,t.entry)+'</td><td class="num">'+price(t.symbol,t.exit)+'</td><td class="num '+cls(t.gross)+'">'+signed(t.gross)+'</td><td class="num">'+money(t.costs)+'</td><td class="num '+cls(t.net)+'"><b>'+signed(t.net)+'</b></td><td class="num">'+(t.duration_h!==undefined?t.duration_h+"h":"—")+'</td><td class="num '+cls(t.r_multiple||0)+'">'+(t.r_multiple!==null&&t.r_multiple!==undefined?(t.r_multiple>=0?"+":"")+t.r_multiple.toFixed(2)+"R":"—")+'</td></tr>').join("")
+   +'<tr><td colspan="9"><b>'+rows.length+' trades'+(histState.sym!=="ALL"?" · "+histState.sym:"")+' — total net</b></td><td class="num '+cls(tot)+'"><b>'+signed(tot)+'</b></td><td colspan="2"></td></tr></table>';
+  document.querySelectorAll("#history-table th.sortable").forEach(th=>th.addEventListener("click",()=>{
+    if(histState.sort===th.dataset.sort)histState.dir*=-1;else{histState.sort=th.dataset.sort;histState.dir=1;}
+    renderHistory(lastData);
+  }));
+}
+function drawHistoryCharts(d){
+  const a=d.analytics||{},s=d.stats;
+  const hs=[["Closed trades",s.trades],["Win rate",s.win_rate.toFixed(1)+"%"],["Profit factor",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],["Avg net / trade",money(s.avg_net)],["Avg duration",(a.avg_duration_h||0)+"h"],["Avg R",((a.avg_r||0)>=0?"+":"")+(a.avg_r||0).toFixed(2)+"R"],["Best day",a.best_day?signed(a.best_day.equity_change):"—"],["Worst day",a.worst_day?signed(a.worst_day.equity_change):"—"]];
+  $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
+  drawMainChart(d);
+  barChart($("daily-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
+  barChart($("daily-dd-chart"),(a.daily_dd||[]).map(x=>({label:x.date+" worst drawdown",v:-x.max_dd_pct,short:x.date.slice(5)})),x=>Math.abs(x).toFixed(1)+"%");
+  barChart($("symbol-chart"),(d.by_symbol||[]).filter(x=>x.trades).map(x=>({label:x.symbol+" net — click to filter",v:x.net,short:x.symbol})),x=>signed(x,0),true);
+  const rs=(a.r_multiples||[]).filter(x=>x!==null);
+  barChart($("wl-chart"),[{label:"Wins (gross)",v:s.wins,short:"Wins"},{label:"Losses (gross)",v:-s.losses,short:"Losses"},{label:"Trades at or above +1R",v:rs.filter(x=>x>=1).length,short:"≥+1R"},{label:"Trades at or below -1R",v:-rs.filter(x=>x<=-1).length,short:"≤−1R"}],x=>Math.abs(x));
+  document.querySelectorAll("#view-ctl button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.view){histState.view=b.dataset.view;document.querySelectorAll("#view-ctl [data-view]").forEach(x=>x.classList.toggle("active",x===b));}
+    if(b.dataset.range){histState.range=b.dataset.range;document.querySelectorAll("#view-ctl [data-range]").forEach(x=>x.classList.toggle("active",x===b));}
+    drawMainChart(lastData);
+  });
+}
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
+  
+let histState={sym:"ALL",sort:"closed",dir:-1,view:"cum",range:"all"};
+function barChart(el,items,fmt,clickSym){
+  if(!items.length){el.innerHTML='<p class="note">No data yet.</p>';return;}
+  const W=460,H=190,PL=8,PR=8,PT=18,PB=34,bw=(W-PL-PR)/items.length;
+  const mx=Math.max(...items.map(x=>Math.abs(x.v)),1),zero=PT+(H-PT-PB)/2,sc=(H-PT-PB)/2/mx;
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
+   +'<line x1="'+PL+'" y1="'+zero+'" x2="'+(W-PR)+'" y2="'+zero+'" stroke="'+cssVar("--chart-grid")+'"/>'
+   +items.map((x,i)=>{const h=Math.abs(x.v)*sc,y=x.v>=0?zero-h:zero;return '<rect '+(clickSym?'data-sym="'+x.short+'" style="cursor:pointer" ':'')+'x="'+(PL+i*bw+3)+'" y="'+y+'" width="'+Math.max(bw-6,2)+'" height="'+Math.max(h,1)+'" rx="3" fill="'+(x.v>=0?cssVar("--pos"):cssVar("--coral"))+'"><title>'+esc(x.label)+": "+fmt(x.v)+'</title></rect><text x="'+(PL+i*bw+bw/2)+'" y="'+(H-18)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+esc(x.short)+'</text><text x="'+(PL+i*bw+bw/2)+'" y="'+(x.v>=0?y-4:y+h+12)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+fmt(x.v)+'</text>'}).join("")+'</svg>';
+  if(clickSym)el.querySelectorAll("rect[data-sym]").forEach(r=>r.addEventListener("click",()=>{histState.sym=(histState.sym===r.dataset.sym?"ALL":r.dataset.sym);renderHistory(lastData);syncSymCtl();}));
+}
+function lineChart(el,vals,fmt,color,labels){
+  if(vals.length<2){el.innerHTML='<p class="note">Not enough data yet.</p>';return;}
+  const W=960,H=220,PL=58,PR=14,PT=14,PB=26;
+  let mn=Math.min(...vals,0),mx=Math.max(...vals,0);const pad=(mx-mn)*0.15||1;mn-=pad;mx+=pad;
+  const X=i=>PL+i*(W-PL-PR)/(vals.length-1),Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
+  const path=vals.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
+   +'<line x1="'+PL+'" y1="'+Y(0)+'" x2="'+(W-PR)+'" y2="'+Y(0)+'" stroke="'+cssVar("--chart-start")+'" stroke-dasharray="5 4"/>'
+   +'<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/>'
+   +vals.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+color+'"><title>'+esc(labels&&labels[i]?labels[i]+" — ":"")+fmt(v)+'</title></circle>').join("")
+   +'<text x="'+(PL-6)+'" y="'+(Y(mx-pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mx-pad)+'</text>'
+   +'<text x="'+(PL-6)+'" y="'+(Y(mn+pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mn+pad)+'</text></svg>';
+}
+function drawMainChart(d){
+  const a=d.analytics||{},r=histState.range==="all"?1e9:+histState.range;
+  const titles={cum:"Cumulative net P/L by trade",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L (equity change)"};
+  $("main-chart-title").textContent=titles[histState.view];
+  if(histState.view==="cum"){const v=(a.cum_net||[]).slice(-r);lineChart($("main-chart"),v,x=>signed(x,0),cssVar("--chart-equity"),v.map((_,i)=>"Trade "+( (a.cum_net.length-v.length)+i+1)));}
+  else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)));}
+  else if(histState.view==="dd"){const s=(a.dd_series||[]).slice(-Math.max(r,2));lineChart($("main-chart"),s.map(x=>-x.dd_pct),x=>Math.abs(x).toFixed(1)+"%",cssVar("--coral"),s.map(x=>saudiFromUtc(x.time)));}
+  else barChart($("main-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
+}
+function syncSymCtl(){
+  document.querySelectorAll("#sym-ctl button").forEach(b=>b.classList.toggle("active",b.dataset.sym===histState.sym));
+}
+function renderHistory(d){
+  if(!d)return;
+  const syms=["ALL",...new Set(d.closed.map(t=>t.symbol))];
+  $("sym-ctl").innerHTML=syms.map(s=>'<button data-sym="'+s+'"'+(s===histState.sym?' class="active"':"")+'>'+s+'</button>').join("");
+  document.querySelectorAll("#sym-ctl button").forEach(b=>b.addEventListener("click",()=>{histState.sym=b.dataset.sym;renderHistory(lastData);}));
+  let rows=d.closed.map((t,i)=>({...t,_i:i})).filter(t=>histState.sym==="ALL"||t.symbol===histState.sym);
+  const key=histState.sort;
+  rows.sort((a,b)=>{const av=key==="closed"||key==="opened"?a._i:a[key],bv=key==="closed"||key==="opened"?b._i:b[key];return (av>bv?1:av<bv?-1:0)*histState.dir;});
+  const tot=Math.round(rows.reduce((a,t)=>a+t.net,0)*100)/100;
+  const cols=[["symbol","Symbol"],["direction","Direction"],["opened","Opened"],["closed","Closed"],["lot","Lot"],["entry","Entry"],["exit","Exit"],["gross","Gross"],["costs","Costs"],["net","Net"],["duration_h","Duration"],["r_multiple","R"]];
+  $("history-table").innerHTML='<table><tr>'+cols.map(c=>'<th class="sortable'+(["lot","entry","exit","gross","costs","net","duration_h","r_multiple"].includes(c[0])?" num":"")+'" data-sort="'+c[0]+'" title="Click to sort">'+c[1]+(histState.sort===c[0]?(histState.dir>0?" ▲":" ▼"):"")+'</th>').join("")+'</tr>'
+   +rows.map(t=>'<tr><td><b>'+t.symbol+'</b></td><td class="'+(t.direction==="buy"?"buy":"sell")+'">'+t.direction+'</td><td>'+t.opened+'</td><td>'+t.closed+'</td><td class="num">'+t.lot+'</td><td class="num">'+price(t.symbol,t.entry)+'</td><td class="num">'+price(t.symbol,t.exit)+'</td><td class="num '+cls(t.gross)+'">'+signed(t.gross)+'</td><td class="num">'+money(t.costs)+'</td><td class="num '+cls(t.net)+'"><b>'+signed(t.net)+'</b></td><td class="num">'+(t.duration_h!==undefined?t.duration_h+"h":"—")+'</td><td class="num '+cls(t.r_multiple||0)+'">'+(t.r_multiple!==null&&t.r_multiple!==undefined?(t.r_multiple>=0?"+":"")+t.r_multiple.toFixed(2)+"R":"—")+'</td></tr>').join("")
+   +'<tr><td colspan="9"><b>'+rows.length+' trades'+(histState.sym!=="ALL"?" · "+histState.sym:"")+' — total net</b></td><td class="num '+cls(tot)+'"><b>'+signed(tot)+'</b></td><td colspan="2"></td></tr></table>';
+  document.querySelectorAll("#history-table th.sortable").forEach(th=>th.addEventListener("click",()=>{
+    if(histState.sort===th.dataset.sort)histState.dir*=-1;else{histState.sort=th.dataset.sort;histState.dir=1;}
+    renderHistory(lastData);
+  }));
+}
+function drawHistoryCharts(d){
+  const a=d.analytics||{},s=d.stats;
+  const hs=[["Closed trades",s.trades],["Win rate",s.win_rate.toFixed(1)+"%"],["Profit factor",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],["Avg net / trade",money(s.avg_net)],["Avg duration",(a.avg_duration_h||0)+"h"],["Avg R",((a.avg_r||0)>=0?"+":"")+(a.avg_r||0).toFixed(2)+"R"],["Best day",a.best_day?signed(a.best_day.equity_change):"—"],["Worst day",a.worst_day?signed(a.worst_day.equity_change):"—"]];
+  $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
+  drawMainChart(d);
+  barChart($("daily-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
+  barChart($("daily-dd-chart"),(a.daily_dd||[]).map(x=>({label:x.date+" worst drawdown",v:-x.max_dd_pct,short:x.date.slice(5)})),x=>Math.abs(x).toFixed(1)+"%");
+  barChart($("symbol-chart"),(d.by_symbol||[]).filter(x=>x.trades).map(x=>({label:x.symbol+" net — click to filter",v:x.net,short:x.symbol})),x=>signed(x,0),true);
+  const rs=(a.r_multiples||[]).filter(x=>x!==null);
+  barChart($("wl-chart"),[{label:"Wins (gross)",v:s.wins,short:"Wins"},{label:"Losses (gross)",v:-s.losses,short:"Losses"},{label:"Trades at or above +1R",v:rs.filter(x=>x>=1).length,short:"≥+1R"},{label:"Trades at or below -1R",v:-rs.filter(x=>x<=-1).length,short:"≤−1R"}],x=>Math.abs(x));
+  document.querySelectorAll("#view-ctl button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.view){histState.view=b.dataset.view;document.querySelectorAll("#view-ctl [data-view]").forEach(x=>x.classList.toggle("active",x===b));}
+    if(b.dataset.range){histState.range=b.dataset.range;document.querySelectorAll("#view-ctl [data-range]").forEach(x=>x.classList.toggle("active",x===b));}
+    drawMainChart(lastData);
+  });
+}
+document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");$("tab-"+b.dataset.tab).classList.add("active");
 }));
@@ -365,9 +523,9 @@ $("pin-go").addEventListener("click",async()=>{
       }
     }catch(e){note.textContent="Refresh request could not be sent ("+e.message+") — checking latest record…";}
     let d=null,fresh=false;
-    const deadline=Date.now()+90000;
+    const deadline=Date.now()+60000;
     while(Date.now()<deadline){
-      await new Promise(res=>setTimeout(res,3000));
+      await new Promise(res=>setTimeout(res,1000));
       try{d=await loadLive();}catch(e){continue;}
       const pub=(d.meta&&(d.meta.published_at||d.meta.updated_at))||"";
       const lm=(d.live&&d.live.marked_at)||"";
@@ -379,7 +537,7 @@ $("pin-go").addEventListener("click",async()=>{
     try{localStorage.setItem("aurum-last-checked",checkedAt.toISOString());}catch(e){}
     showLive(d,fresh?"Updated ✓ Current live P&L loaded":"Not updated yet — showing previous record");
     if(sent&&!fresh){
-      note.textContent="Request sent, but no new live mark arrived within 90 seconds — previous record shown, NOT current P&L. Please try Refresh again in a minute.";
+      note.textContent="Request sent, but no new live mark arrived within 60 seconds — previous record shown, NOT current P&L. Please try Refresh again in a minute.";
     }
     showChecked(checkedAt,d.meta);
     refreshLabel.textContent=fresh?"Updated ✓":"Checked ✓";
