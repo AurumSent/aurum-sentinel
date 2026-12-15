@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-15.4">
+<meta name="page-build" content="2026-12-15.5">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#f8f3e8;--surface:#fffdf7;--ink:#17130c;--muted:#4d4433;--gold:#6b500d;--gold-soft:#86661a;--rule:#c3b495;--rule-soft:#d9cdb2;--pos:#2c5a3c;--neg:#8a2c1e;--chart-grid:#d9cdb2;--chart-axis:#4d4433;--chart-start:#4a6b45;--chart-balance:#8a7c5f;--chart-equity:#6b500d;--chart-fill:#86661a;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -100,7 +100,7 @@ html[data-theme="dark"]{--paper:#14120e;--surface:#201c15;--ink:#f4edde;--muted:
 <div class="updated-pill" id="updated-pill"><span class="dot"></span><span id="updated-text">Loading latest record…</span></div>
 <button class="refresh-btn" id="refresh-btn" type="button"><span class="spin">↻</span><span id="refresh-label">Refresh</span></button>
 <div class="checked-line" id="checked-line" aria-live="polite"></div>
-<div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark on Refresh is display only. Not a broker account, no real funds traded.</div>
+<div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on PIN Refresh. Not a broker account, no real funds traded.</div>
 <div class="meta" id="meta-line">Loading latest record…</div>
 </div></header>
 <div class="pin-overlay" id="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-title">
@@ -170,7 +170,7 @@ html[data-theme="dark"]{--paper:#14120e;--surface:#201c15;--ink:#f4edde;--muted:
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-15.4 · All times Saudi Time</div>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-15.5 · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -179,31 +179,36 @@ function signed(n,dec){if(n===null||n===undefined)return "—";const d=(dec===un
 function cls(n){return n>0?"pos":(n<0?"neg":"")}
 function price(sym,n){if(n===null||n===undefined)return "—";const d=sym==="XAUUSD"?2:(String(sym).endsWith("JPY")?3:5);return Number(n).toFixed(d)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function saudiFromUtc(t){const d=new Date(String(t).replace(" UTC","Z").replace(" ","T"));return isNaN(d)?t:saudiLabel(d)}
+function saudiFromUtc(t){if(String(t).includes("Saudi"))return t;const d=new Date(String(t).replace(" UTC","Z").replace(" ","T"));return isNaN(d)?t:saudiLabel(d)}
 function updLabel(m){if(m&&m.updated_label)return String(m.updated_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time";if(m&&m.updated_at)return m.updated_at;return "—"}
 function render(d){lastData=d;
   const m=d.meta,k=d.kpis,r=d.reconciliation,c=d.costs;
   $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · "+esc(m.refresh);
   $("updated-text").textContent="Desk cycle "+updLabel(m)+(m.published_label?" · Published "+String(m.published_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":"");
-  $("disclaimer").textContent="Demo simulation — desk decisions hourly; live mark on Refresh is display only. Not a broker account, no real funds traded.";
-  const lv0=d.live;
+  $("disclaimer").textContent="Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on PIN Refresh. Not a broker account, no real funds traded.";
+  const cycleMs=Date.parse(String(m.updated_at||"").replace(" UTC","Z").replace(" ","T"));
+  const liveMs=d.live?Date.parse(d.live.marked_at):NaN;
+  const lv0=(d.live&&!isNaN(liveMs)&&!isNaN(cycleMs)&&liveMs>=cycleMs)?d.live:null;
+  const eqNow=lv0?lv0.equity:k.equity, flNow=lv0?lv0.floating:k.floating;
+  const netNow=Math.round((eqNow-10000)*100)/100, netPctNow=Math.round((eqNow-10000))/100;
+  const basis=lv0?"live":"desk hourly";
   const kpi=[
     ["Balance",money(k.balance),"after closed trades & costs",""],
-    ["Equity (live)",lv0?money(lv0.equity):money(k.equity),lv0?"live mark · desk hourly "+money(k.equity):"incl. open positions",""],
-    ["Floating P/L (live)",lv0?signed(lv0.floating):signed(k.floating),lv0?d.open.length+" open · desk hourly "+signed(k.floating):d.open.length+" open positions",cls(lv0?lv0.floating:k.floating)],
-    ["Net return (equity)",(k.net_equity_pct>=0?"+":"−")+Math.abs(k.net_equity_pct).toFixed(2)+"%",signed(k.net_equity)+" on equity · "+(k.net_balance_pct>=0?"+":"−")+Math.abs(k.net_balance_pct).toFixed(2)+"% balance",cls(k.net_equity)],
+    ["Equity ("+basis+")",money(eqNow),lv0?"live mark · desk hourly "+money(k.equity):"desk hourly mark",""],
+    ["Floating P/L ("+basis+")",signed(flNow),d.open.length+" open"+(lv0?" · desk hourly "+signed(k.floating):""),cls(flNow)],
+    ["Net return ("+basis+")",(netPctNow>=0?"+":"−")+Math.abs(netPctNow).toFixed(2)+"%",signed(netNow)+" on equity · "+(k.net_balance_pct>=0?"+":"−")+Math.abs(k.net_balance_pct).toFixed(2)+"% balance",cls(netNow)],
     ["Max drawdown",k.max_dd_pct.toFixed(2)+"%","trough "+money(k.dd_trough)+" · "+esc(saudiFromUtc(k.dd_trough_time)),""],
     ["Win rate",k.win_rate.toFixed(1)+"%",k.wins+" wins · "+k.losses+" losses (gross)",""]
   ];
   $("kpis").innerHTML=kpi.map(x=>'<div class="kpi"><div class="l">'+x[0]+'</div><div class="v '+x[3]+'">'+x[1]+'</div><div class="s">'+x[2]+'</div></div>').join("");
-  const lv=d.live;
+  const lv=lv0;
   if(lv&&lv.positions&&lv.positions.length){
     const lbl=String(lv.marked_label||"").replace(/\s*Riyadh\s*$/,"")+" Saudi Time";
     $("live-panel").style.display="block";
     $("live-mark").innerHTML="Live mark <b>"+esc(lbl)+"</b> — floating <b class=\""+cls(lv.floating)+"\">"+signed(lv.floating)+"</b>, equity <b>"+money(lv.equity)+"</b>";
     $("live-mark-note").textContent=lv.positions.map(p=>p.symbol+" "+price(p.symbol,p.price)+" ("+signed(p.floating)+")").join(" · ")+" — display only; official desk record above is marked hourly and desk decisions remain hourly. Press Refresh with PIN for a new live mark.";
   }else{$("live-panel").style.display="none";}
-  $("recon").innerHTML=money(r.start)+" "+(r.gross<0?"− ":" + ")+money(Math.abs(r.gross))+" gross − "+money(r.slippage)+" slippage = <b>"+money(r.balance)+"</b> balance + "+money(r.floating)+" floating = <b>"+money(r.equity)+"</b> equity";
+  $("recon").innerHTML="Start "+money(r.start)+" · closed gross <b class=\""+cls(r.gross)+"\">"+signed(r.gross)+"</b> · slippage −"+money(r.slippage)+" → balance <b>"+money(r.balance)+"</b> · desk hourly floating <b class=\""+cls(r.floating)+"\">"+signed(r.floating)+"</b> → desk hourly equity <b>"+money(r.equity)+"</b>";
   $("costline").textContent="Costs under the FBS-realistic model: entry spread "+money(c.entry_spread)+" · exit spread "+money(c.exit_spread)+" · slippage "+money(c.slippage)+" (closed "+money(c.slippage_closed)+" + open "+money(c.slippage_open)+") · all-in "+money(c.all_in);
   $("recon-note").textContent=r.gross_note;
   const openHtml=d.open.length?'<table><tr><th>Symbol</th><th>Direction</th><th class="num">Lot</th><th class="num">Entry</th><th class="num">Mark</th><th class="num">Floating P/L</th><th>Opened</th></tr>'+d.open.map(o=>'<tr><td><b>'+o.symbol+'</b></td><td class="'+(o.direction==="buy"?"buy":"sell")+'">'+o.direction+'</td><td class="num">'+o.lot+'</td><td class="num">'+price(o.symbol,o.entry)+'</td><td class="num">'+price(o.symbol,o.mark)+'</td><td class="num '+cls(o.floating)+'">'+signed(o.floating)+'</td><td>'+o.opened+'</td></tr>').join("")+'</table>':'<p>No open positions.</p>';
@@ -284,7 +289,7 @@ function loadFile(){
 function showLive(d,msg){
   render(d);
   const n=$("live-note");n.className="ok";n.style.display="block";
-  n.textContent=(msg||"Record loaded")+" — desk cycle "+updLabel(d.meta)+(d.live?" · live mark "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":" · no live mark yet — press Refresh with PIN")+".";
+  const cm=Date.parse(String(d.meta.updated_at||"").replace(" UTC","Z").replace(" ","T"));const lm=d.live?Date.parse(d.live.marked_at):NaN;const fresh=d.live&&lm>=cm;n.textContent=(msg||"Record loaded")+" — desk cycle "+updLabel(d.meta)+(fresh?" · live mark "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":" · no fresh live mark — desk hourly figures shown; press Refresh with PIN")+".";
 }
 function fetchLatest(){
   return loadLive().catch(()=>loadFile());
@@ -346,8 +351,7 @@ $("pin-go").addEventListener("click",async()=>{
     const prevPub=(lastData&&lastData.meta&&(lastData.meta.published_at||lastData.meta.updated_at))||"";const clickAt=Date.now();const prevLive=(lastData&&lastData.live&&lastData.live.marked_at)||"";
     let sent=false;
     try{
-      const lastSent=+(localStorage.getItem("aurum-refresh-sent")||0);
-      if(Date.now()-lastSent>=30000){
+      {
         const r=await fetch("https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/refresh_requests",{
           method:"POST",
           headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
@@ -356,7 +360,7 @@ $("pin-go").addEventListener("click",async()=>{
         sent=true;
         try{localStorage.setItem("aurum-refresh-sent",String(Date.now()));}catch(e){}
       }
-    }catch(e){/* fall through to polling latest snapshot */}
+    }catch(e){note.textContent="Refresh request could not be sent ("+e.message+") — checking latest record…";}
     let d=null,fresh=false;
     const deadline=Date.now()+90000;
     while(Date.now()<deadline){
