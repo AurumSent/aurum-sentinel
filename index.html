@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aurum Sentinel — Track Record</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
-:root{--paper:#faf7f0;--ink:#211d16;--muted:#7a7263;--gold:#8c6d1f;--gold-soft:#a8842c;--rule:#ddd5c4;--rule-soft:#eae4d6;--pos:#3f6b4f;--neg:#9c3d2e;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root{--paper:#f8f3e8;--surface:#fffdf7;--ink:#17130c;--muted:#4d4433;--gold:#6b500d;--gold-soft:#86661a;--rule:#c3b495;--rule-soft:#d9cdb2;--pos:#2c5a3c;--neg:#8a2c1e;--chart-grid:#d9cdb2;--chart-axis:#4d4433;--chart-start:#4a6b45;--chart-balance:#8a7c5f;--chart-equity:#6b500d;--chart-fill:#86661a;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:13.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.6;font-variant-numeric:tabular-nums}
 a{color:var(--gold)}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px 56px}
 header{padding:44px 0 0;margin-bottom:8px}
@@ -15,23 +17,26 @@ header .wrap{padding-bottom:0}
 .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 h1{font-family:var(--serif);font-size:38px;font-weight:400;letter-spacing:.01em;line-height:1.1}
 .badge{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-soft);padding:3px 9px;vertical-align:middle;margin-left:14px}
-.sub{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14.5px;margin-top:12px;max-width:640px}
+.sub{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:15.5px;margin-top:12px;max-width:640px}
 .updated-pill{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .updated-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--pos)}
 .refresh-btn{display:inline-flex;align-items:center;gap:6px;margin-top:20px;margin-left:18px;background:none;border:none;border-bottom:1px solid var(--gold-soft);color:var(--gold);font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:2px 1px;cursor:pointer}
 .refresh-btn:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;margin-top:20px;margin-left:18px;background:none;border:1px solid var(--rule);color:var(--ink);font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;cursor:pointer}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+.theme-btn:focus-visible,.refresh-btn:focus-visible,.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .refresh-btn:disabled{opacity:.5;cursor:wait}
 .refresh-btn .spin{display:inline-block}
 .refresh-btn.loading .spin{animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.meta{color:var(--muted);font-size:12px;margin-top:16px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:3px double var(--rule)}
+.meta{color:var(--muted);font-size:12.5px;margin-top:16px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:3px double var(--rule)}
 .meta b{color:var(--ink);font-weight:600}
 .pin-overlay{display:none;position:fixed;inset:0;background:rgba(33,29,22,.55);z-index:50;align-items:center;justify-content:center;padding:16px}
 .pin-overlay.open{display:flex}
 .pin-card{background:var(--paper);border:1px solid var(--rule);border-top:2px solid var(--gold);padding:28px;max-width:320px;width:100%;text-align:center}
 .pin-card h3{font-family:var(--serif);font-size:19px;font-weight:400;margin-bottom:6px}
-.pin-card p{font-size:12.5px;color:var(--muted);margin-bottom:16px}
-.pin-card input{width:160px;text-align:center;font-size:22px;letter-spacing:8px;padding:8px 6px;border:1px solid var(--rule);background:#fff;color:var(--ink);outline:none}
+.pin-card p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.pin-card input{width:160px;text-align:center;font-size:22px;letter-spacing:8px;padding:8px 6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);outline:none}
 .pin-card input:focus{border-color:var(--gold)}
 .pin-err{display:none;color:var(--neg);font-size:12.5px;margin-top:10px}
 .pin-actions{display:flex;gap:10px;justify-content:center;margin-top:18px}
@@ -39,20 +44,20 @@ h1{font-family:var(--serif);font-size:38px;font-weight:400;letter-spacing:.01em;
 .pin-actions .pin-go{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .notice{border-top:1px solid var(--gold-soft);border-bottom:1px solid var(--rule);padding:14px 2px;margin-bottom:20px}
 .notice b{display:block;font-family:var(--serif);font-size:15px;font-weight:400;margin-bottom:3px}
-.notice p{font-size:12.5px;color:var(--muted)}
+.notice p{font-size:13px;color:var(--muted)}
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:26px 0 8px}
 .kpi{padding:16px 14px 14px;border-left:1px solid var(--rule-soft)}
 .kpi:first-child{border-left:none;padding-left:2px}
-.kpi .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
+.kpi .l{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
 .kpi .v{font-family:var(--serif);font-size:22px;font-weight:400;margin-top:5px}
-.kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
 .panel{padding:20px 2px;border-bottom:1px solid var(--rule);margin-bottom:8px}
 .panel h3{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);margin-bottom:10px}
 .recon{font-family:var(--serif);font-size:17px}
 .recon .muted{color:var(--muted);font-size:13px}
-.costline{font-size:12.5px;color:var(--muted);margin-top:8px}
-.note{font-size:11.5px;color:var(--muted);margin-top:8px;font-style:italic}
+.costline{font-size:13px;color:var(--muted);margin-top:8px}
+.note{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic}
 .tabs{display:flex;gap:26px;border-bottom:1px solid var(--rule);margin-top:26px;flex-wrap:wrap}
 .tabs button{background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 1px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);cursor:pointer}
 .tabs button:hover{color:var(--ink)}
@@ -60,27 +65,24 @@ h1{font-family:var(--serif);font-size:38px;font-weight:400;letter-spacing:.01em;
 .tab{display:none;padding:26px 2px 8px;margin-bottom:16px}
 .tab.active{display:block}
 .tab h2{font-family:var(--serif);font-size:21px;font-weight:400;margin-bottom:4px}
-.tab .hint{font-size:12px;color:var(--muted);margin-bottom:16px;font-style:italic}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);padding:8px;border-bottom:1px solid var(--ink)}
+.tab .hint{font-size:12.5px;color:var(--muted);margin-bottom:16px;font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);padding:8px;border-bottom:1px solid var(--ink)}
 td{padding:9px 8px;border-bottom:1px solid var(--rule-soft)}
 .num{text-align:right}
 .buy{color:var(--pos);font-weight:600}.sell{color:var(--neg);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);margin-bottom:26px}
 .stat{padding:14px;border-left:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
-.stat .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
+.stat .l{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
 .stat .v{font-family:var(--serif);font-size:19px;margin-top:4px}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:36px;padding-top:18px;border-top:3px double var(--rule);font-style:italic}
-#live-note{display:none;font-size:12px;color:var(--muted);padding:10px 2px;border-bottom:1px solid var(--rule-soft)}
+#live-note{display:none;font-size:12.5px;color:var(--muted);padding:10px 2px;border-bottom:1px solid var(--rule-soft)}
 #live-note.err{display:block;color:var(--neg)}
 #live-note.ok{display:block}
 #chart circle{cursor:pointer}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-left:none;border-bottom:1px solid var(--rule-soft);padding-left:2px}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:30px}.tabs{gap:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(prefers-color-scheme:dark){
- :root{--paper:#171512;--ink:#ece5d8;--muted:#a39a89;--gold:#c2a355;--gold-soft:#a8842c;--rule:#3a352c;--rule-soft:#2a2620;--pos:#8fb598;--neg:#d08a7a}
- .pin-card input{background:#201d18}
-}
+html[data-theme="dark"]{--paper:#14120e;--surface:#201c15;--ink:#f4edde;--muted:#cdc0a8;--gold:#dcbd71;--gold-soft:#c2a355;--rule:#554c3a;--rule-soft:#3a3428;--pos:#a9d8b2;--neg:#efa08e;--chart-grid:#3a3428;--chart-axis:#cdc0a8;--chart-start:#9fc493;--chart-balance:#b3a586;--chart-equity:#dcbd71;--chart-fill:#c2a355}
 
 </style>
 </head>
@@ -90,6 +92,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:36px;paddi
 <h1>Track Record<span class="badge">Demo trading</span></h1>
 <div class="updated-pill" id="updated-pill"><span class="dot"></span><span id="updated-text">Last updated … Saudi Time</span></div>
 <button class="refresh-btn" id="refresh-btn" type="button"><span class="spin">↻</span><span id="refresh-label">Refresh</span></button>
+<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button>
 <div class="sub" id="disclaimer">Simulated on end-of-hour market prices — not a broker account and no real funds are traded</div>
 <div class="meta" id="meta-line"></div>
 </div></header>
@@ -144,7 +147,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:36px;paddi
 </section>
 <section class="tab" id="tab-ai">
 <h2>AI &amp; decisions</h2><div class="hint">What the AI decided on each trade, and the technical picture behind it.</div>
-<p style="font-size:13.5px;margin-bottom:14px">A trade is taken only when the pieces line up: the hourly trend points the same way, the local technical score is strong, and the AI confirms the setup with a score before the order goes in. Every trade below shows the AI score and which provider answered, the RSI and trend at entry, the market regime, and the protective stop set at entry. There is no fixed take-profit; a trade is closed by its stop or when the exit signal flips.</p>
+<p style="font-size:14px;margin-bottom:14px">A trade is taken only when the pieces line up: the hourly trend points the same way, the local technical score is strong, and the AI confirms the setup with a score before the order goes in. Every trade below shows the AI score and which provider answered, the RSI and trend at entry, the market regime, and the protective stop set at entry. There is no fixed take-profit; a trade is closed by its stop or when the exit signal flips.</p>
 <div class="stats" id="ai-stats" style="margin-bottom:16px"></div>
 <h2>Open positions — decision detail</h2><div class="hint">AI score is the AI's confirm score for the trade (0–100). RSI and trend are the hourly technical readings at entry. Regime is the desk's market state for that symbol. Stop loss is the protective stop set at entry.</div>
 <div id="ai-open-table"></div>
@@ -157,7 +160,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:36px;paddi
 </section>
 <section class="tab" id="tab-method">
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
-<p id="method-text" style="font-size:13.5px"></p>
+<p id="method-text" style="font-size:14px"></p>
 </section>
 <footer id="footer"></footer>
 </div>
@@ -170,7 +173,7 @@ function cls(n){return n>0?"pos":(n<0?"neg":"")}
 function price(sym,n){if(n===null||n===undefined)return "—";const d=sym==="XAUUSD"?2:(String(sym).endsWith("JPY")?3:5);return Number(n).toFixed(d)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function updLabel(m){if(m&&m.updated_label)return String(m.updated_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time";if(m&&m.updated_at)return m.updated_at;return "—"}
-function render(d){
+function render(d){lastData=d;
   const m=d.meta,k=d.kpis,r=d.reconciliation,c=d.costs;
   $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · Last updated <b>"+esc(updLabel(m))+"</b> · "+esc(m.refresh);
   $("updated-text").textContent="Last updated "+updLabel(m);
@@ -217,7 +220,10 @@ function render(d){
   $("footer").textContent=m.footer;
   drawChart(d.chart);
 }
+let lastData=null;
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
 function drawChart(pts){
+  const cGrid=cssVar("--chart-grid"),cAxis=cssVar("--chart-axis"),cStart=cssVar("--chart-start"),cBal=cssVar("--chart-balance"),cEq=cssVar("--chart-equity"),cFill=cssVar("--chart-fill");
   const W=960,H=260,PL=54,PR=14,PT=14,PB=26;
   let mn=Infinity,mx=-Infinity;
   pts.forEach(p=>{mn=Math.min(mn,p.balance,p.equity);mx=Math.max(mx,p.balance,p.equity)});
@@ -226,23 +232,23 @@ function drawChart(pts){
   const Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
   const line=key=>pts.map((p,i)=>((i===0?"M":"L")+X(i).toFixed(1)+","+Y(p[key]).toFixed(1))).join(" ");
   let grid="";
-  [0.25,0.5,0.75].forEach(f=>{const v=mn+(mx-mn)*f;grid+='<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="#e3ddd0"/><text x="'+(PL-6)+'" y="'+(Y(v)+4)+'" font-size="10" fill="#8a8272" text-anchor="end">$'+Math.round(v).toLocaleString()+'</text>'});
+  [0.25,0.5,0.75].forEach(f=>{const v=mn+(mx-mn)*f;grid+='<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="'+cGrid+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">$'+Math.round(v).toLocaleString()+'</text>'});
   const startY=Y(10000);
-  const dots=pts.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.equity)+'" r="3" fill="#8c6d1f"><title>'+esc(p.time)+" — equity "+money(p.equity)+" · "+esc(p.label)+'</title></circle>').join("");
+  const dots=pts.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.equity)+'" r="3" fill="'+cEq+'"><title>'+esc(p.time)+" — equity "+money(p.equity)+" · "+esc(p.label)+'</title></circle>').join("");
   const first=pts[0],last=pts[pts.length-1];
   const area=line("equity")+" L"+X(pts.length-1).toFixed(1)+","+(H-PB)+" L"+X(0).toFixed(1)+","+(H-PB)+" Z";
   $("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Equity curve from '+money(first.equity)+' to '+money(last.equity)+'">'
-    +'<defs><linearGradient id="eqfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a8842c" stop-opacity="0.14"/><stop offset="100%" stop-color="#a8842c" stop-opacity="0.01"/></linearGradient></defs>'
+    +'<defs><linearGradient id="eqfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+cFill+'" stop-opacity="0.14"/><stop offset="100%" stop-color="'+cFill+'" stop-opacity="0.01"/></linearGradient></defs>'
     +grid
     +'<path d="'+area+'" fill="url(#eqfill)" stroke="none"/>'
-    +'<line x1="'+PL+'" y1="'+startY+'" x2="'+(W-PR)+'" y2="'+startY+'" stroke="#7d8b74" stroke-dasharray="5 4"/>'
-    +'<text x="'+(W-PR)+'" y="'+(startY-6)+'" font-size="10" fill="#5f7057" text-anchor="end">$10,000 start</text>'
-    +'<path d="'+line("balance")+'" fill="none" stroke="#b6ad9c" stroke-width="1.2"/>'
-    +'<path d="'+line("equity")+'" fill="none" stroke="#8c6d1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+    +'<line x1="'+PL+'" y1="'+startY+'" x2="'+(W-PR)+'" y2="'+startY+'" stroke="'+cStart+'" stroke-dasharray="5 4"/>'
+    +'<text x="'+(W-PR)+'" y="'+(startY-6)+'" font-size="10" fill="'+cStart+'" text-anchor="end">$10,000 start</text>'
+    +'<path d="'+line("balance")+'" fill="none" stroke="'+cBal+'" stroke-width="1.2"/>'
+    +'<path d="'+line("equity")+'" fill="none" stroke="'+cEq+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
     +dots
-    +'<text x="'+PL+'" y="'+(H-8)+'" font-size="10" fill="#8a8272">'+esc(first.time)+'</text>'
-    +'<text x="'+(W-PR)+'" y="'+(H-8)+'" font-size="10" fill="#8a8272" text-anchor="end">'+esc(last.time)+'</text>'
-    +'</svg><div class="note">Navy line: equity. Grey line: balance. Dashed line: $10,000 start. Hover a dot for the mark.</div>';
+    +'<text x="'+PL+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'">'+esc(first.time)+'</text>'
+    +'<text x="'+(W-PR)+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">'+esc(last.time)+'</text>'
+    +'</svg><div class="note">Gold line: equity. Muted line: balance. Dashed line: $10,000 start. Hover a dot for the mark.</div>';
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
@@ -307,6 +313,19 @@ $("pin-go").addEventListener("click",async()=>{
     setTimeout(()=>{refreshLabel.textContent="Refresh";},3000);
   }
 });
+(function(){
+  const btn=$("theme-btn"),label=$("theme-label"),icon=$("theme-icon");
+  function apply(t,persist){
+    document.documentElement.setAttribute("data-theme",t);
+    btn.setAttribute("aria-pressed",t==="dark"?"true":"false");
+    label.textContent=t==="dark"?"Light mode":"Dark mode";
+    icon.textContent=t==="dark"?"☀":"☾";
+    if(persist){try{localStorage.setItem("aurum-theme",t);}catch(e){}}
+    if(lastData&&lastData.chart)drawChart(lastData.chart);
+  }
+  apply(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light",false);
+  btn.addEventListener("click",()=>apply(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true));
+})();
 </script>
 </body>
 </html>
