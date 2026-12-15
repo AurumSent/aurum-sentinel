@@ -324,13 +324,44 @@ $("pin-go").addEventListener("click",async()=>{
   }
   closePin();
   refreshBtn.disabled=true;refreshBtn.classList.add("loading");refreshLabel.textContent="Refreshing…";
+  const note=$("live-note");note.className="ok";note.style.display="block";
+  note.textContent="Request sent — updating current P&L…";
   try{
-    const d=await fetchLatest();
+    // True on-demand refresh: signal via Supabase refresh_requests
+    // (anon INSERT only), local zero-token hook rebuilds+publishes,
+    // then poll until a newer snapshot (published_at) lands.
+    const prevPub=(lastData&&lastData.meta&&(lastData.meta.published_at||lastData.meta.updated_at))||"";
+    let sent=false;
+    try{
+      const lastSent=+(localStorage.getItem("aurum-refresh-sent")||0);
+      if(Date.now()-lastSent>=30000){
+        const r=await fetch("https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/refresh_requests",{
+          method:"POST",
+          headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
+          body:JSON.stringify({source:"pin-refresh"}),cache:"no-store"});
+        if(!r.ok)throw new Error("request http "+r.status);
+        sent=true;
+        try{localStorage.setItem("aurum-refresh-sent",String(Date.now()));}catch(e){}
+      }
+    }catch(e){/* fall through to polling latest snapshot */}
+    let d=null,fresh=false;
+    const deadline=Date.now()+90000;
+    while(Date.now()<deadline){
+      await new Promise(res=>setTimeout(res,3000));
+      try{d=await loadLive();}catch(e){continue;}
+      const pub=(d.meta&&(d.meta.published_at||d.meta.updated_at))||"";
+      if(pub&&pub!==prevPub){fresh=true;break;}
+      if(!sent)break;
+    }
+    if(!d)d=await fetchLatest();
     const checkedAt=new Date();
     try{localStorage.setItem("aurum-last-checked",checkedAt.toISOString());}catch(e){}
-    showLive(d,"Checked ✓ Record is current");
+    showLive(d,fresh?"Updated ✓ Current P&L loaded":"Checked ✓ Record is current");
+    if(sent&&!fresh){
+      note.textContent="Request sent, but no newer snapshot arrived within 90 seconds — showing latest record (data updated "+updLabel(d.meta)+"). Automatic updates continue; please try Refresh again in a minute.";
+    }
     showChecked(checkedAt,d.meta);
-    refreshLabel.textContent="Updated ✓";
+    refreshLabel.textContent=fresh?"Updated ✓":"Checked ✓";
   }catch(e){
     const n=$("live-note");n.className="err";n.style.display="block";
     n.textContent=lastData?"Refresh failed — showing the last loaded record above. Please try again in a moment.":"Refresh failed — no record loaded yet. Please try again in a moment.";
