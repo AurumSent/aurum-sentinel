@@ -14,15 +14,18 @@ a{color:var(--gold)}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px 56px}
 header{padding:44px 0 0;margin-bottom:8px}
 header .wrap{padding-bottom:0}
-.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.header-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 h1{font-family:var(--serif);font-size:38px;font-weight:400;letter-spacing:.01em;line-height:1.1}
 .badge{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-soft);padding:3px 9px;vertical-align:middle;margin-left:14px}
 .sub{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:15.5px;margin-top:12px;max-width:640px}
 .updated-pill{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .updated-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--pos)}
-.refresh-btn{display:inline-flex;align-items:center;gap:6px;margin-top:20px;margin-left:18px;background:none;border:none;border-bottom:1px solid var(--gold-soft);color:var(--gold);font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:2px 1px;cursor:pointer}
+.refresh-btn{display:inline-flex;align-items:center;gap:7px;margin-top:20px;margin-left:18px;background:var(--surface);border:2px solid var(--gold);color:var(--gold);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.checked-line{display:none;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--gold);padding:10px 14px}
+.checked-line.show{display:block}
 .refresh-btn:hover{color:var(--ink);border-bottom-color:var(--ink)}
-.theme-btn{display:inline-flex;align-items:center;gap:6px;margin-top:20px;margin-left:18px;background:none;border:1px solid var(--rule);color:var(--ink);font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;cursor:pointer}
+.theme-btn{display:inline-flex;align-items:center;gap:8px;margin:0;background:var(--surface);border:2px solid var(--gold);color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 18px;min-height:44px;border-radius:999px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .theme-btn:hover{border-color:var(--gold);color:var(--gold)}
 .theme-btn:focus-visible,.refresh-btn:focus-visible,.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .refresh-btn:disabled{opacity:.5;cursor:wait}
@@ -80,7 +83,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:36px;paddi
 #live-note.err{display:block;color:var(--neg)}
 #live-note.ok{display:block}
 #chart circle{cursor:pointer}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-left:none;border-bottom:1px solid var(--rule-soft);padding-left:2px}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:30px}.tabs{gap:16px}}
+@media(max-width:760px){.header-top{flex-wrap:nowrap}.theme-btn{font-size:12px;padding:9px 14px;white-space:nowrap}.refresh-btn{margin-left:10px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-left:none;border-bottom:1px solid var(--rule-soft);padding-left:2px}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:30px}.tabs{gap:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html[data-theme="dark"]{--paper:#14120e;--surface:#201c15;--ink:#f4edde;--muted:#cdc0a8;--gold:#dcbd71;--gold-soft:#c2a355;--rule:#554c3a;--rule-soft:#3a3428;--pos:#a9d8b2;--neg:#efa08e;--chart-grid:#3a3428;--chart-axis:#cdc0a8;--chart-start:#9fc493;--chart-balance:#b3a586;--chart-equity:#dcbd71;--chart-fill:#c2a355}
 
@@ -88,11 +91,12 @@ html[data-theme="dark"]{--paper:#14120e;--surface:#201c15;--ink:#f4edde;--muted:
 </head>
 <body>
 <header><div class="wrap">
-<div class="eyebrow">Aurum Sentinel &nbsp;·&nbsp; Est. 2026</div>
+<div class="header-top"><div class="eyebrow">Aurum Sentinel &nbsp;·&nbsp; Est. 2026</div>
+<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Toggle dark or light mode"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></div>
 <h1>Track Record<span class="badge">Demo trading</span></h1>
-<div class="updated-pill" id="updated-pill"><span class="dot"></span><span id="updated-text">Last updated … Saudi Time</span></div>
+<div class="updated-pill" id="updated-pill"><span class="dot"></span><span id="updated-text">Data updated … Saudi Time</span></div>
 <button class="refresh-btn" id="refresh-btn" type="button"><span class="spin">↻</span><span id="refresh-label">Refresh</span></button>
-<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button>
+<div class="checked-line" id="checked-line" aria-live="polite"></div>
 <div class="sub" id="disclaimer">Simulated on end-of-hour market prices — not a broker account and no real funds are traded</div>
 <div class="meta" id="meta-line"></div>
 </div></header>
@@ -176,7 +180,7 @@ function updLabel(m){if(m&&m.updated_label)return String(m.updated_label).replac
 function render(d){lastData=d;
   const m=d.meta,k=d.kpis,r=d.reconciliation,c=d.costs;
   $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · Last updated <b>"+esc(updLabel(m))+"</b> · "+esc(m.refresh);
-  $("updated-text").textContent="Last updated "+updLabel(m);
+  $("updated-text").textContent="Data updated "+updLabel(m);
   $("disclaimer").textContent=m.disclaimer;
   const kpi=[
     ["Balance",money(k.balance),"after closed trades & costs",""],
@@ -259,7 +263,7 @@ render(FALLBACK);
 const SB_URL="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/trackrecord?id=eq.1&select=data";
 const SB_KEY="sb_publishable_VQAOrTNUPHrWnP0kXLYfUA_3I6XZZrG";
 function loadLive(){
-  return fetch(SB_URL,{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},cache:"no-store"})
+  return fetch(SB_URL+"&ts="+Date.now(),{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},cache:"no-store"})
     .then(r=>{if(!r.ok)throw new Error("supabase http "+r.status);return r.json()})
     .then(rows=>{if(!rows||!rows.length||!rows[0].data)throw new Error("supabase empty");return rows[0].data;});
 }
@@ -269,7 +273,7 @@ function loadFile(){
 function showLive(d,msg){
   render(d);
   const n=$("live-note");n.className="ok";n.style.display="block";
-  n.textContent=(msg||"Live data loaded")+" — last updated "+updLabel(d.meta)+". This page refreshes itself from the latest snapshot.";
+  n.textContent=(msg||"Live data loaded")+" — data updated "+updLabel(d.meta)+". This page refreshes itself from the latest snapshot.";
 }
 function fetchLatest(){
   return loadLive().catch(()=>loadFile());
@@ -278,6 +282,21 @@ $("kpis").classList.add("loading");fetchLatest().then(d=>{$("kpis").classList.re
   const n=$("live-note");n.className="err";n.style.display="block";
   $("kpis").classList.remove("loading");n.textContent="Live data could not be loaded — showing the last saved snapshot from "+updLabel(FALLBACK.meta)+".";
 });
+function saudiLabel(date){
+  try{
+    const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(date);
+    const g=t=>{const x=parts.find(p=>p.type===t);return x?x.value:""};
+    return g("weekday")+" "+g("day")+" "+g("month")+" "+g("year")+" · "+g("hour")+":"+g("minute")+" Saudi Time";
+  }catch(e){return date.toLocaleString()+" Saudi Time";}
+}
+function showChecked(checkedAt,snapshotMeta){
+  const el=$("checked-line");if(!el||!checkedAt)return;
+  el.textContent="Last checked "+saudiLabel(checkedAt)+(snapshotMeta?" — record current as of "+updLabel(snapshotMeta)+" desk cycle.":"");
+  el.classList.add("show");
+}
+(function restoreChecked(){
+  try{const v=localStorage.getItem("aurum-last-checked");if(v){const d=new Date(v);if(!isNaN(d))showChecked(d,null);}}catch(e){}
+})();
 const PIN_HASH="fc17d9581b0edc8ed0e50d949885898daefd556e9789f9792de907644e920283";
 async function pinOk(pin){
   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("aurum-refresh-"+pin));
@@ -302,7 +321,10 @@ $("pin-go").addEventListener("click",async()=>{
   refreshBtn.disabled=true;refreshBtn.classList.add("loading");refreshLabel.textContent="Refreshing…";
   try{
     const d=await fetchLatest();
-    showLive(d,"Refreshed ✓ Latest results loaded");
+    const checkedAt=new Date();
+    try{localStorage.setItem("aurum-last-checked",checkedAt.toISOString());}catch(e){}
+    showLive(d,"Checked ✓ Record is current");
+    showChecked(checkedAt,d.meta);
     refreshLabel.textContent="Updated ✓";
   }catch(e){
     const n=$("live-note");n.className="err";n.style.display="block";
