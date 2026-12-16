@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-16.14-public">
+<meta name="page-build" content="2026-12-16.15-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#F3EADB;--surface:#FFF9EE;--ink:#1E3329;--muted:#43564A;--forest:#2D493B;--forest2:#22392E;--gold:#2D493B;--gold-soft:#5A7A68;--coral:#FF7F50;--coral-ink:#A63E1F;--rule:#C4CDB9;--rule-soft:#E2DCC8;--pos:#1F6B3E;--neg:#A63A22;--chart-grid:#DDD6C2;--chart-axis:#43564A;--chart-start:#FF7F50;--chart-balance:#8A9A8C;--chart-equity:#2D493B;--chart-fill:#FF7F50;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--shadow:0 18px 40px rgba(45,73,59,.16),0 3px 10px rgba(45,73,59,.10)}
@@ -170,7 +170,7 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.14-public · All times Saudi Time</div>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.15-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -257,7 +257,7 @@ function drawChart(pts){
   const Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
   const line=key=>pts.map((p,i)=>((i===0?"M":"L")+X(i).toFixed(1)+","+Y(p[key]).toFixed(1))).join(" ");
   let grid="";
-  [0.25,0.5,0.75].forEach(f=>{const v=mn+(mx-mn)*f;grid+='<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="'+cGrid+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">$'+Math.round(v).toLocaleString()+'</text>'});
+  [0,0.5,1].forEach(f=>{const v=mn+(mx-mn)*f;grid+='<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="'+cGrid+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">$'+Math.round(v).toLocaleString()+'</text>'});
   const startY=Y(10000);
   const dots=pts.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.equity)+'" r="3" fill="'+cEq+'"><title>'+esc(saudiFromUtc(p.time))+" — equity "+money(p.equity)+" · "+esc(p.label)+'</title></circle>').join("");
   const first=pts[0],last=pts[pts.length-1];
@@ -266,8 +266,7 @@ function drawChart(pts){
     +'<defs><linearGradient id="eqfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+cFill+'" stop-opacity="0.14"/><stop offset="100%" stop-color="'+cFill+'" stop-opacity="0.01"/></linearGradient></defs>'
     +grid
     +'<path d="'+area+'" fill="url(#eqfill)" stroke="none"/>'
-    +'<line x1="'+PL+'" y1="'+startY+'" x2="'+(W-PR)+'" y2="'+startY+'" stroke="'+cStart+'" stroke-dasharray="5 4"/>'
-    +'<text x="'+(W-PR)+'" y="'+(startY-6)+'" font-size="10" fill="'+cStart+'" text-anchor="end">$10,000 start</text>'
+    +(10000>=mn&&10000<=mx?'<line x1="'+PL+'" y1="'+startY+'" x2="'+(W-PR)+'" y2="'+startY+'" stroke="'+cStart+'" stroke-dasharray="5 4"/><text x="'+(W-PR)+'" y="'+(startY-6)+'" font-size="10" fill="'+cStart+'" text-anchor="end">$10,000 start</text>':"")
     +'<path d="'+line("balance")+'" fill="none" stroke="'+cBal+'" stroke-width="1.2"/>'
     +'<path d="'+line("equity")+'" fill="none" stroke="'+cEq+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
     +dots
@@ -286,25 +285,28 @@ function barChart(el,items,fmt,clickSym){
    +items.map((x,i)=>{const h=Math.abs(x.v)*sc,y=x.v>=0?zero-h:zero;return '<rect '+(clickSym?'data-sym="'+x.short+'" style="cursor:pointer" ':'')+'x="'+(PL+i*bw+3)+'" y="'+y+'" width="'+Math.max(bw-6,2)+'" height="'+Math.max(h,1)+'" rx="3" fill="'+(x.v>=0?cssVar("--pos"):cssVar("--coral"))+'"><title>'+esc(x.label)+": "+fmt(x.v)+'</title></rect><text x="'+(PL+i*bw+bw/2)+'" y="'+(H-18)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+esc(x.short)+'</text><text x="'+(PL+i*bw+bw/2)+'" y="'+(x.v>=0?y-4:y+h+12)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+fmt(x.v)+'</text>'}).join("")+'</svg>';
   if(clickSym)el.querySelectorAll("rect[data-sym]").forEach(r=>r.addEventListener("click",()=>{histState.sym=(histState.sym===r.dataset.sym?"ALL":r.dataset.sym);renderHistory(lastData);syncSymCtl();}));
 }
-function lineChart(el,vals,fmt,color,labels){
+function lineChart(el,vals,fmt,color,labels,base){
   if(vals.length<2){el.innerHTML='<p class="note">Not enough data yet.</p>';return;}
-  const W=960,H=220,PL=58,PR=14,PT=14,PB=26;
-  let mn=Math.min(...vals,0),mx=Math.max(...vals,0);const pad=(mx-mn)*0.15||1;mn-=pad;mx+=pad;
+  const W=960,H=220,PL=64,PR=14,PT=14,PB=26;
+  const dmn=Math.min(...vals),dmx=Math.max(...vals);
+  let mn=base===undefined?Math.min(dmn,0):dmn,mx=base===undefined?Math.max(dmx,0):dmx;
+  const pad=(mx-mn)*0.15||Math.max(Math.abs(mx)*0.01,1);mn-=pad;mx+=pad;
+  const baseV=base===undefined?0:base,showBase=baseV>=mn&&baseV<=mx;
   const X=i=>PL+i*(W-PL-PR)/(vals.length-1),Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
   const path=vals.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
-   +'<line x1="'+PL+'" y1="'+Y(0)+'" x2="'+(W-PR)+'" y2="'+Y(0)+'" stroke="'+cssVar("--chart-start")+'" stroke-dasharray="5 4"/>'
+   +(showBase?'<line x1="'+PL+'" y1="'+Y(baseV)+'" x2="'+(W-PR)+'" y2="'+Y(baseV)+'" stroke="'+cssVar("--chart-start")+'" stroke-dasharray="5 4"/>'+(base!==undefined?'<text x="'+(W-PR)+'" y="'+(Y(baseV)-6)+'" font-size="10" fill="'+cssVar("--chart-start")+'" text-anchor="end">$10,000 start</text>':""):"")
+   +[dmn,(dmn+dmx)/2,dmx].map(v=>'<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="'+cssVar("--chart-grid")+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(v)+'</text>').join("")
    +'<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/>'
    +vals.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+color+'"><title>'+esc(labels&&labels[i]?labels[i]+" — ":"")+fmt(v)+'</title></circle>').join("")
-   +'<text x="'+(PL-6)+'" y="'+(Y(mx-pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mx-pad)+'</text>'
-   +'<text x="'+(PL-6)+'" y="'+(Y(mn+pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mn+pad)+'</text></svg>';
+   +'</svg>';
 }
 function drawMainChart(d){
   const a=d.analytics||{},r=histState.range==="all"?1e9:+histState.range;
   const titles={cum:"Cumulative net P/L by trade",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L (equity change)"};
   $("main-chart-title").textContent=titles[histState.view];
   if(histState.view==="cum"){const v=(a.cum_net||[]).slice(-r);lineChart($("main-chart"),v,x=>signed(x,0),cssVar("--chart-equity"),v.map((_,i)=>"Trade "+( (a.cum_net.length-v.length)+i+1)));}
-  else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)));}
+  else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)),10000);}
   else if(histState.view==="dd"){const s=(a.dd_series||[]).slice(-Math.max(r,2));lineChart($("main-chart"),s.map(x=>-x.dd_pct),x=>Math.abs(x).toFixed(1)+"%",cssVar("--coral"),s.map(x=>saudiFromUtc(x.time)));}
   else barChart($("main-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
 }
@@ -357,25 +359,28 @@ function barChart(el,items,fmt,clickSym){
    +items.map((x,i)=>{const h=Math.abs(x.v)*sc,y=x.v>=0?zero-h:zero;return '<rect '+(clickSym?'data-sym="'+x.short+'" style="cursor:pointer" ':'')+'x="'+(PL+i*bw+3)+'" y="'+y+'" width="'+Math.max(bw-6,2)+'" height="'+Math.max(h,1)+'" rx="3" fill="'+(x.v>=0?cssVar("--pos"):cssVar("--coral"))+'"><title>'+esc(x.label)+": "+fmt(x.v)+'</title></rect><text x="'+(PL+i*bw+bw/2)+'" y="'+(H-18)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+esc(x.short)+'</text><text x="'+(PL+i*bw+bw/2)+'" y="'+(x.v>=0?y-4:y+h+12)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+fmt(x.v)+'</text>'}).join("")+'</svg>';
   if(clickSym)el.querySelectorAll("rect[data-sym]").forEach(r=>r.addEventListener("click",()=>{histState.sym=(histState.sym===r.dataset.sym?"ALL":r.dataset.sym);renderHistory(lastData);syncSymCtl();}));
 }
-function lineChart(el,vals,fmt,color,labels){
+function lineChart(el,vals,fmt,color,labels,base){
   if(vals.length<2){el.innerHTML='<p class="note">Not enough data yet.</p>';return;}
-  const W=960,H=220,PL=58,PR=14,PT=14,PB=26;
-  let mn=Math.min(...vals,0),mx=Math.max(...vals,0);const pad=(mx-mn)*0.15||1;mn-=pad;mx+=pad;
+  const W=960,H=220,PL=64,PR=14,PT=14,PB=26;
+  const dmn=Math.min(...vals),dmx=Math.max(...vals);
+  let mn=base===undefined?Math.min(dmn,0):dmn,mx=base===undefined?Math.max(dmx,0):dmx;
+  const pad=(mx-mn)*0.15||Math.max(Math.abs(mx)*0.01,1);mn-=pad;mx+=pad;
+  const baseV=base===undefined?0:base,showBase=baseV>=mn&&baseV<=mx;
   const X=i=>PL+i*(W-PL-PR)/(vals.length-1),Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
   const path=vals.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
-   +'<line x1="'+PL+'" y1="'+Y(0)+'" x2="'+(W-PR)+'" y2="'+Y(0)+'" stroke="'+cssVar("--chart-start")+'" stroke-dasharray="5 4"/>'
+   +(showBase?'<line x1="'+PL+'" y1="'+Y(baseV)+'" x2="'+(W-PR)+'" y2="'+Y(baseV)+'" stroke="'+cssVar("--chart-start")+'" stroke-dasharray="5 4"/>'+(base!==undefined?'<text x="'+(W-PR)+'" y="'+(Y(baseV)-6)+'" font-size="10" fill="'+cssVar("--chart-start")+'" text-anchor="end">$10,000 start</text>':""):"")
+   +[dmn,(dmn+dmx)/2,dmx].map(v=>'<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="'+cssVar("--chart-grid")+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(v)+'</text>').join("")
    +'<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/>'
    +vals.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+color+'"><title>'+esc(labels&&labels[i]?labels[i]+" — ":"")+fmt(v)+'</title></circle>').join("")
-   +'<text x="'+(PL-6)+'" y="'+(Y(mx-pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mx-pad)+'</text>'
-   +'<text x="'+(PL-6)+'" y="'+(Y(mn+pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mn+pad)+'</text></svg>';
+   +'</svg>';
 }
 function drawMainChart(d){
   const a=d.analytics||{},r=histState.range==="all"?1e9:+histState.range;
   const titles={cum:"Cumulative net P/L by trade",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L (equity change)"};
   $("main-chart-title").textContent=titles[histState.view];
   if(histState.view==="cum"){const v=(a.cum_net||[]).slice(-r);lineChart($("main-chart"),v,x=>signed(x,0),cssVar("--chart-equity"),v.map((_,i)=>"Trade "+( (a.cum_net.length-v.length)+i+1)));}
-  else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)));}
+  else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)),10000);}
   else if(histState.view==="dd"){const s=(a.dd_series||[]).slice(-Math.max(r,2));lineChart($("main-chart"),s.map(x=>-x.dd_pct),x=>Math.abs(x).toFixed(1)+"%",cssVar("--coral"),s.map(x=>saudiFromUtc(x.time)));}
   else barChart($("main-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
 }
