@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-16.9">
+<meta name="page-build" content="2026-12-16.10">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#F3EADB;--surface:#FFF9EE;--ink:#1E3329;--muted:#43564A;--forest:#2D493B;--forest2:#22392E;--gold:#2D493B;--gold-soft:#5A7A68;--coral:#FF7F50;--coral-ink:#A63E1F;--rule:#C4CDB9;--rule-soft:#E2DCC8;--pos:#1F6B3E;--neg:#A63A22;--chart-grid:#DDD6C2;--chart-axis:#43564A;--chart-start:#FF7F50;--chart-balance:#8A9A8C;--chart-equity:#2D493B;--chart-fill:#FF7F50;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--shadow:0 18px 40px rgba(45,73,59,.16),0 3px 10px rgba(45,73,59,.10)}
@@ -130,9 +130,9 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <div class="gate-card">
 <div class="gate-eyebrow">Aurum Sentinel</div>
 <h2 id="gate-title">Private track record</h2>
-<p id="gate-msg">This record is shared by invitation. Open your personal share link, or enter the owner PIN.</p>
-<input id="gate-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" aria-label="Owner PIN">
-<div class="gate-err" id="gate-err">Incorrect PIN — please try again.</div>
+<p id="gate-msg">This record is private. Open your personal share link, or enter your owner key.</p>
+<input id="gate-input" type="password" autocomplete="off" aria-label="Owner key" placeholder="Owner key" style="width:100%;max-width:300px;font-size:14px;letter-spacing:0;padding:12px">
+<div class="gate-err" id="gate-err">That key or link is not valid, expired, or revoked.</div>
 <button type="button" class="gate-go" id="gate-go">Unlock</button>
 <div class="gate-note">Demo simulation — not a broker account, no real funds traded.</div>
 </div>
@@ -209,7 +209,7 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.9 · All times Saudi Time</div>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.10 · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -459,15 +459,15 @@ document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");$("tab-"+b.dataset.tab).classList.add("active");
 }));
-const SB_URL="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/trackrecord?id=eq.1&select=data";
+const SB_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/get_trackrecord";
+const SB_REFRESH_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/request_refresh";
 const SB_KEY="sb_publishable_VQAOrTNUPHrWnP0kXLYfUA_3I6XZZrG";
+let accessToken="";
+try{accessToken=localStorage.getItem("aurum-access-token")||"";}catch(e){}
 function loadLive(){
-  return fetch(SB_URL,{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},cache:"no-store"})
+  return fetch(SB_RPC,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_token:accessToken}),cache:"no-store"})
     .then(r=>{if(!r.ok)throw new Error("supabase http "+r.status);return r.json()})
-    .then(rows=>{if(!rows||!rows.length||!rows[0].data)throw new Error("supabase empty");return rows[0].data;});
-}
-function loadFile(){
-  return fetch("data.json?ts="+Date.now()).then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json()});
+    .then(d=>{if(!d)throw new Error("access denied");return d;});
 }
 function showLive(d,msg){
   render(d);
@@ -475,7 +475,7 @@ function showLive(d,msg){
   const cm=Date.parse(String(d.meta.updated_at||"").replace(" UTC","Z").replace(" ","T"));const lm=d.live?Date.parse(d.live.marked_at):NaN;const fresh=d.live&&lm>=cm;n.textContent=(msg||"Record loaded")+" — desk cycle "+updLabel(d.meta)+(fresh?" · live mark "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":" · no fresh live mark — desk hourly figures shown; press Refresh with PIN")+".";
 }
 function fetchLatest(){
-  return loadLive().catch(()=>loadFile());
+  return loadLive();
 }
 function loadInitial(){
   const n=$("live-note");n.className="ok";n.style.display="block";n.textContent="Loading latest record…";
@@ -508,12 +508,6 @@ async function pinOk(pin){
   const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
   return hex===PIN_HASH;
 }
-const SHARE_HASH="becb73ad27a81058d3329960e892ba63311fed9f6a8d4340d2349b0d40bc8c6a";
-const SHARE_EXPIRY_MS=1798018080000; /* Wed 23 Dec 2026 12:28 Saudi Time */
-async function sha256Hex(text){
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
 let gateUnlocked=false;
 function unlockGate(){
   if(gateUnlocked)return;gateUnlocked=true;
@@ -525,35 +519,40 @@ function showGate(msg){
   $("gate-overlay").classList.add("open");
   setTimeout(()=>$("gate-input").focus(),50);
 }
-async function gateInit(){
+async function tryToken(token,fromLink){
+  accessToken=token||"";
   try{
-    if(sessionStorage.getItem("aurum-owner")==="1"){unlockGate();return;}
-  }catch(e){}
+    const d=await loadLive();
+    try{localStorage.setItem("aurum-access-token",accessToken);}catch(e){}
+    if(fromLink){try{history.replaceState(null,"",location.pathname);}catch(e){}}
+    unlockGate();
+    showLive(d);
+    return true;
+  }catch(e){
+    accessToken="";
+    try{localStorage.removeItem("aurum-access-token");}catch(e2){}
+    return false;
+  }
+}
+async function gateInit(){
   const token=new URLSearchParams(location.search).get("share");
   if(token){
-    const hex=await sha256Hex("aurum-share-"+token);
-    if(hex===SHARE_HASH){
-      if(Date.now()<SHARE_EXPIRY_MS){
-        try{history.replaceState(null,"",location.pathname);}catch(e){}
-        unlockGate();return;
-      }
-      showGate("This share link expired on Wed 23 Dec 2026 · 12:28 Saudi Time. Please ask the owner for a new link, or enter the owner PIN.");
-      return;
-    }
-    showGate("That share link is not valid. Please use the exact link you were sent, or enter the owner PIN.");
+    if(await tryToken(token,true))return;
+    showGate("That share link is not valid, expired, or revoked. Please ask the owner for a new link, or enter the owner key.");
     return;
+  }
+  if(accessToken){
+    if(await tryToken(accessToken,false))return;
   }
   showGate();
 }
-$("gate-input").addEventListener("input",()=>{$("gate-input").value=$("gate-input").value.replace(/\D/g,"").slice(0,4);$("gate-err").style.display="none";});
+$("gate-input").addEventListener("input",()=>{$("gate-err").style.display="none";});
 $("gate-input").addEventListener("keydown",e=>{if(e.key==="Enter")$("gate-go").click();});
 $("gate-go").addEventListener("click",async()=>{
-  const pin=$("gate-input").value;
-  if(pin.length!==4||!(await pinOk(pin))){
+  const key=$("gate-input").value.trim();
+  if(!key||!(await tryToken(key,false))){
     $("gate-err").style.display="block";$("gate-input").value="";$("gate-input").focus();return;
   }
-  try{sessionStorage.setItem("aurum-owner","1");}catch(e){}
-  unlockGate();
 });
 gateInit();
 const pinOverlay=$("pin-overlay"),pinInput=$("pin-input"),pinErr=$("pin-err"),refreshBtn=$("refresh-btn"),refreshLabel=$("refresh-label");
@@ -582,11 +581,13 @@ $("pin-go").addEventListener("click",async()=>{
     let sent=false;
     try{
       {
-        const r=await fetch("https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/refresh_requests",{
+        const r=await fetch(SB_REFRESH_RPC,{
           method:"POST",
-          headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
-          body:JSON.stringify({source:"pin-refresh"}),cache:"no-store"});
+          headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
+          body:JSON.stringify({p_token:accessToken}),cache:"no-store"});
         if(!r.ok)throw new Error("request http "+r.status);
+        const accepted=await r.json();
+        if(accepted!==true)throw new Error("owner key required for refresh");
         sent=true;
         try{localStorage.setItem("aurum-refresh-sent",String(Date.now()));}catch(e){}
       }
