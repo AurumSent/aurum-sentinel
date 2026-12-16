@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-16.11">
+<meta name="page-build" content="2026-12-16.12-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#F3EADB;--surface:#FFF9EE;--ink:#1E3329;--muted:#43564A;--forest:#2D493B;--forest2:#22392E;--gold:#2D493B;--gold-soft:#5A7A68;--coral:#FF7F50;--coral-ink:#A63E1F;--rule:#C4CDB9;--rule-soft:#E2DCC8;--pos:#1F6B3E;--neg:#A63A22;--chart-grid:#DDD6C2;--chart-axis:#43564A;--chart-start:#FF7F50;--chart-balance:#8A9A8C;--chart-equity:#2D493B;--chart-fill:#FF7F50;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--shadow:0 18px 40px rgba(45,73,59,.16),0 3px 10px rgba(45,73,59,.10)}
@@ -37,28 +37,6 @@ h1{color:#F3EADB;font-family:var(--serif);font-size:46px;font-weight:400;letter-
 @keyframes spin{to{transform:rotate(360deg)}}
 .meta{color:#E7DFCB;font-size:12.5px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(243,234,219,.30);position:relative;z-index:1}
 .meta b{color:#fff;font-weight:700}
-.pin-overlay{display:none;position:fixed;inset:0;background:rgba(30,51,41,.65);z-index:50;align-items:center;justify-content:center;padding:16px}
-.pin-overlay.open{display:flex}
-.pin-card{background:var(--paper);border-top:5px solid var(--coral);border-radius:18px;box-shadow:var(--shadow);padding:30px;max-width:330px;width:100%;text-align:center}
-.pin-card h3{font-family:var(--serif);font-size:21px;font-weight:400;margin-bottom:6px}
-.pin-card p{font-size:13px;color:var(--muted);margin-bottom:16px}
-.pin-card input{width:170px;text-align:center;font-size:24px;letter-spacing:9px;padding:10px 6px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);outline:none}
-.pin-card input:focus{border-color:var(--coral)}
-.pin-err{display:none;color:var(--neg);font-size:12.5px;margin-top:10px}
-.pin-actions{display:flex;gap:10px;justify-content:center;margin-top:18px}
-.pin-actions button{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:10px 18px;cursor:pointer;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--muted)}
-.pin-actions .pin-go{background:var(--forest);border-color:var(--forest);color:#F3EADB}
-.gate-overlay{display:none;position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,var(--forest) 0%,var(--forest2) 70%);align-items:center;justify-content:center;padding:20px}
-.gate-overlay.open{display:flex}
-.gate-card{background:var(--paper);border-top:5px solid var(--coral);border-radius:20px;box-shadow:var(--shadow);padding:38px 34px;max-width:380px;width:100%;text-align:center}
-.gate-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--coral-ink)}
-.gate-card h2{font-family:var(--serif);font-size:30px;font-weight:400;margin:10px 0 8px;color:var(--ink)}
-.gate-card p{font-size:13.5px;color:var(--muted);margin-bottom:18px}
-.gate-card input{width:170px;text-align:center;font-size:24px;letter-spacing:9px;padding:10px 6px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);outline:none}
-.gate-card input:focus{border-color:var(--coral)}
-.gate-err{display:none;color:var(--neg);font-size:12.5px;margin-top:10px}
-.gate-go{display:block;margin:18px auto 0;background:var(--forest);border:1px solid var(--forest);color:#F3EADB;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:12px 26px;cursor:pointer;border-radius:999px}
-.gate-note{font-size:11.5px;color:var(--muted);margin-top:16px;font-style:italic}
 #live-note{display:none;font-size:13px;color:var(--muted);margin:22px 0 0;padding:12px 16px;background:var(--surface);border:1px solid var(--rule-soft);border-left:5px solid var(--forest);border-radius:12px}
 #live-note.err{display:block;color:var(--neg);border-left-color:var(--coral)}
 #live-note.ok{display:block}
@@ -117,41 +95,8 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on PIN Refresh. Not a broker account, no real funds traded.</div>
 <div class="meta" id="meta-line">Loading latest record…</div>
 </div></header>
-<div class="pin-overlay" id="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-title">
-<div class="pin-card">
-<h3 id="pin-title">Enter PIN to refresh</h3>
-<p>Enter your 4-digit PIN to load the latest results.</p>
-<input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" aria-label="4-digit PIN">
-<div class="pin-err" id="pin-err">Incorrect PIN — please try again.</div>
-<div class="pin-actions"><button type="button" id="pin-cancel">Cancel</button><button type="button" class="pin-go" id="pin-go">Refresh</button></div>
-</div>
-</div>
-<div class="gate-overlay" id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-<div class="gate-card">
-<div class="gate-eyebrow">Aurum Sentinel</div>
-<h2 id="gate-title">Private track record</h2>
-<p id="gate-msg">This record is private. Open your personal share link, or enter your owner key.</p>
-<input id="gate-input" type="password" autocomplete="off" aria-label="Owner key" placeholder="Owner key" style="width:100%;max-width:300px;font-size:14px;letter-spacing:0;padding:12px">
-<div class="gate-err" id="gate-err">That key or link is not valid, expired, or revoked.</div>
-<button type="button" class="gate-go" id="gate-go">Unlock</button>
-<div class="gate-note">Demo simulation — not a broker account, no real funds traded.</div>
-</div>
-</div>
 <div class="wrap">
 <div id="live-note" class="ok" style="display:block">Loading latest record…</div>
-<div class="panel" id="admin-panel" style="display:none;border-top:5px solid var(--coral)"><h3>Owner controls</h3>
-<div class="note" id="admin-status">Checking access…</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
-<button type="button" class="gate-go" id="admin-lock" style="margin:0">Lock site</button>
-<button type="button" class="gate-go" id="admin-unlock" style="margin:0">Unlock site</button>
-<button type="button" class="gate-go" id="admin-extend" style="margin:0">Extend friend +7 days</button>
-<button type="button" class="gate-go" id="admin-revoke" style="margin:0">Revoke friend link</button>
-</div>
-<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-<input id="admin-newkey" type="password" autocomplete="off" placeholder="New owner key (min 16 chars)" aria-label="New owner key" style="flex:1;min-width:220px;padding:11px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink)">
-<button type="button" class="gate-go" id="admin-changekey" style="margin:0">Change owner key</button>
-</div>
-<div class="note" id="admin-msg" style="margin-top:10px"></div></div>
 
 <div class="panel" id="live-panel" style="display:none"><h3>Live mark</h3><div class="recon" id="live-mark"></div><div class="note" id="live-mark-note"></div></div>
 <div class="kpis" id="kpis"><p class="note">Loading…</p></div>
@@ -223,7 +168,7 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.11 · All times Saudi Time</div>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.12-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -473,20 +418,18 @@ document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");$("tab-"+b.dataset.tab).classList.add("active");
 }));
-const SB_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/get_trackrecord";
-const SB_REFRESH_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/request_refresh";
+const SB_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/get_trackrecord_public";
+const SB_REFRESH_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/request_refresh_public";
 const SB_KEY="sb_publishable_VQAOrTNUPHrWnP0kXLYfUA_3I6XZZrG";
-let accessToken="";
-try{accessToken=localStorage.getItem("aurum-access-token")||"";}catch(e){}
 function loadLive(){
-  return fetch(SB_RPC,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_token:accessToken}),cache:"no-store"})
+  return fetch(SB_RPC,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({}),cache:"no-store"})
     .then(r=>{if(!r.ok)throw new Error("supabase http "+r.status);return r.json()})
     .then(d=>{if(!d)throw new Error("access denied");return d;});
 }
 function showLive(d,msg){
   render(d);
   const n=$("live-note");n.className="ok";n.style.display="block";
-  const cm=Date.parse(String(d.meta.updated_at||"").replace(" UTC","Z").replace(" ","T"));const lm=d.live?Date.parse(d.live.marked_at):NaN;const fresh=d.live&&lm>=cm;n.textContent=(msg||"Record loaded")+" — desk cycle "+updLabel(d.meta)+(fresh?" · live mark "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":" · no fresh live mark — desk hourly figures shown; press Refresh with PIN")+".";
+  const cm=Date.parse(String(d.meta.updated_at||"").replace(" UTC","Z").replace(" ","T"));const lm=d.live?Date.parse(d.live.marked_at):NaN;const fresh=d.live&&lm>=cm;n.textContent=(msg||"Record loaded")+" — desk cycle "+updLabel(d.meta)+(fresh?" · live mark "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":" · no fresh live mark — desk hourly figures shown; press Refresh")+".";
 }
 function fetchLatest(){
   return loadLive();
@@ -516,95 +459,10 @@ function showChecked(checkedAt,snapshotMeta){
 (function restoreChecked(){
   try{const v=localStorage.getItem("aurum-last-checked");if(v){const d=new Date(v);if(!isNaN(d))showChecked(d,null);}}catch(e){}
 })();
-const PIN_HASH="fc17d9581b0edc8ed0e50d949885898daefd556e9789f9792de907644e920283";
-async function pinOk(pin){
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("aurum-refresh-"+pin));
-  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-  return hex===PIN_HASH;
-}
-let gateUnlocked=false;
-function unlockGate(){
-  if(gateUnlocked)return;gateUnlocked=true;
-  $("gate-overlay").classList.remove("open");
-  loadInitial();
-  setTimeout(refreshAdmin,300);
-}
-function showGate(msg){
-  if(msg)$("gate-msg").textContent=msg;
-  $("gate-overlay").classList.add("open");
-  setTimeout(()=>$("gate-input").focus(),50);
-}
-async function tryToken(token,fromLink){
-  accessToken=token||"";
-  try{
-    const d=await loadLive();
-    try{localStorage.setItem("aurum-access-token",accessToken);}catch(e){}
-    if(fromLink){try{history.replaceState(null,"",location.pathname);}catch(e){}}
-    unlockGate();
-    showLive(d);
-    return true;
-  }catch(e){
-    accessToken="";
-    try{localStorage.removeItem("aurum-access-token");}catch(e2){}
-    return false;
-  }
-}
-async function gateInit(){
-  const token=new URLSearchParams(location.search).get("share");
-  if(token){
-    if(await tryToken(token,true))return;
-    showGate("That share link is not valid, expired, or revoked. Please ask the owner for a new link, or enter the owner key.");
-    return;
-  }
-  if(accessToken){
-    if(await tryToken(accessToken,false))return;
-  }
-  showGate();
-}
-$("gate-input").addEventListener("input",()=>{$("gate-err").style.display="none";});
-$("gate-input").addEventListener("keydown",e=>{if(e.key==="Enter")$("gate-go").click();});
-$("gate-go").addEventListener("click",async()=>{
-  const key=$("gate-input").value.trim();
-  if(!key||!(await tryToken(key,false))){
-    $("gate-err").style.display="block";$("gate-input").value="";$("gate-input").focus();return;
-  }
-});
-gateInit();
+loadInitial();
 
-async function rpc(name,args){
-  const r=await fetch("https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args),cache:"no-store"});
-  if(!r.ok)throw new Error(name+" http "+r.status);
-  return r.json();
-}
-async function refreshAdmin(){
-  try{
-    const st=await rpc("access_status",{p_token:accessToken});
-    if(!st||st.label!=="owner"){$("admin-panel").style.display="none";return;}
-    $("admin-panel").style.display="block";
-    $("admin-status").textContent="Site is "+(st.locked?"LOCKED — friend link gets no data":"UNLOCKED")+" · Friend link "+(st.friend_revoked?"revoked":"active")+(st.friend_expires_at?" · expires "+saudiLabel(new Date(st.friend_expires_at)):"");
-  }catch(e){}
-}
-function adminMsg(m){$("admin-msg").textContent=m;}
-$("admin-lock").addEventListener("click",async()=>{try{adminMsg(await rpc("set_site_lock",{p_owner_token:accessToken,p_locked:true})?"Site locked. Friend link now gets no data.":"Lock failed.");refreshAdmin();}catch(e){adminMsg("Lock failed: "+e.message);}});
-$("admin-unlock").addEventListener("click",async()=>{try{adminMsg(await rpc("set_site_lock",{p_owner_token:accessToken,p_locked:false})?"Site unlocked.":"Unlock failed.");refreshAdmin();}catch(e){adminMsg("Unlock failed: "+e.message);}});
-$("admin-extend").addEventListener("click",async()=>{try{const v=await rpc("extend_share",{p_owner_token:accessToken,p_label:"friend-7d",p_days:7});adminMsg(v?"Friend link extended to "+saudiLabel(new Date(v))+".":"Extend failed.");refreshAdmin();}catch(e){adminMsg("Extend failed: "+e.message);}});
-$("admin-revoke").addEventListener("click",async()=>{if(!confirm("Revoke friend link now?"))return;try{adminMsg(await rpc("revoke_share",{p_owner_token:accessToken,p_label:"friend-7d"})?"Friend link revoked.":"Revoke failed.");refreshAdmin();}catch(e){adminMsg("Revoke failed: "+e.message);}});
-$("admin-changekey").addEventListener("click",async()=>{const nk=$("admin-newkey").value.trim();if(nk.length<16){adminMsg("New owner key must be at least 16 characters.");return;}try{const ok=await rpc("change_owner_key",{p_current:accessToken,p_new:nk});if(ok){accessToken=nk;try{localStorage.setItem("aurum-access-token",nk);}catch(e){}$("admin-newkey").value="";adminMsg("Owner key changed. Old key no longer works.");}else adminMsg("Change failed.");}catch(e){adminMsg("Change failed: "+e.message);}});
-const pinOverlay=$("pin-overlay"),pinInput=$("pin-input"),pinErr=$("pin-err"),refreshBtn=$("refresh-btn"),refreshLabel=$("refresh-label");
-function openPin(){pinErr.style.display="none";pinInput.value="";pinOverlay.classList.add("open");setTimeout(()=>pinInput.focus(),50);}
-function closePin(){pinOverlay.classList.remove("open");pinInput.value="";}
-refreshBtn.addEventListener("click",openPin);
-$("pin-cancel").addEventListener("click",closePin);
-pinOverlay.addEventListener("click",e=>{if(e.target===pinOverlay)closePin();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pinOverlay.classList.contains("open"))closePin();});
-pinInput.addEventListener("input",()=>{pinInput.value=pinInput.value.replace(/\D/g,"").slice(0,4);pinErr.style.display="none";});
-pinInput.addEventListener("keydown",e=>{if(e.key==="Enter")$("pin-go").click();});
-$("pin-go").addEventListener("click",async()=>{
-  const pin=pinInput.value;
-  if(pin.length!==4||!(await pinOk(pin))){
-    pinErr.style.display="block";pinInput.value="";pinInput.focus();return;
-  }
-  closePin();
+const refreshBtn=$("refresh-btn"),refreshLabel=$("refresh-label");
+refreshBtn.addEventListener("click",async()=>{
   refreshBtn.disabled=true;refreshBtn.classList.add("loading");refreshLabel.textContent="Refreshing…";
   const note=$("live-note");note.className="ok";note.style.display="block";
   note.textContent="Request sent — updating current P&L…";
@@ -619,10 +477,10 @@ $("pin-go").addEventListener("click",async()=>{
         const r=await fetch(SB_REFRESH_RPC,{
           method:"POST",
           headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
-          body:JSON.stringify({p_token:accessToken}),cache:"no-store"});
+          body:JSON.stringify({}),cache:"no-store"});
         if(!r.ok)throw new Error("request http "+r.status);
         const accepted=await r.json();
-        if(accepted!==true)throw new Error("owner key required for refresh");
+        if(accepted!==true)throw new Error("refresh request refused");
         sent=true;
         try{localStorage.setItem("aurum-refresh-sent",String(Date.now()));}catch(e){}
       }
