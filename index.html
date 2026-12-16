@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-15.8">
+<meta name="page-build" content="2026-12-16.9">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#F3EADB;--surface:#FFF9EE;--ink:#1E3329;--muted:#43564A;--forest:#2D493B;--forest2:#22392E;--gold:#2D493B;--gold-soft:#5A7A68;--coral:#FF7F50;--coral-ink:#A63E1F;--rule:#C4CDB9;--rule-soft:#E2DCC8;--pos:#1F6B3E;--neg:#A63A22;--chart-grid:#DDD6C2;--chart-axis:#43564A;--chart-start:#FF7F50;--chart-balance:#8A9A8C;--chart-equity:#2D493B;--chart-fill:#FF7F50;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--shadow:0 18px 40px rgba(45,73,59,.16),0 3px 10px rgba(45,73,59,.10)}
@@ -48,6 +48,17 @@ h1{color:#F3EADB;font-family:var(--serif);font-size:46px;font-weight:400;letter-
 .pin-actions{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .pin-actions button{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:10px 18px;cursor:pointer;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--muted)}
 .pin-actions .pin-go{background:var(--forest);border-color:var(--forest);color:#F3EADB}
+.gate-overlay{display:none;position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,var(--forest) 0%,var(--forest2) 70%);align-items:center;justify-content:center;padding:20px}
+.gate-overlay.open{display:flex}
+.gate-card{background:var(--paper);border-top:5px solid var(--coral);border-radius:20px;box-shadow:var(--shadow);padding:38px 34px;max-width:380px;width:100%;text-align:center}
+.gate-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--coral-ink)}
+.gate-card h2{font-family:var(--serif);font-size:30px;font-weight:400;margin:10px 0 8px;color:var(--ink)}
+.gate-card p{font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.gate-card input{width:170px;text-align:center;font-size:24px;letter-spacing:9px;padding:10px 6px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);outline:none}
+.gate-card input:focus{border-color:var(--coral)}
+.gate-err{display:none;color:var(--neg);font-size:12.5px;margin-top:10px}
+.gate-go{display:block;margin:18px auto 0;background:var(--forest);border:1px solid var(--forest);color:#F3EADB;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:12px 26px;cursor:pointer;border-radius:999px}
+.gate-note{font-size:11.5px;color:var(--muted);margin-top:16px;font-style:italic}
 #live-note{display:none;font-size:13px;color:var(--muted);margin:22px 0 0;padding:12px 16px;background:var(--surface);border:1px solid var(--rule-soft);border-left:5px solid var(--forest);border-radius:12px}
 #live-note.err{display:block;color:var(--neg);border-left-color:var(--coral)}
 #live-note.ok{display:block}
@@ -113,6 +124,17 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" aria-label="4-digit PIN">
 <div class="pin-err" id="pin-err">Incorrect PIN — please try again.</div>
 <div class="pin-actions"><button type="button" id="pin-cancel">Cancel</button><button type="button" class="pin-go" id="pin-go">Refresh</button></div>
+</div>
+</div>
+<div class="gate-overlay" id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<div class="gate-card">
+<div class="gate-eyebrow">Aurum Sentinel</div>
+<h2 id="gate-title">Private track record</h2>
+<p id="gate-msg">This record is shared by invitation. Open your personal share link, or enter the owner PIN.</p>
+<input id="gate-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" aria-label="Owner PIN">
+<div class="gate-err" id="gate-err">Incorrect PIN — please try again.</div>
+<button type="button" class="gate-go" id="gate-go">Unlock</button>
+<div class="gate-note">Demo simulation — not a broker account, no real funds traded.</div>
 </div>
 </div>
 <div class="wrap">
@@ -187,7 +209,7 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-15.8 · All times Saudi Time</div>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.9 · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -465,7 +487,6 @@ function loadInitial(){
     const rb=$("retry-load");if(rb)rb.addEventListener("click",loadInitial);
   });
 }
-loadInitial();
 function saudiLabel(date){
   try{
     const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(date);
@@ -487,6 +508,54 @@ async function pinOk(pin){
   const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
   return hex===PIN_HASH;
 }
+const SHARE_HASH="becb73ad27a81058d3329960e892ba63311fed9f6a8d4340d2349b0d40bc8c6a";
+const SHARE_EXPIRY_MS=1798018080000; /* Wed 23 Dec 2026 12:28 Saudi Time */
+async function sha256Hex(text){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+let gateUnlocked=false;
+function unlockGate(){
+  if(gateUnlocked)return;gateUnlocked=true;
+  $("gate-overlay").classList.remove("open");
+  loadInitial();
+}
+function showGate(msg){
+  if(msg)$("gate-msg").textContent=msg;
+  $("gate-overlay").classList.add("open");
+  setTimeout(()=>$("gate-input").focus(),50);
+}
+async function gateInit(){
+  try{
+    if(sessionStorage.getItem("aurum-owner")==="1"){unlockGate();return;}
+  }catch(e){}
+  const token=new URLSearchParams(location.search).get("share");
+  if(token){
+    const hex=await sha256Hex("aurum-share-"+token);
+    if(hex===SHARE_HASH){
+      if(Date.now()<SHARE_EXPIRY_MS){
+        try{history.replaceState(null,"",location.pathname);}catch(e){}
+        unlockGate();return;
+      }
+      showGate("This share link expired on Wed 23 Dec 2026 · 12:28 Saudi Time. Please ask the owner for a new link, or enter the owner PIN.");
+      return;
+    }
+    showGate("That share link is not valid. Please use the exact link you were sent, or enter the owner PIN.");
+    return;
+  }
+  showGate();
+}
+$("gate-input").addEventListener("input",()=>{$("gate-input").value=$("gate-input").value.replace(/\D/g,"").slice(0,4);$("gate-err").style.display="none";});
+$("gate-input").addEventListener("keydown",e=>{if(e.key==="Enter")$("gate-go").click();});
+$("gate-go").addEventListener("click",async()=>{
+  const pin=$("gate-input").value;
+  if(pin.length!==4||!(await pinOk(pin))){
+    $("gate-err").style.display="block";$("gate-input").value="";$("gate-input").focus();return;
+  }
+  try{sessionStorage.setItem("aurum-owner","1");}catch(e){}
+  unlockGate();
+});
+gateInit();
 const pinOverlay=$("pin-overlay"),pinInput=$("pin-input"),pinErr=$("pin-err"),refreshBtn=$("refresh-btn"),refreshLabel=$("refresh-label");
 function openPin(){pinErr.style.display="none";pinInput.value="";pinOverlay.classList.add("open");setTimeout(()=>pinInput.focus(),50);}
 function closePin(){pinOverlay.classList.remove("open");pinInput.value="";}
