@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-16.10">
+<meta name="page-build" content="2026-12-16.11">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#F3EADB;--surface:#FFF9EE;--ink:#1E3329;--muted:#43564A;--forest:#2D493B;--forest2:#22392E;--gold:#2D493B;--gold-soft:#5A7A68;--coral:#FF7F50;--coral-ink:#A63E1F;--rule:#C4CDB9;--rule-soft:#E2DCC8;--pos:#1F6B3E;--neg:#A63A22;--chart-grid:#DDD6C2;--chart-axis:#43564A;--chart-start:#FF7F50;--chart-balance:#8A9A8C;--chart-equity:#2D493B;--chart-fill:#FF7F50;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--shadow:0 18px 40px rgba(45,73,59,.16),0 3px 10px rgba(45,73,59,.10)}
@@ -139,6 +139,20 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 </div>
 <div class="wrap">
 <div id="live-note" class="ok" style="display:block">Loading latest record…</div>
+<div class="panel" id="admin-panel" style="display:none;border-top:5px solid var(--coral)"><h3>Owner controls</h3>
+<div class="note" id="admin-status">Checking access…</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+<button type="button" class="gate-go" id="admin-lock" style="margin:0">Lock site</button>
+<button type="button" class="gate-go" id="admin-unlock" style="margin:0">Unlock site</button>
+<button type="button" class="gate-go" id="admin-extend" style="margin:0">Extend friend +7 days</button>
+<button type="button" class="gate-go" id="admin-revoke" style="margin:0">Revoke friend link</button>
+</div>
+<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<input id="admin-newkey" type="password" autocomplete="off" placeholder="New owner key (min 16 chars)" aria-label="New owner key" style="flex:1;min-width:220px;padding:11px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink)">
+<button type="button" class="gate-go" id="admin-changekey" style="margin:0">Change owner key</button>
+</div>
+<div class="note" id="admin-msg" style="margin-top:10px"></div></div>
+
 <div class="panel" id="live-panel" style="display:none"><h3>Live mark</h3><div class="recon" id="live-mark"></div><div class="note" id="live-mark-note"></div></div>
 <div class="kpis" id="kpis"><p class="note">Loading…</p></div>
 <div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
@@ -209,7 +223,7 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.10 · All times Saudi Time</div>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.11 · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -513,6 +527,7 @@ function unlockGate(){
   if(gateUnlocked)return;gateUnlocked=true;
   $("gate-overlay").classList.remove("open");
   loadInitial();
+  setTimeout(refreshAdmin,300);
 }
 function showGate(msg){
   if(msg)$("gate-msg").textContent=msg;
@@ -555,6 +570,26 @@ $("gate-go").addEventListener("click",async()=>{
   }
 });
 gateInit();
+
+async function rpc(name,args){
+  const r=await fetch("https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args),cache:"no-store"});
+  if(!r.ok)throw new Error(name+" http "+r.status);
+  return r.json();
+}
+async function refreshAdmin(){
+  try{
+    const st=await rpc("access_status",{p_token:accessToken});
+    if(!st||st.label!=="owner"){$("admin-panel").style.display="none";return;}
+    $("admin-panel").style.display="block";
+    $("admin-status").textContent="Site is "+(st.locked?"LOCKED — friend link gets no data":"UNLOCKED")+" · Friend link "+(st.friend_revoked?"revoked":"active")+(st.friend_expires_at?" · expires "+saudiLabel(new Date(st.friend_expires_at)):"");
+  }catch(e){}
+}
+function adminMsg(m){$("admin-msg").textContent=m;}
+$("admin-lock").addEventListener("click",async()=>{try{adminMsg(await rpc("set_site_lock",{p_owner_token:accessToken,p_locked:true})?"Site locked. Friend link now gets no data.":"Lock failed.");refreshAdmin();}catch(e){adminMsg("Lock failed: "+e.message);}});
+$("admin-unlock").addEventListener("click",async()=>{try{adminMsg(await rpc("set_site_lock",{p_owner_token:accessToken,p_locked:false})?"Site unlocked.":"Unlock failed.");refreshAdmin();}catch(e){adminMsg("Unlock failed: "+e.message);}});
+$("admin-extend").addEventListener("click",async()=>{try{const v=await rpc("extend_share",{p_owner_token:accessToken,p_label:"friend-7d",p_days:7});adminMsg(v?"Friend link extended to "+saudiLabel(new Date(v))+".":"Extend failed.");refreshAdmin();}catch(e){adminMsg("Extend failed: "+e.message);}});
+$("admin-revoke").addEventListener("click",async()=>{if(!confirm("Revoke friend link now?"))return;try{adminMsg(await rpc("revoke_share",{p_owner_token:accessToken,p_label:"friend-7d"})?"Friend link revoked.":"Revoke failed.");refreshAdmin();}catch(e){adminMsg("Revoke failed: "+e.message);}});
+$("admin-changekey").addEventListener("click",async()=>{const nk=$("admin-newkey").value.trim();if(nk.length<16){adminMsg("New owner key must be at least 16 characters.");return;}try{const ok=await rpc("change_owner_key",{p_current:accessToken,p_new:nk});if(ok){accessToken=nk;try{localStorage.setItem("aurum-access-token",nk);}catch(e){}$("admin-newkey").value="";adminMsg("Owner key changed. Old key no longer works.");}else adminMsg("Change failed.");}catch(e){adminMsg("Change failed: "+e.message);}});
 const pinOverlay=$("pin-overlay"),pinInput=$("pin-input"),pinErr=$("pin-err"),refreshBtn=$("refresh-btn"),refreshLabel=$("refresh-label");
 function openPin(){pinErr.style.display="none";pinInput.value="";pinOverlay.classList.add("open");setTimeout(()=>pinInput.focus(),50);}
 function closePin(){pinOverlay.classList.remove("open");pinInput.value="";}
