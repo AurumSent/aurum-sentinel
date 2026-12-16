@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-16.18-public">
+<meta name="page-build" content="2026-12-16.19-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#F3EADB;--surface:#FFF9EE;--ink:#1E3329;--muted:#43564A;--forest:#2D493B;--forest2:#22392E;--gold:#2D493B;--gold-soft:#5A7A68;--coral:#FF7F50;--coral-ink:#A63E1F;--rule:#C4CDB9;--rule-soft:#E2DCC8;--pos:#1F6B3E;--neg:#A63A22;--chart-grid:#DDD6C2;--chart-axis:#43564A;--chart-start:#FF7F50;--chart-balance:#8A9A8C;--chart-equity:#2D493B;--chart-fill:#FF7F50;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--shadow:0 18px 40px rgba(45,73,59,.16),0 3px 10px rgba(45,73,59,.10)}
@@ -170,7 +170,7 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.18-public · All times Saudi Time</div>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.19-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -181,6 +181,9 @@ function price(sym,n){if(n===null||n===undefined)return "—";const d=sym==="XAU
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function saudiFromUtc(t){if(String(t).includes("Saudi"))return t;const d=new Date(String(t).replace(" UTC","Z").replace(" ","T"));return isNaN(d)?t:saudiLabel(d)}
 function updLabel(m){if(m&&m.updated_label)return String(m.updated_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time";if(m&&m.updated_at)return m.updated_at;return "—"}
+function agoLabel(ms){if(!ms||isNaN(ms))return "—";const s=Math.max(0,Math.floor((Date.now()-ms)/1000));if(s<45)return "just now";const m=Math.floor(s/60);if(m<60)return Math.max(1,m)+" min ago";const h=Math.floor(m/60);if(h<24)return h+"h"+(m%60?" "+(m%60)+"m":"")+" ago";const dd=Math.floor(h/24);return dd+"d"+(h%24?" "+(h%24)+"h":"")+" ago"}
+function updFlAge(){document.querySelectorAll(".fl-age").forEach(el=>{el.textContent=el.dataset.prefix+" ("+agoLabel(window.__flMarkMs)+")"})}
+setInterval(updFlAge,30000);
 function render(d){lastData=d;
   const m=d.meta,k=d.kpis,r=d.reconciliation,c=d.costs;
   $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · "+esc(m.refresh);
@@ -192,10 +195,11 @@ function render(d){lastData=d;
   const eqNow=lv0?lv0.equity:k.equity, flNow=lv0?lv0.floating:k.floating;
   const netNow=Math.round((eqNow-10000)*100)/100, netPctNow=Math.round((eqNow-10000))/100;
   const basis=lv0?"live":"desk hourly";
+  const flMarkMs=lv0?liveMs:cycleMs;window.__flMarkMs=flMarkMs;const flAge=agoLabel(flMarkMs);
   const kpi=[
     ["Balance",money(k.balance),"after closed trades & costs",""],
     ["Equity ("+basis+")",money(eqNow),lv0?"live mark · desk hourly "+money(k.equity):"desk hourly mark",""],
-    ["Floating P/L ("+basis+")",signed(flNow),d.open.length+" open"+(lv0?" · desk hourly "+signed(k.floating):""),cls(flNow)],
+    ['<span class="fl-age" data-prefix="Floating P/L">Floating P/L ('+flAge+')</span>',signed(flNow),d.open.length+" open"+(lv0?" · desk hourly "+signed(k.floating):" · desk hourly mark"),cls(flNow)],
     ["Net return ("+basis+")",(netPctNow>=0?"+":"−")+Math.abs(netPctNow).toFixed(2)+"%",signed(netNow)+" on equity · "+(k.net_balance_pct>=0?"+":"−")+Math.abs(k.net_balance_pct).toFixed(2)+"% balance",cls(netNow)],
     ["Max drawdown",k.max_dd_pct.toFixed(2)+"%","trough "+money(k.dd_trough)+" · "+esc(saudiFromUtc(k.dd_trough_time)),""],
     ["Win rate",k.win_rate.toFixed(1)+"%",k.wins+" wins · "+k.losses+" losses (gross)",""]
@@ -214,7 +218,7 @@ function render(d){lastData=d;
   const useLive=!!(lv0&&d.open.every(o=>o.live_floating!==undefined));
   const openSum=Math.round(d.open.reduce((a,o)=>a+(useLive?o.live_floating:o.floating),0)*100)/100;
   console.assert(Math.abs(openSum-flNow)<0.02,"open sum != KPI floating",openSum,flNow);
-  const openHtml=d.open.length?'<table><tr><th>Symbol</th><th>Direction</th><th class="num">Lot</th><th class="num">Entry</th><th class="num">'+(useLive?"Live price":"Mark")+'</th><th class="num">Floating P/L ('+basis+')</th><th>Opened</th></tr>'+d.open.map(o=>{const px=useLive?o.live_price:o.mark,fl=useLive?o.live_floating:o.floating;return '<tr><td><b>'+o.symbol+'</b></td><td class="'+(o.direction==="buy"?"buy":"sell")+'">'+o.direction+'</td><td class="num">'+o.lot+'</td><td class="num">'+price(o.symbol,o.entry)+'</td><td class="num">'+price(o.symbol,px)+'</td><td class="num '+cls(fl)+'">'+signed(fl)+'</td><td>'+o.opened+'</td></tr>'}).join("")+'<tr><td colspan="5"><b>Total floating ('+basis+')</b></td><td class="num '+cls(openSum)+'"><b>'+signed(openSum)+'</b></td><td></td></tr></table>':'<p>No open positions.</p>';
+  const openHtml=d.open.length?'<table><tr><th>Symbol</th><th>Direction</th><th class="num">Lot</th><th class="num">Entry</th><th class="num">'+(useLive?"Live price":"Mark")+'</th><th class="num fl-age" data-prefix="Floating P/L">Floating P/L ('+flAge+')</th><th>Opened</th></tr>'+d.open.map(o=>{const px=useLive?o.live_price:o.mark,fl=useLive?o.live_floating:o.floating;return '<tr><td><b>'+o.symbol+'</b></td><td class="'+(o.direction==="buy"?"buy":"sell")+'">'+o.direction+'</td><td class="num">'+o.lot+'</td><td class="num">'+price(o.symbol,o.entry)+'</td><td class="num">'+price(o.symbol,px)+'</td><td class="num '+cls(fl)+'">'+signed(fl)+'</td><td>'+o.opened+'</td></tr>'}).join("")+'<tr><td colspan="5"><b class="fl-age" data-prefix="Total floating">Total floating ('+flAge+')</b></td><td class="num '+cls(openSum)+'"><b>'+signed(openSum)+'</b></td><td></td></tr></table>':'<p>No open positions.</p>';
   $("open-table").innerHTML=openHtml;$("open-table-2").innerHTML=openHtml;
   $("open-hint").textContent=d.open.length+" open position"+(d.open.length===1?"":"s")+" · "+(useLive?"live prices — floating matches KPI exactly":"hourly bar-close marks");
   $("open-note").textContent=d.open_note;$("open-note-2").textContent=d.open_note;
