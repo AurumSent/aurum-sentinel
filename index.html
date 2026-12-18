@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.61-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
+<meta name="page-build" content="2026-12-18.62-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.61-public
+   Aurum Sentinel — redesign build 2026-12-18.62-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -1207,6 +1207,17 @@ body.modal-open .home-fab{display:none!important}
 .mt5-body{overscroll-behavior:auto;touch-action:pan-y}
 #mt5-canvas{touch-action:pan-y}
 .table-wrap,.history-table-wrap{overscroll-behavior-x:contain}
+
+/* ===== Website v2.0 FXBlue-style detail .62 ===== */
+.fx-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule-soft);border-radius:14px}
+.fx-wrap table{font-size:12px;white-space:nowrap}
+.fx-wrap th{position:sticky;top:0}
+.fx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.fx-card{border:1px solid var(--rule-soft);border-radius:14px;padding:14px;background:var(--surface)}
+.fx-card h3{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.fx-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dotted var(--rule-soft);font-size:13px}
+.fx-row:last-child{border-bottom:0}.fx-row b{text-align:right}
+.fx-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation frozen until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
@@ -1364,19 +1375,19 @@ body.modal-open .home-fab{display:none!important}
 <button type="button" class="tool-btn" id="export-csv">Export filtered CSV</button>
 <span class="filter-count" id="filter-count" aria-live="polite"></span>
 </form><div class="ctl" id="sym-ctl" role="group" aria-label="Symbol filter"></div>
-<div id="history-table"><p class="note">Loading…</p></div>
+<div id="history-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed ledger — Website v2.0</h2><div class="hint">Every closed trade, FXBlue-style detail. Scroll sideways on mobile; all times Saudi Time.</div><div id="fx-ledger"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-daily">
 <h2>Daily results</h2><div class="hint">Day P&amp;L is the change in equity from that day's day-start equity.</div>
 <div id="daily-table"><p class="note">Loading…</p></div><div class="note" id="daily-note"></div>
 <h2 style="margin-top:18px">Monthly results</h2>
-<div id="monthly-table"><p class="note">Loading…</p></div>
+<div id="monthly-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Calendar breakdown — Website v2.0</h2><div id="fx-calendar"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-stats">
 <h2>Statistics</h2><div class="hint">Closed trades only, unless labelled.</div>
 <div class="stats" id="stats-grid"><p class="note">Loading…</p></div>
 <h2>Results by symbol</h2>
-<div id="symbol-table"><p class="note">Loading…</p></div>
+<div id="symbol-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed statistics — Website v2.0</h2><div id="fx-summary"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-ai">
 <h2>AI &amp; decisions</h2><div class="hint">What the AI decided on each trade, and the technical picture behind it.</div>
@@ -1422,7 +1433,7 @@ body.modal-open .home-fab{display:none!important}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.61-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.62-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1873,7 +1884,7 @@ $("f-clear").addEventListener("click",clearFilters);syncToolbar();
 function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
 function exportCsv(){
  const rows=filteredRows.length?filteredRows:(lastData?applyFilters(lastData):[]);
- const head=["symbol","direction","opened","closed","lot","entry","exit","gross","costs","net","duration_h","r_multiple","exit_reason","ai_score","ai_provider"];
+ const head=["ticket","symbol","direction","opened","closed","lot","entry","exit","sl","tp","pips","points","gross","spread_entry","spread_exit","slippage","net","duration_h","r_multiple","balance_after","exit_reason","ai_score","ai_provider","regime","rsi","trend","mfe","mae","giveback"];
  const csv=[head.join(","),...rows.map(t=>head.map(h=>csvCell(t[h])).join(","))].join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="aurum-sentinel-trades.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("CSV exported — "+rows.length+" trades");
 }
@@ -2423,6 +2434,60 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
   if(sim)sim.textContent="Simulated ticks seeded from desk snapshot marks (published "+pub+(live?"; live mark "+live:"")+"), then a bounded simulated walk between publishes — indicative only, not a broker feed. Tap a symbol for chart + demo trade.";
  }
  sources();setInterval(sources,4000);
+})();
+</script>
+
+<script>
+/* Website v2.0 FXBlue-style detail .62 */
+(function(){
+ function esc(s){return String(s==null?"—":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+ function m(v){return v==null?"—":(v<0?"-$":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+ function sg(v){return v==null?"—":(v>=0?"+":"")+m(v).replace("$-","-$");}
+ function n2(v,suf){return v==null?"—":Number(v).toFixed(2)+(suf||"");}
+ function pc(v){return v==null?"—":Number(v).toFixed(1)+"%";}
+ function row(k,v){return '<div class="fx-row"><span>'+k+'</span><b>'+v+'</b></div>';}
+ function splitTable(title,rows,keyLabel){
+  if(!rows||!rows.length)return "";
+  var h='<h3 style="margin:16px 0 8px">'+title+'</h3><div class="fx-wrap"><table><thead><tr><th>'+keyLabel+'</th><th class="num">Trades</th><th class="num">Win % (net)</th><th class="num">Win % (gross)</th><th class="num">Lots</th><th class="num">Gross</th><th class="num">Slippage</th><th class="num">Net</th><th class="num">PF (net)</th><th class="num">PF (gross)</th><th class="num">Avg win (net)</th><th class="num">Avg loss (net)</th><th class="num">Expectancy (net)</th></tr></thead><tbody>';
+  h+=rows.map(function(r){return '<tr><td><b>'+esc(r.key)+'</b></td><td class="num">'+r.trades+'</td><td class="num">'+pc(r.win_rate_net)+'</td><td class="num">'+pc(r.win_rate_gross)+'</td><td class="num">'+n2(r.lots)+'</td><td class="num">'+sg(r.gross)+'</td><td class="num">'+m(r.costs)+'</td><td class="num"><b>'+sg(r.net)+'</b></td><td class="num">'+n2(r.pf_net)+'</td><td class="num">'+n2(r.pf_gross)+'</td><td class="num">'+sg(r.avg_win_net)+'</td><td class="num">'+sg(r.avg_loss_net)+'</td><td class="num">'+sg(r.expectancy_net)+'</td></tr>';}).join("");
+  return h+'</tbody></table></div>';
+ }
+ function renderFx(d){
+  if(!d||!d.closed)return;
+  var f=d.fxblue, led=document.getElementById("fx-ledger");
+  if(led){
+   var cols=["Ticket","Opened (Saudi)","Closed (Saudi)","Symbol","Type","Lots","Entry","Exit","SL","TP","Pips","Points","Duration","Gross","Spread in","Spread out","Slippage","Net","R","Balance after","AI","Provider","Regime","RSI","Trend","Exit reason","MFE","MAE","Giveback"];
+   var h='<div class="fx-wrap"><table><thead><tr>'+cols.map(function(c){return "<th>"+c+"</th>";}).join("")+'</tr></thead><tbody>';
+   h+=d.closed.slice().reverse().map(function(t){
+    function px(v){return v==null?"—":Number(v).toFixed(t.symbol==="XAUUSD"?2:(t.symbol.endsWith("JPY")?3:5));}
+    return '<tr><td>#'+(t.ticket||"—")+'</td><td>'+esc(t.opened)+'</td><td>'+esc(t.closed)+'</td><td><b>'+esc(t.symbol)+'</b></td><td class="'+(t.direction==="buy"?"buy":"sell")+'">'+esc(t.direction)+'</td><td class="num">'+n2(t.lot)+'</td><td class="num">'+px(t.entry)+'</td><td class="num">'+px(t.exit)+'</td><td class="num">'+px(t.sl)+'</td><td class="num">'+px(t.tp)+'</td><td class="num">'+(t.pips==null?"—":(t.pips>=0?"+":"")+t.pips)+'</td><td class="num">'+(t.points==null?"—":(t.points>=0?"+":"")+t.points)+'</td><td class="num">'+(t.duration_h==null?"—":t.duration_h+"h")+'</td><td class="num">'+sg(t.gross)+'</td><td class="num">'+m(t.spread_entry)+'</td><td class="num">'+m(t.spread_exit)+'</td><td class="num">'+m(t.slippage!=null?t.slippage:t.costs)+'</td><td class="num"><b>'+sg(t.net)+'</b></td><td class="num">'+(t.r_multiple==null?"—":(t.r_multiple>=0?"+":"")+t.r_multiple.toFixed(2)+"R")+'</td><td class="num">'+m(t.balance_after)+'</td><td class="num">'+(t.ai_score==null?"—":t.ai_score)+'</td><td>'+esc(t.ai_provider)+'</td><td>'+esc(t.regime)+'</td><td class="num">'+(t.rsi==null?"—":t.rsi)+'</td><td>'+esc(t.trend)+'</td><td>'+esc(t.exit_reason)+'</td><td class="num">'+sg(t.mfe)+'</td><td class="num">'+sg(t.mae)+'</td><td class="num">'+m(t.giveback)+'</td></tr>';
+   }).join("");
+   led.innerHTML=h+'</tbody></table></div><p class="fx-note">Ticket = ledger order. Gross already includes entry/exit spread (shown for detail, never subtracted twice); Net = Gross − Slippage. No fixed TP in this system, so TP is —. Pips: FX 0.0001 (JPY 0.01), gold $0.10; Points = smallest quoted digit. MFE/MAE from H1 bar high/low after the entry bar to the close bar, gross basis; Giveback = MFE − Gross.</p>';
+  }
+  var sum=document.getElementById("fx-summary");
+  if(sum&&f){
+   var s=f.summary;
+   sum.innerHTML='<p class="fx-note">Sample: <b>'+f.sample+' closed trades</b>. Gross = before slippage, spread already inside entry/exit prices. Net = gross − slippage. Small sample — treat ratios as descriptive, not proof of edge.</p><div class="fx-grid">'
+   +'<div class="fx-card"><h3>Performance</h3>'+row("Net P/L (closed)",sg(s.net))+row("Gross P/L",sg(s.gross))+row("Slippage (closed)",m(s.costs))+row("Spread entry / exit",m(f.costs_detail.spread_entry)+" / "+m(f.costs_detail.spread_exit))+row("Profit factor (net)",n2(f.summary.pf_net))+row("Profit factor (gross)",n2(s.pf_gross))+row("Expectancy (net)",sg(s.expectancy_net)+" / trade")+row("Expectancy (gross)",sg(s.expectancy_gross)+" / trade")+row("Expectancy",n2(f.expectancy_r,"R")+" / trade")+'</div>'
+   +'<div class="fx-card"><h3>Wins & losses</h3>'+row("Wins / losses (net)",s.wins_net+" / "+s.losses_net)+row("Win rate (net)",pc(s.win_rate_net))+row("Wins / losses (gross)",s.wins_gross+" / "+s.losses_gross)+row("Win rate (gross)",pc(s.win_rate_gross))+row("Avg win (net)",sg(s.avg_win_net))+row("Avg loss (net)",sg(s.avg_loss_net))+row("Avg win (gross)",sg(s.avg_win_gross))+row("Avg loss (gross)",sg(s.avg_loss_gross))+row("Payoff ratio (net)",n2(f.payoff_net))+row("Payoff ratio (gross)",n2(f.payoff_gross))+'</div>'
+   +'<div class="fx-card"><h3>Extremes & streaks</h3>'+row("Best trade (net)",sg(s.best_net))+row("Worst trade (net)",sg(s.worst_net))+row("Best trade (gross)",sg(s.best_gross))+row("Worst trade (gross)",sg(s.worst_gross))+row("Max consecutive wins (net)",f.consec_wins_net)+row("Max consecutive losses (net)",f.consec_losses_net)+row("Current streak (net)",f.current_streak_net>0?f.current_streak_net+" wins":(f.current_streak_net<0?Math.abs(f.current_streak_net)+" losses":"—"))+row("Total lots",n2(s.lots))+'</div>'
+   +'<div class="fx-card"><h3>Risk & duration</h3>'+row("Max drawdown",m(f.max_dd_usd)+" ("+n2(f.max_dd_pct,"%)"))+row("Recovery factor (closed net / max DD $)",n2(f.recovery_factor))+row("Sharpe (daily equity, ann.)",n2(f.sharpe_daily))+row("Sortino (daily equity, ann.)",n2(f.sortino_daily))+row("Sharpe sample",f.sharpe_days+" days — indicative only")+row("Avg duration",f.duration.avg_h+"h")+row("Median duration",f.duration.median_h+"h")+row("Duration range",f.duration.min_h+"h – "+f.duration.max_h+"h")+'</div>'
+   +'<div class="fx-card"><h3>MFE / MAE / giveback</h3>'+row("Avg MFE",sg(f.mfe_mae.avg_mfe))+row("Median MFE",sg(f.mfe_mae.median_mfe))+row("Avg MAE",sg(f.mfe_mae.avg_mae))+row("Median MAE",sg(f.mfe_mae.median_mae))+row("Avg giveback",m(f.mfe_mae.avg_giveback))+row("Median capture (gross/MFE)",n2(f.mfe_mae.median_capture))+'<p class="fx-note">'+esc(f.mfe_mae.note)+'</p></div>'
+   +'</div>'
+   +splitTable("Long vs short",[Object.assign({key:"Long (buy)"},f.long),Object.assign({key:"Short (sell)"},f.short)],"Direction")
+   +splitTable("By symbol — detailed",f.by_symbol,"Symbol");
+  }
+  var cal=document.getElementById("fx-calendar");
+  if(cal&&f){
+   cal.innerHTML=splitTable("Monthly — detailed (close month, Saudi)",f.monthly,"Month")
+   +splitTable("By weekday of close (Saudi)",f.by_weekday_close_saudi.filter(function(r){return r.trades>0;}),"Weekday")
+   +splitTable("By hour of close (Saudi)",f.by_hour_close_saudi,"Close hour")
+   +splitTable("By hour of open (Saudi)",f.by_hour_open_saudi,"Open hour")
+   +'<p class="fx-note">Weekday/hour/month splits sum to the same closed-trade gross and net totals above (builder-asserted every publish).</p>';
+  }
+ }
+ if(typeof render==="function"){var _r=render;render=function(d){_r(d);try{renderFx(d);}catch(e){}};}
+ if(typeof lastData!=="undefined"&&lastData)try{renderFx(lastData);}catch(e){}
 })();
 </script>
 </body>
