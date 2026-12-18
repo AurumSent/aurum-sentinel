@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.40-public">
+<meta name="page-build" content="2026-12-18.41-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.40-public
+   Aurum Sentinel — redesign build 2026-12-18.41-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -918,7 +918,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <div class="hero-tile"><div class="l">Floating P/L</div><div class="v" id="hero-float">—</div><div class="s">live mark, display only</div></div>
 </section><div class="kpis" id="kpis"><p class="note">Loading…</p></div>
 <div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
-<button type="button" class="mt5-entry" id="mt5-entry"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="#FFB59A" stroke-width="1.8"/><path d="M10 16.5 12.5 12l2 2.5L17 9" stroke="#FF7F50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>MT5 Simulator</b><small>Tap to see current &amp; closed desk trades in an MT5-style phone — plus your own $10,000 demo practice account.</small></span><span class="go">Open ▸</span></button>
+<button type="button" class="mt5-entry" id="mt5-entry"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="#FFB59A" stroke-width="1.8"/><path d="M10 16.5 12.5 12l2 2.5L17 9" stroke="#FF7F50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>MT5 Simulator</b><small>Tap to see current &amp; closed desk trades in an MT5-style phone — plus optional practice trades (separate, no fake balance).</small></span><span class="go">Open ▸</span></button>
 <div class="tabs" id="tabs" role="tablist">
 <button type="button" role="tab" aria-selected="true" data-tab="overview" class="active">Overview</button>
 <button type="button" role="tab" aria-selected="false" data-tab="open">Open trades</button>
@@ -956,7 +956,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 </section>
 
 <section class="tab" id="tab-mt5">
-<h2>MT5 Simulator</h2><div class="hint"><b>Trade</b> = desk current open trades · <b>History</b> = desk closed trades · your $10,000 demo practice stays separate. Simulated prices, no real trading, not affiliated with MetaQuotes.</div>
+<h2>MT5 Simulator</h2><div class="hint"><b>Trade</b> = desk current open trades · <b>History</b> = desk closed trades · balances shown are the desk's real paper balance/equity; practice trades stay separate with no fake account balance. Simulated prices, no real trading, not affiliated with MetaQuotes.</div>
 <div class="mt5-phone" id="mt5-phone">
 <div class="mt5-status"><span>Aurum Sentinel · Demo</span><span id="mt5-clock"></span></div>
 <div class="mt5-head"><div><b id="mt5-title">Quotes</b><small>Demo simulator — simulated prices, no real trading, not affiliated with MetaQuotes</small></div><div class="mt5-acct" id="mt5-acct"></div></div>
@@ -978,29 +978,28 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <button type="button" class="sell" id="mt5-sell"><b>SELL</b><span id="mt5-sell-px">—</span></button>
 <button type="button" class="buy" id="mt5-buy"><b>BUY</b><span id="mt5-buy-px">—</span></button>
 </div>
-<div class="mt5-note-line">Demo $10,000, saved on this device only — separate from desk results.</div>
+<div class="mt5-note-line">Practice trade only — saved on this device, separate from desk results. No demo account balance.</div>
 </div>
 <div class="mt5-view" id="mt5-view-trade">
 <div id="mt5-desk-acct"></div>
 <div class="mt5-sec"><span>Positions — Aurum Sentinel desk</span><span class="dots">···</span></div>
 <div id="mt5-desk-open"><div class="mt5-empty">Loading desk trades…</div></div>
-<div class="mt5-sec"><span>Your demo account</span><span class="dots">···</span></div>
-<div class="mt5-sum" id="mt5-sum"></div>
-<div class="mt5-sec"><span>Positions — your demo</span><span class="dots">···</span></div>
+<div class="mt5-sec"><span>Practice trades — yours, separate</span><span class="dots">···</span></div>
+<div class="mt5-note-line" id="mt5-my-float"></div>
 <div id="mt5-my-open"></div>
 </div>
 <div class="mt5-view" id="mt5-view-history">
 <div class="mt5-sec"><span>History — Aurum Sentinel desk</span><span class="dots">···</span></div>
 <div id="mt5-desk-closed"><div class="mt5-empty">Loading desk history…</div></div>
-<div class="mt5-sec"><span>History — your demo</span><span class="dots">···</span></div>
+<div class="mt5-sec"><span>History — your practice trades</span><span class="dots">···</span></div>
 <div id="mt5-my-closed"></div>
 </div>
 <div class="mt5-view" id="mt5-view-settings">
-<div class="mt5-sec"><span>Your demo account</span><span class="dots">···</span></div>
-<div class="mt5-sum" id="mt5-sum-2"></div>
-<button type="button" class="mt5-reset" id="mt5-reset">Reset demo account to $10,000</button>
+<div class="mt5-sec"><span>Aurum Sentinel desk account</span><span class="dots">···</span></div>
+<div id="mt5-desk-acct-2"></div>
+<button type="button" class="mt5-reset" id="mt5-reset">Clear my practice trades</button>
 <div class="mt5-sec"><span>About</span><span class="dots">···</span></div>
-<p class="mt5-about">Demo simulator — simulated prices, no real trading, not affiliated with MetaQuotes. Quotes tick from the paper desk's latest snapshot marks with a simulated walk between publishes, so they are indicative only and will differ from any broker feed. Your demo balance, positions and history are stored only in this browser (localStorage) and never affect the Aurum Sentinel track record. The desk trades shown in Trade and History are the paper simulation record — hourly decisions, no real funds.</p>
+<p class="mt5-about">Demo simulator — simulated prices, no real trading, not affiliated with MetaQuotes. Quotes tick from the paper desk's latest snapshot marks with a simulated walk between publishes, so they are indicative only and will differ from any broker feed. Balances shown are the Aurum Sentinel desk's real paper balance and equity from the snapshot — there is no fake demo account balance. Your practice positions and history are stored only in this browser (localStorage) and never affect the track record. The desk trades shown in Trade and History are the paper simulation record — hourly decisions, no real funds.</p>
 </div>
 </div>
 <nav class="mt5-nav" aria-label="Simulator"><div class="mt5-nav-inner">
@@ -1076,7 +1075,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.40-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.41-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1670,8 +1669,9 @@ function sumHtml(t){
 }
 function renderMine(){
  const t=totals();
- const s1=$("mt5-sum"),s2=$("mt5-sum-2");if(s1)s1.innerHTML=sumHtml(t);if(s2)s2.innerHTML=sumHtml(t);
- const ac=$("mt5-acct");if(ac)ac.innerHTML="Your demo<br><b>"+money(t.equity)+"</b> equity";
+ const mf=$("mt5-my-float");if(mf)mf.innerHTML=acct.positions.length?
+  'Practice floating only: <b>'+mtSigned(t.floating)+'</b> — not part of desk balance/equity above.':
+  'No practice trades open. Desk balance/equity above are the real paper-desk figures.';
  const mo=$("mt5-my-open");
  if(mo)mo.innerHTML=acct.positions.length?acct.positions.map(p=>{
   const x=bySym[p.sym],fl=floatOf(p);
@@ -1681,7 +1681,7 @@ function renderMine(){
    '<div class="mt5-meta">'+fmt(x,p.entry)+' → '+fmt(x,p.dir==="buy"?bid(x):ask(x))+
    (p.sl?' · SL '+fmt(x,p.sl):'')+(p.tp?' · TP '+fmt(x,p.tp):'')+' · '+esc(p.time)+'</div>'+
    '<button type="button" class="mt5-close" data-close="'+p.id+'">Close</button></div>';
- }).join(""):'<div class="mt5-empty">No open demo trades — tap a symbol in Quotes, then Buy or Sell.</div>';
+ }).join(""):'<div class="mt5-empty">No practice trades — tap a symbol in Quotes, then Buy or Sell.</div>';
  if(mo)mo.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closePos(+b.dataset.close,"Manual close"));
  const mc=$("mt5-my-closed");
  if(mc)mc.innerHTML=acct.history.length?acct.history.slice().reverse().map(p=>{
@@ -1690,7 +1690,7 @@ function renderMine(){
    ' <span class="mt5-dir-'+p.dir+'">'+p.dir+'</span> <span class="mt5-lot'+(p.dir==="sell"?" sell":"")+'">'+p.lot.toFixed(2)+'</span></span>'+
    '<span class="mt5-pl'+(p.profit<0?" neg":"")+'">'+mtMoney(p.profit)+'</span></div>'+
    '<div class="mt5-meta">'+fmt(x,p.entry)+' → '+fmt(x,p.exit)+' · '+esc(p.reason)+' · '+esc(p.closedTime)+'</div></div>';
- }).join(""):'<div class="mt5-empty">No closed demo trades yet.</div>';
+ }).join(""):'<div class="mt5-empty">No closed practice trades yet.</div>';
 }
 function renderDesk(){
  const d=deskRef,od=$("mt5-desk-open"),cd=$("mt5-desk-closed");
@@ -1722,12 +1722,15 @@ function renderDesk(){
    '<div class="mt5-note-line">'+(d.live?'Live mark '+esc(String(d.live.marked_label).replace(/ Riyadh$/,''))+' Saudi Time — same basis as headline Equity (live). Desk hourly: floating '+mtSigned(d.kpis.floating)+' · equity '+mtMoney(d.kpis.equity)+'. ':'Desk hourly mark — same basis as headline KPIs. ')+
    'Margin indicative at 1:100 (paper desk has no broker margin account). Paper simulation, hourly decisions, no real funds.</div>';
   const pb=$("mt5-plus");if(pb)pb.onclick=()=>showView("quotes");}
+ const ac=$("mt5-acct");if(ac)ac.innerHTML="Desk equity<br><b>"+money(eq)+"</b>";
+ const da2=$("mt5-desk-acct-2");if(da2)da2.innerHTML=acctLines(bal,eq,mg,Math.round((eq-mg)*100)/100)+
+  '<div class="mt5-note-line">Real paper-desk figures from snapshot (live mark). No fake demo balance.</div>';
  const closed=(d.closed||[]).slice().reverse();
  const netSum=Math.round(closed.reduce((a2,o)=>a2+o.net,0)*100)/100;
  const openSlip=(d.costs&&d.costs.slippage_open)||0;
  const resid=Math.round((d.kpis.balance-((d.meta.start_balance||10000)+netSum-openSlip))*100)/100;
  const closedHead='<div class="mt5-note-line">'+closed.length+' closed · profit shown <b>net after costs</b> · net total '+mtSigned(netSum)+
-  ' · start '+mtMoney(d.meta.start_balance||10000)+' '+mtSigned(netSum)+' − open-trade slippage '+mtMoney(openSlip)+
+  ' · starting capital '+mtMoney(d.meta.start_balance||10000)+' '+mtSigned(netSum)+' − open-trade slippage '+mtMoney(openSlip)+
   (resid?' '+mtSigned(resid)+' rounding':'')+' = balance '+mtMoney(d.kpis.balance)+
   '. KPI wins/losses ('+d.kpis.wins+'W/'+d.kpis.losses+'L) count gross profit before costs.</div>';
  cd.innerHTML=closed.length?closedHead+closed.map(o=>{
@@ -1747,7 +1750,6 @@ function openPos(dir){
  const entry=dir==="buy"?ask(x):bid(x);
  const p={id:acct.nextId++,sym:simSym,dir:dir,lot:lot,entry:entry,
   sl:isFinite(sl)&&sl>0?sl:null,tp:isFinite(tp)&&tp>0?tp:null,time:saudiNow()};
- if(marginOf(p)>totals().free){toast("Not enough free margin for "+lot.toFixed(2)+" lot");return;}
  acct.positions.push(p);save();renderMine();
  toast(dir.toUpperCase()+" "+x.n+" "+lot.toFixed(2)+" @ "+fmt(x,entry)+" — demo");
  showView("trade");
@@ -1761,7 +1763,7 @@ function closePos(id,reason,atPx){
  acct.positions.splice(i,1);
  acct.history.push(Object.assign({},p,{exit:exit,profit:profit,reason:reason,closedTime:saudiNow()}));
  save();renderMine();
- toast("Closed "+x.n+" "+signed(profit)+" — demo balance "+money(acct.balance));
+ toast("Closed practice "+x.n+" "+signed(profit));
 }
 function checkStops(){
  acct.positions.slice().forEach(p=>{
@@ -1787,8 +1789,8 @@ $("mt5-sell").onclick=()=>openPos("sell");
 $("mt5-vol-up").onclick=()=>{const i=$("mt5-vol");i.value=Math.min(10,(parseFloat(i.value)||0)+0.01).toFixed(2);};
 $("mt5-vol-dn").onclick=()=>{const i=$("mt5-vol");i.value=Math.max(0.01,(parseFloat(i.value)||0.02)-0.01).toFixed(2);};
 $("mt5-reset").onclick=()=>{
- if(!confirm("Reset your demo account to $10,000? Open and closed demo trades will be cleared."))return;
- acct={balance:10000,positions:[],history:[],nextId:1};save();renderMine();toast("Demo account reset to $10,000");
+ if(!confirm("Clear your practice trades? Open and closed practice trades will be removed. Desk figures are unaffected."))return;
+ acct={balance:10000,positions:[],history:[],nextId:1};save();renderMine();toast("Practice trades cleared");
 };
 const entryBtn=$("mt5-entry");
 if(entryBtn)entryBtn.onclick=()=>{const b=document.querySelector('#tabs button[data-tab="mt5"]');if(b)b.click();};
