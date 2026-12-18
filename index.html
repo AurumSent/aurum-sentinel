@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.22-public">
+<meta name="page-build" content="2026-12-18.23-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.22
+   Aurum Sentinel — redesign build 2026-12-18.23-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -313,6 +313,30 @@ html[data-theme="dark"] a{color:var(--coral-soft)}
   .panel,.kpi,.chart-card,#chart,table{box-shadow:none}
   .tab{display:block!important}
 }
+
+/* ===== v2.23 interactive functionals ===== */
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.action-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.action-btn,.tool-btn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;padding:9px 14px;min-height:40px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.action-btn:hover,.tool-btn:hover{border-color:var(--coral);transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(30,53,41,.7)}
+.action-btn:active,.tool-btn:active{transform:scale(.97)}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:end;margin:16px 0;padding:14px;border:1px solid var(--rule-soft);border-radius:14px;background:var(--surface)}
+.toolbar label{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.toolbar input,.toolbar select{font:inherit;font-size:13px;min-height:40px;padding:8px 10px;border:1.5px solid var(--rule);border-radius:9px;background:var(--paper);color:var(--ink)}
+.toolbar input[type=search]{min-width:190px}.filter-count{font-size:12.5px;color:var(--muted);padding-bottom:11px}
+#history-table,#open-table,#open-table-2,#daily-table,#monthly-table,#symbol-table,#ai-open-table,#ai-history-table{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#history-table tbody tr{cursor:pointer}#history-table tr[data-trade]:hover td{background:rgba(255,127,80,.10)}
+th.sortable{cursor:pointer;user-select:none}th.sortable:focus-visible{outline-offset:-3px}
+.chart-tip{position:fixed;z-index:80;pointer-events:none;max-width:280px;padding:8px 11px;border-radius:9px;background:var(--forest-3);color:#F3EADB;font-size:12px;line-height:1.45;box-shadow:0 14px 30px -12px rgba(0,0,0,.55);opacity:0;transition:opacity .12s}
+.chart-tip.show{opacity:1}.crosshair{stroke:var(--coral);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+.trade-modal{display:none;position:fixed;inset:0;z-index:70;background:rgba(21,38,29,.68);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px}
+.trade-modal.open{display:flex}.trade-card{background:var(--surface);color:var(--ink);border-top:3px solid var(--coral);border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:26px;box-shadow:var(--shadow-lift);animation:rise .3s var(--ease-out)}
+.trade-card h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 4px}.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:18px 0}
+.trade-grid div{border-bottom:1px solid var(--rule-soft);padding-bottom:8px}.trade-grid span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}.trade-grid b{font-size:15px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:90;background:var(--forest-3);color:#F3EADB;padding:11px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:var(--paper)}
+@media(max-width:640px){.toolbar>*{flex:1 1 42%}.toolbar input,.toolbar select{width:100%}.action-btn{flex:1}.trade-grid{grid-template-columns:1fr 1fr}.tabs button{min-height:44px}.ctl button{min-height:40px}}
+@media print{.action-bar,.toolbar,.toast,.chart-tip{display:none!important}}
 </style>
 </head>
 <body>
@@ -323,7 +347,7 @@ html[data-theme="dark"] a{color:var(--coral-soft)}
 <div class="updated-pill" id="updated-pill"><span class="dot"></span><span id="updated-text">Loading latest record…</span></div>
 <button class="refresh-btn" id="refresh-btn" type="button"><span class="spin">↻</span><span id="refresh-label">Refresh</span></button>
 <div class="checked-line" id="checked-line" aria-live="polite"></div>
-<div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on PIN Refresh. Not a broker account, no real funds traded.</div>
+<div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on Refresh. Not a broker account, no real funds traded.</div>
 <div class="meta" id="meta-line">Loading latest record…</div>
 </div></header>
 <div class="ticker" aria-hidden="true"><div class="ticker-in"><div class="ticker-track"><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USDJPY</span><span>USDCAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USDJPY</span><span>USDCAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span></div></div></div>
@@ -333,7 +357,12 @@ html[data-theme="dark"] a{color:var(--coral-soft)}
 <div class="panel" id="live-panel" style="display:none"><h3>Live mark</h3><div class="recon" id="live-mark"></div><div class="note" id="live-mark-note"></div></div>
 <div class="kpis" id="kpis"><p class="note">Loading…</p></div>
 <div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
-<div class="tabs" id="tabs">
+<div class="action-bar" aria-label="Page actions">
+<button type="button" class="action-btn" id="copy-summary">Copy summary</button>
+<button type="button" class="action-btn" id="share-link">Share link</button>
+<button type="button" class="action-btn" id="export-csv-top">Export trades CSV</button>
+<button type="button" class="action-btn" id="shortcuts-btn" aria-haspopup="dialog">Keyboard shortcuts</button>
+</div><div class="tabs" id="tabs" role="tablist">
 <button data-tab="overview" class="active">Overview</button>
 <button data-tab="open">Open trades</button>
 <button data-tab="history">Trade history</button>
@@ -368,7 +397,15 @@ html[data-theme="dark"] a{color:var(--coral-soft)}
 <div class="chart-card"><h3>Net P/L by symbol — click to filter</h3><div id="symbol-chart"></div></div>
 <div class="chart-card"><h3>Wins vs losses · R distribution</h3><div id="wl-chart"></div></div>
 </div>
-<div class="ctl" id="sym-ctl" role="group" aria-label="Symbol filter"></div>
+<form class="toolbar" id="history-toolbar" aria-label="Filter trades">
+<label>Search<input type="search" id="f-q" placeholder="Symbol, exit, provider…" autocomplete="off"></label>
+<label>Result<select id="f-wl"><option value="all">All trades</option><option value="win">Wins (net &gt; 0)</option><option value="loss">Losses (net &lt; 0)</option></select></label>
+<label>Closed from<input type="date" id="f-from"></label>
+<label>Closed to<input type="date" id="f-to"></label>
+<button type="button" class="tool-btn" id="f-clear">Clear filters</button>
+<button type="button" class="tool-btn" id="export-csv">Export filtered CSV</button>
+<span class="filter-count" id="filter-count" aria-live="polite"></span>
+</form><div class="ctl" id="sym-ctl" role="group" aria-label="Symbol filter"></div>
 <div id="history-table"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-daily">
@@ -400,7 +437,11 @@ html[data-theme="dark"] a{color:var(--coral-soft)}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.22-public · All times Saudi Time</div>
+<div class="trade-modal" id="trade-modal" role="dialog" aria-modal="true" aria-labelledby="trade-title"><div class="trade-card">
+<h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
+<div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
+<span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.23-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -418,7 +459,7 @@ function render(d){lastData=d;
   const m=d.meta,k=d.kpis,r=d.reconciliation,c=d.costs;
   $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · "+esc(m.refresh);
   $("updated-text").textContent="Desk cycle "+updLabel(m)+(m.published_label?" · Published "+String(m.published_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":"");
-  $("disclaimer").textContent="Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on PIN Refresh. Not a broker account, no real funds traded.";
+  $("disclaimer").textContent="Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on Refresh. Not a broker account, no real funds traded.";
   const cycleMs=Date.parse(String(m.updated_at||"").replace(" UTC","Z").replace(" ","T"));
   const liveMs=d.live?Date.parse(d.live.marked_at):NaN;
   const lv0=(d.live&&!isNaN(liveMs)&&!isNaN(cycleMs)&&liveMs>=cycleMs)?d.live:null;
@@ -592,80 +633,7 @@ function drawHistoryCharts(d){
   });
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
-  
-let histState={sym:"ALL",sort:"closed",dir:-1,view:"cum",range:"all"};
-function barChart(el,items,fmt,clickSym){
-  if(!items.length){el.innerHTML='<p class="note">No data yet.</p>';return;}
-  const W=460,H=190,PL=8,PR=8,PT=18,PB=34,bw=(W-PL-PR)/items.length;
-  const mx=Math.max(...items.map(x=>Math.abs(x.v)),1),zero=PT+(H-PT-PB)/2,sc=(H-PT-PB)/2/mx;
-  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
-   +'<line x1="'+PL+'" y1="'+zero+'" x2="'+(W-PR)+'" y2="'+zero+'" stroke="'+cssVar("--chart-grid")+'"/>'
-   +items.map((x,i)=>{const h=Math.abs(x.v)*sc,y=x.v>=0?zero-h:zero;return '<rect '+(clickSym?'data-sym="'+x.short+'" style="cursor:pointer" ':'')+'x="'+(PL+i*bw+3)+'" y="'+y+'" width="'+Math.max(bw-6,2)+'" height="'+Math.max(h,1)+'" rx="3" fill="'+(x.v>=0?cssVar("--pos"):cssVar("--coral"))+'"><title>'+esc(x.label)+": "+fmt(x.v)+'</title></rect><text x="'+(PL+i*bw+bw/2)+'" y="'+(H-18)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+esc(x.short)+'</text><text x="'+(PL+i*bw+bw/2)+'" y="'+(x.v>=0?y-4:y+h+12)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+fmt(x.v)+'</text>'}).join("")+'</svg>';
-  if(clickSym)el.querySelectorAll("rect[data-sym]").forEach(r=>r.addEventListener("click",()=>{histState.sym=(histState.sym===r.dataset.sym?"ALL":r.dataset.sym);renderHistory(lastData);syncSymCtl();}));
-}
-function lineChart(el,vals,fmt,color,labels,base){
-  if(vals.length<2){el.innerHTML='<p class="note">Not enough data yet.</p>';return;}
-  const W=960,H=220,PL=64,PR=14,PT=14,PB=26;
-  const dmn=Math.min(...vals),dmx=Math.max(...vals);
-  let mn=base===undefined?Math.min(dmn,0):dmn,mx=base===undefined?Math.max(dmx,0):dmx;
-  const pad=(mx-mn)*0.15||Math.max(Math.abs(mx)*0.01,1);mn-=pad;mx+=pad;
-  const baseV=base===undefined?0:base,showBase=baseV>=mn&&baseV<=mx;
-  const X=i=>PL+i*(W-PL-PR)/(vals.length-1),Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
-  const path=vals.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
-  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
-   +(showBase?'<line x1="'+PL+'" y1="'+Y(baseV)+'" x2="'+(W-PR)+'" y2="'+Y(baseV)+'" stroke="'+cssVar("--chart-start")+'" stroke-dasharray="5 4"/>'+(base!==undefined?'<text x="'+(W-PR)+'" y="'+(Y(baseV)-6)+'" font-size="10" fill="'+cssVar("--chart-start")+'" text-anchor="end">$10,000 start</text>':""):"")
-   +[dmn,(dmn+dmx)/2,dmx].map(v=>'<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="'+cssVar("--chart-grid")+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(v)+'</text>').join("")
-   +'<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/>'
-   +vals.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+color+'"><title>'+esc(labels&&labels[i]?labels[i]+" — ":"")+fmt(v)+'</title></circle>').join("")
-   +'</svg>';
-}
-function drawMainChart(d){
-  const a=d.analytics||{},r=histState.range==="all"?1e9:+histState.range;
-  const titles={cum:"Cumulative net P/L by trade",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L (equity change)"};
-  $("main-chart-title").textContent=titles[histState.view];
-  if(histState.view==="cum"){const v=(a.cum_net||[]).slice(-r);lineChart($("main-chart"),v,x=>signed(x,0),cssVar("--chart-equity"),v.map((_,i)=>"Trade "+( (a.cum_net.length-v.length)+i+1)));}
-  else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)),10000);}
-  else if(histState.view==="dd"){const s=(a.dd_series||[]).slice(-Math.max(r,2));lineChart($("main-chart"),s.map(x=>-x.dd_pct),x=>Math.abs(x).toFixed(1)+"%",cssVar("--coral"),s.map(x=>saudiFromUtc(x.time)));}
-  else barChart($("main-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
-}
-function syncSymCtl(){
-  document.querySelectorAll("#sym-ctl button").forEach(b=>b.classList.toggle("active",b.dataset.sym===histState.sym));
-}
-function renderHistory(d){
-  if(!d)return;
-  const syms=["ALL",...new Set(d.closed.map(t=>t.symbol))];
-  $("sym-ctl").innerHTML=syms.map(s=>'<button data-sym="'+s+'"'+(s===histState.sym?' class="active"':"")+'>'+s+'</button>').join("");
-  document.querySelectorAll("#sym-ctl button").forEach(b=>b.addEventListener("click",()=>{histState.sym=b.dataset.sym;renderHistory(lastData);}));
-  let rows=d.closed.map((t,i)=>({...t,_i:i})).filter(t=>histState.sym==="ALL"||t.symbol===histState.sym);
-  const key=histState.sort;
-  rows.sort((a,b)=>{const av=key==="closed"||key==="opened"?a._i:a[key],bv=key==="closed"||key==="opened"?b._i:b[key];return (av>bv?1:av<bv?-1:0)*histState.dir;});
-  const tot=Math.round(rows.reduce((a,t)=>a+t.net,0)*100)/100;
-  const cols=[["symbol","Symbol"],["direction","Direction"],["opened","Opened"],["closed","Closed"],["lot","Lot"],["entry","Entry"],["exit","Exit"],["gross","Gross"],["costs","Costs"],["net","Net"],["duration_h","Duration"],["r_multiple","R"]];
-  $("history-table").innerHTML='<table><tr>'+cols.map(c=>'<th class="sortable'+(["lot","entry","exit","gross","costs","net","duration_h","r_multiple"].includes(c[0])?" num":"")+'" data-sort="'+c[0]+'" title="Click to sort">'+c[1]+(histState.sort===c[0]?(histState.dir>0?" ▲":" ▼"):"")+'</th>').join("")+'</tr>'
-   +rows.map(t=>'<tr><td><b>'+t.symbol+'</b></td><td class="'+(t.direction==="buy"?"buy":"sell")+'">'+t.direction+'</td><td>'+t.opened+'</td><td>'+t.closed+'</td><td class="num">'+t.lot+'</td><td class="num">'+price(t.symbol,t.entry)+'</td><td class="num">'+price(t.symbol,t.exit)+'</td><td class="num '+cls(t.gross)+'">'+signed(t.gross)+'</td><td class="num">'+money(t.costs)+'</td><td class="num '+cls(t.net)+'"><b>'+signed(t.net)+'</b></td><td class="num">'+(t.duration_h!==undefined?t.duration_h+"h":"—")+'</td><td class="num '+cls(t.r_multiple||0)+'">'+(t.r_multiple!==null&&t.r_multiple!==undefined?(t.r_multiple>=0?"+":"")+t.r_multiple.toFixed(2)+"R":"—")+'</td></tr>').join("")
-   +'<tr><td colspan="9"><b>'+rows.length+' trades'+(histState.sym!=="ALL"?" · "+histState.sym:"")+' — total net</b></td><td class="num '+cls(tot)+'"><b>'+signed(tot)+'</b></td><td colspan="2"></td></tr></table>';
-  document.querySelectorAll("#history-table th.sortable").forEach(th=>th.addEventListener("click",()=>{
-    if(histState.sort===th.dataset.sort)histState.dir*=-1;else{histState.sort=th.dataset.sort;histState.dir=1;}
-    renderHistory(lastData);
-  }));
-}
-function drawHistoryCharts(d){
-  const a=d.analytics||{},s=d.stats;
-  const hs=[["Closed trades",s.trades],["Win rate",s.win_rate.toFixed(1)+"%"],["Profit factor",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],["Avg net / trade",money(s.avg_net)],["Avg duration",(a.avg_duration_h||0)+"h"],["Avg R",((a.avg_r||0)>=0?"+":"")+(a.avg_r||0).toFixed(2)+"R"],["Best day",a.best_day?signed(a.best_day.equity_change):"—"],["Worst day",a.worst_day?signed(a.worst_day.equity_change):"—"]];
-  $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
-  drawMainChart(d);
-  barChart($("daily-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
-  barChart($("daily-dd-chart"),(a.daily_dd||[]).map(x=>({label:x.date+" worst drawdown",v:-x.max_dd_pct,short:x.date.slice(5)})),x=>Math.abs(x).toFixed(1)+"%");
-  barChart($("symbol-chart"),(d.by_symbol||[]).filter(x=>x.trades).map(x=>({label:x.symbol+" net — click to filter",v:x.net,short:x.symbol})),x=>signed(x,0),true);
-  const rs=(a.r_multiples||[]).filter(x=>x!==null);
-  barChart($("wl-chart"),[{label:"Wins (gross)",v:s.wins,short:"Wins"},{label:"Losses (gross)",v:-s.losses,short:"Losses"},{label:"Trades at or above +1R",v:rs.filter(x=>x>=1).length,short:"≥+1R"},{label:"Trades at or below -1R",v:-rs.filter(x=>x<=-1).length,short:"≤−1R"}],x=>Math.abs(x));
-  document.querySelectorAll("#view-ctl button").forEach(b=>b.onclick=()=>{
-    if(b.dataset.view){histState.view=b.dataset.view;document.querySelectorAll("#view-ctl [data-view]").forEach(x=>x.classList.toggle("active",x===b));}
-    if(b.dataset.range){histState.range=b.dataset.range;document.querySelectorAll("#view-ctl [data-range]").forEach(x=>x.classList.toggle("active",x===b));}
-    drawMainChart(lastData);
-  });
-}
-document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");$("tab-"+b.dataset.tab).classList.add("active");
 }));
@@ -777,6 +745,132 @@ refreshBtn.addEventListener("click",async()=>{
   }
   apply(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light",false);
   btn.addEventListener("click",()=>apply(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true));
+})();
+
+/* ===== v2.23 interactive layer (additive; data engine above unchanged) ===== */
+(function(){
+Object.assign(histState,{q:"",wl:"all",from:"",to:""});
+try{Object.assign(histState,JSON.parse(localStorage.getItem("aurum-filters")||"{}"));}catch(e){}
+const origRenderHistory=renderHistory, origDrawMain=drawMainChart, origRender=render;
+let filteredRows=[], modalIdx=-1, lastFocus=null;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400);}
+function saveFilters(){try{localStorage.setItem("aurum-filters",JSON.stringify({sym:histState.sym,q:histState.q,wl:histState.wl,from:histState.from,to:histState.to}));}catch(e){}}
+function tradeDate(t){const d=new Date(t.closed.replace(" · "," ").replace("Saudi Time","+03:00"));return isNaN(d)?null:d;}
+function applyFilters(d){
+ let rows=d.closed.map((t,i)=>({...t,_i:i}));
+ if(histState.sym!=="ALL")rows=rows.filter(t=>t.symbol===histState.sym);
+ if(histState.wl==="win")rows=rows.filter(t=>t.net>0); if(histState.wl==="loss")rows=rows.filter(t=>t.net<0);
+ if(histState.q){const q=histState.q.toLowerCase();rows=rows.filter(t=>[t.symbol,t.direction,t.exit_reason,t.ai_provider,t.trend,t.regime].join(" ").toLowerCase().includes(q));}
+ if(histState.from||histState.to)rows=rows.filter(t=>{const dt=tradeDate(t);if(!dt)return true;const day=dt.toISOString().slice(0,10);return(!histState.from||day>=histState.from)&&(!histState.to||day<=histState.to);});
+ const key=histState.sort;rows.sort((a,b)=>{const av=(key==="closed"||key==="opened")?a._i:a[key],bv=(key==="closed"||key==="opened")?b._i:b[key];return(av>bv?1:av<bv?-1:0)*histState.dir;});
+ return rows;
+}
+function animateNums(scope){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ scope.querySelectorAll(".kpi .v,.stat .v").forEach(el=>{
+  const m=el.textContent.replace(/,/g,"").match(/([−+-]?)\$?([\d.]+)(%?)/);if(!m||el.dataset.done)return;el.dataset.done=1;
+  const target=parseFloat(m[2]),sign=m[1],pct=m[3],moneyFmt=el.textContent.includes("$"),dec=(m[2].split(".")[1]||"").length,t0=performance.now();
+  (function step(t){const p=Math.min(1,(t-t0)/650),e=1-Math.pow(1-p,3),v=target*e;
+   el.textContent=sign+(moneyFmt?"$":"")+v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec})+pct;
+   if(p<1)requestAnimationFrame(step);})(t0);
+ });
+}
+render=function(d){origRender(d);document.querySelectorAll(".kpi .v,.stat .v").forEach(el=>delete el.dataset.done);animateNums(document);};
+function filteredCharts(d,rows){
+ const chrono=[...rows].sort((a,b)=>a._i-b._i);let cum=0;const cumVals=chrono.map(t=>cum=Math.round((cum+t.net)*100)/100);
+ const titles={cum:"Cumulative net P/L — filtered trades",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L — filtered trades"};
+ $("main-chart-title").textContent=titles[histState.view];
+ if(histState.view==="cum")lineChart($("main-chart"),cumVals.length>1?cumVals:[0,...cumVals],x=>signed(x,0),cssVar("--chart-equity"),chrono.map(t=>t.symbol+" "+t.closed));
+ else if(histState.view==="daily"){const by={};chrono.forEach(t=>{const k=t.closed.slice(0,17);by[k]=(by[k]||0)+t.net;});barChart($("main-chart"),Object.entries(by).map(([k,v])=>({label:k,v,short:k.slice(5,11)})),x=>signed(x,0));}
+ else origDrawMain(d);
+ const wins=rows.filter(t=>t.net>0),losses=rows.filter(t=>t.net<0),grossW=wins.reduce((a,t)=>a+t.net,0),grossL=Math.abs(losses.reduce((a,t)=>a+t.net,0));
+ const hs=[["Filtered trades",rows.length+" / "+d.closed.length],["Filtered net",signed(rows.reduce((a,t)=>a+t.net,0))],["Win rate",rows.length?(100*wins.length/rows.length).toFixed(1)+"%":"—"],["Profit factor",grossL?(grossW/grossL).toFixed(2):"—"],["Avg net",rows.length?money(rows.reduce((a,t)=>a+t.net,0)/rows.length):"—"],["Best trade",rows.length?signed(Math.max(...rows.map(t=>t.net))):"—"],["Worst trade",rows.length?signed(Math.min(...rows.map(t=>t.net))):"—"],["Avg R",rows.length?(rows.reduce((a,t)=>a+(t.r_multiple||0),0)/rows.length).toFixed(2)+"R":"—"]];
+ $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
+ const bySym={};rows.forEach(t=>bySym[t.symbol]=(bySym[t.symbol]||0)+t.net);
+ barChart($("symbol-chart"),Object.entries(bySym).map(([k,v])=>({label:k+" net — click to filter",v,short:k})),x=>signed(x,0),true);
+ barChart($("wl-chart"),[{label:"Wins",v:wins.length,short:"Wins"},{label:"Losses",v:-losses.length,short:"Losses"}],x=>Math.abs(x));
+ animateNums($("history-stats"));
+}
+renderHistory=function(d){
+ if(!d)return;filteredRows=applyFilters(d);
+ const syms=["ALL",...new Set(d.closed.map(t=>t.symbol))];
+ $("sym-ctl").innerHTML=syms.map(s=>'<button data-sym="'+s+'"'+(s===histState.sym?' class="active"':"")+'>'+s+'</button>').join("");
+ document.querySelectorAll("#sym-ctl button").forEach(b=>b.addEventListener("click",()=>{histState.sym=b.dataset.sym;saveFilters();renderHistory(lastData);}));
+ const tot=Math.round(filteredRows.reduce((a,t)=>a+t.net,0)*100)/100;
+ const cols=[["symbol","Symbol"],["direction","Direction"],["opened","Opened"],["closed","Closed"],["lot","Lot"],["entry","Entry"],["exit","Exit"],["gross","Gross"],["costs","Costs"],["net","Net"],["duration_h","Duration"],["r_multiple","R"]];
+ $("history-table").innerHTML='<table><thead><tr>'+cols.map(c=>'<th tabindex="0" class="sortable'+(["lot","entry","exit","gross","costs","net","duration_h","r_multiple"].includes(c[0])?" num":"")+'" data-sort="'+c[0]+'" aria-sort="'+(histState.sort===c[0]?(histState.dir>0?"ascending":"descending"):"none")+'" title="Click to sort">'+c[1]+(histState.sort===c[0]?(histState.dir>0?" ▲":" ▼"):"")+'</th>').join("")+'</tr></thead><tbody>'
+  +(filteredRows.length?filteredRows.map((t,idx)=>'<tr data-trade="'+idx+'" tabindex="0" title="Open trade detail"><td><b>'+t.symbol+'</b></td><td class="'+(t.direction==="buy"?"buy":"sell")+'">'+t.direction+'</td><td>'+t.opened+'</td><td>'+t.closed+'</td><td class="num">'+t.lot+'</td><td class="num">'+price(t.symbol,t.entry)+'</td><td class="num">'+price(t.symbol,t.exit)+'</td><td class="num '+cls(t.gross)+'">'+signed(t.gross)+'</td><td class="num">'+money(t.costs)+'</td><td class="num '+cls(t.net)+'"><b>'+signed(t.net)+'</b></td><td class="num">'+(t.duration_h!==undefined?t.duration_h+"h":"—")+'</td><td class="num '+cls(t.r_multiple||0)+'">'+(t.r_multiple!=null?(t.r_multiple>=0?"+":"")+t.r_multiple.toFixed(2)+"R":"—")+'</td></tr>').join(""):'<tr><td colspan="12">No trades match these filters. <button type="button" class="tool-btn" id="empty-clear">Clear filters</button></td></tr>')
+  +'</tbody><tfoot><tr><td colspan="9"><b>'+filteredRows.length+' trades — total net</b></td><td class="num '+cls(tot)+'"><b>'+signed(tot)+'</b></td><td colspan="2"></td></tr></tfoot></table>';
+ $("filter-count").textContent=filteredRows.length+" of "+d.closed.length+" trades · net "+signed(tot);
+ document.querySelectorAll("#history-table th.sortable").forEach(th=>{const go=()=>{if(histState.sort===th.dataset.sort)histState.dir*=-1;else{histState.sort=th.dataset.sort;histState.dir=1;}renderHistory(lastData);};th.addEventListener("click",go);th.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
+ document.querySelectorAll("#history-table tr[data-trade]").forEach(tr=>{tr.addEventListener("click",()=>openTrade(+tr.dataset.trade));tr.addEventListener("keydown",e=>{if(e.key==="Enter")openTrade(+tr.dataset.trade);});});
+ const ec=$("empty-clear");if(ec)ec.addEventListener("click",clearFilters);
+ filteredCharts(d,filteredRows);syncHash();
+};
+drawMainChart=function(d){if(d)filteredCharts(d,filteredRows.length||histState.q||histState.wl!=="all"?filteredRows:applyFilters(d));};
+function clearFilters(){Object.assign(histState,{sym:"ALL",q:"",wl:"all",from:"",to:""});syncToolbar();saveFilters();if(lastData)renderHistory(lastData);}
+function syncToolbar(){$("f-q").value=histState.q||"";$("f-wl").value=histState.wl||"all";$("f-from").value=histState.from||"";$("f-to").value=histState.to||"";}
+["f-q","f-wl","f-from","f-to"].forEach(id=>$(id).addEventListener("input",()=>{histState.q=$("f-q").value.trim();histState.wl=$("f-wl").value;histState.from=$("f-from").value;histState.to=$("f-to").value;saveFilters();if(lastData)renderHistory(lastData);}));
+$("history-toolbar").addEventListener("submit",e=>e.preventDefault());
+$("f-clear").addEventListener("click",clearFilters);syncToolbar();
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
+function exportCsv(){
+ const rows=filteredRows.length?filteredRows:(lastData?applyFilters(lastData):[]);
+ const head=["symbol","direction","opened","closed","lot","entry","exit","gross","costs","net","duration_h","r_multiple","exit_reason","ai_score","ai_provider"];
+ const csv=[head.join(","),...rows.map(t=>head.map(h=>csvCell(t[h])).join(","))].join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="aurum-sentinel-trades.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("CSV exported — "+rows.length+" trades");
+}
+$("export-csv").addEventListener("click",exportCsv);$("export-csv-top").addEventListener("click",exportCsv);
+async function copyText(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg);}catch(e){prompt("Copy:",txt);}}
+$("copy-summary").addEventListener("click",()=>{if(!lastData)return toast("Still loading");const d=lastData,k=d.kpis;
+ copyText("Aurum Sentinel demo track record\nBalance "+money(k.balance)+" · Equity "+money(k.equity)+" · Net "+signed(k.net_equity)+" ("+k.net_equity_pct+"%)\n"+k.trades+" closed trades, "+k.wins+"W/"+k.losses+"L, win rate "+k.win_rate+"%\nOpen: "+(d.open.map(o=>o.symbol+" "+o.direction).join(", ")||"none")+"\nDemo simulation, no real funds. "+location.origin+location.pathname,"Summary copied");});
+function syncHash(){const tab=document.querySelector("#tabs button.active");if(!tab)return;const p=new URLSearchParams();if(histState.sym!=="ALL")p.set("sym",histState.sym);if(histState.q)p.set("q",histState.q);if(histState.wl!=="all")p.set("wl",histState.wl);
+ history.replaceState(null,"",location.pathname+"#"+tab.dataset.tab+(p.toString()?"?"+p:""));}
+$("share-link").addEventListener("click",async()=>{syncHash();const url=location.origin+location.pathname+location.hash;
+ if(navigator.share){try{await navigator.share({title:"Aurum Sentinel track record",url});return;}catch(e){if(e.name==="AbortError")return;}}
+ copyText(url,"Share link copied (no password/token included)");});
+function openTrade(idx){modalIdx=idx;const t=filteredRows[idx];if(!t)return;lastFocus=document.activeElement;
+ $("trade-title").textContent=t.symbol+" "+t.direction.toUpperCase()+" · "+signed(t.net);
+ $("trade-sub").textContent="Trade "+(idx+1)+" of "+filteredRows.length+" filtered · click Prev/Next or use ← →";
+ const f=[["Opened",t.opened],["Closed",t.closed],["Lot",t.lot],["Entry",price(t.symbol,t.entry)],["Exit",price(t.symbol,t.exit)],["Gross",signed(t.gross)],["Costs",money(t.costs)],["Net",signed(t.net)],["Duration",(t.duration_h??"—")+"h"],["R multiple",t.r_multiple!=null?t.r_multiple.toFixed(2)+"R":"—"],["Exit reason",t.exit_reason||"—"],["AI score / provider",(t.ai_score??"—")+" · "+(t.ai_provider||"—")],["RSI / trend",(t.rsi??"—")+" · "+(t.trend||"—")],["Regime / stop",(t.regime||"—")+" · "+(t.stop_loss?price(t.symbol,t.stop_loss):"—")]];
+ $("trade-grid").innerHTML=f.map(x=>"<div><span>"+x[0]+"</span><b>"+esc(x[1])+"</b></div>").join("");
+ $("trade-modal").classList.add("open");$("trade-close").focus();}
+function closeTrade(){$("trade-modal").classList.remove("open");if(lastFocus)lastFocus.focus();}
+$("trade-close").addEventListener("click",closeTrade);
+$("trade-modal").addEventListener("click",e=>{if(e.target.id==="trade-modal")closeTrade();});
+$("trade-prev").addEventListener("click",()=>openTrade(Math.max(0,modalIdx-1)));
+$("trade-next").addEventListener("click",()=>openTrade(Math.min(filteredRows.length-1,modalIdx+1)));
+$("trade-copy").addEventListener("click",()=>{const t=filteredRows[modalIdx];if(t)copyText(JSON.stringify(t,null,2),"Trade copied");});
+/* crosshair + tooltip on line charts */
+document.addEventListener("pointermove",e=>{
+ const svg=e.target.closest?e.target.closest("#chart svg,#main-chart svg"):null,tip=$("chart-tip");
+ if(!svg){tip.classList.remove("show");return;}
+ const circles=[...svg.querySelectorAll("circle")];if(!circles.length)return;
+ let best=null,bd=1e9;circles.forEach(c=>{const r=c.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2);if(Math.abs(dx)<bd){bd=Math.abs(dx);best=c;}});
+ const title=best.querySelector("title");tip.textContent=title?title.textContent:"";
+ tip.style.left=Math.min(innerWidth-290,e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";tip.classList.add("show");
+ let line=svg.querySelector(".crosshair");if(!line){line=document.createElementNS("http://www.w3.org/2000/svg","line");line.setAttribute("class","crosshair");svg.appendChild(line);}
+ line.setAttribute("x1",best.getAttribute("cx"));line.setAttribute("x2",best.getAttribute("cx"));line.setAttribute("y1",0);line.setAttribute("y2",svg.viewBox.baseVal.height);
+ circles.forEach(c=>c.setAttribute("r",c===best?5:3));
+});
+document.addEventListener("pointerleave",()=>$("chart-tip").classList.remove("show"),true);
+/* tabs: aria + hash + keyboard */
+const tabBtns=[...document.querySelectorAll("#tabs button")];
+tabBtns.forEach((b,i)=>{b.setAttribute("role","tab");b.title="Shortcut "+(i+1);b.addEventListener("click",()=>setTimeout(syncHash,0));});
+(function(){const h=location.hash.slice(1),[tab,qs]=h.split("?");const b=tabBtns.find(x=>x.dataset.tab===tab);if(b)b.click();
+ if(qs){const p=new URLSearchParams(qs);if(p.get("sym"))histState.sym=p.get("sym");if(p.get("q"))histState.q=p.get("q");if(p.get("wl"))histState.wl=p.get("wl");syncToolbar();}})();
+$("shortcuts-btn").addEventListener("click",()=>toast("Keys: 1–8 tabs · / search · R refresh · T theme · E export · Esc close"));
+document.addEventListener("keydown",e=>{
+ const tag=(e.target.tagName||"").toLowerCase(),typing=tag==="input"||tag==="select"||tag==="textarea";
+ if(e.key==="Escape"){closeTrade();if(typing)e.target.blur();return;}
+ if($("trade-modal").classList.contains("open")){if(e.key==="ArrowLeft")$("trade-prev").click();if(e.key==="ArrowRight")$("trade-next").click();return;}
+ if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key>="1"&&e.key<="8"&&tabBtns[+e.key-1])tabBtns[+e.key-1].click();
+ else if(e.key==="/"){e.preventDefault();tabBtns.find(b=>b.dataset.tab==="history").click();$("f-q").focus();}
+ else if(e.key.toLowerCase()==="r")$("refresh-btn").click();
+ else if(e.key.toLowerCase()==="t")$("theme-btn").click();
+ else if(e.key.toLowerCase()==="e")exportCsv();
+});
 })();
 </script>
 </body>
