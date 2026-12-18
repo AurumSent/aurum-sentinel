@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.34-public">
+<meta name="page-build" content="2026-12-18.35-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.34-public
+   Aurum Sentinel — redesign build 2026-12-18.35-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -663,7 +663,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 <div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on Refresh. Not a broker account, no real funds traded.</div>
 <div class="meta" id="meta-line">Loading latest record…</div>
 </div></header>
-<div class="ticker" aria-hidden="true"><div class="ticker-in"><div class="ticker-track"><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USDJPY</span><span>USDCAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USDJPY</span><span>USDCAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span></div></div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-in"><div class="ticker-track"><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span></div></div></div>
 <div class="wrap">
 <div id="live-note" class="ok" style="display:block">Loading latest record…</div>
 
@@ -766,7 +766,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.34-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.35-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -960,13 +960,13 @@ function drawHistoryCharts(d){
 
 
 /* ===== TRADINGVIEW LIVE .33 ===== */
-const TV_SYMS=[["XAUUSD","OANDA:XAUUSD"],["EURUSD","FX:EURUSD"],["GBPUSD","FX:GBPUSD"],
- ["USDJPY","FX:USDJPY"],["USDCAD","FX:USDCAD"],["BTCUSD","BITSTAMP:BTCUSD"],["ETHUSD","BITSTAMP:ETHUSD"]];
+const TV_SYMS=[["XAU/USD","OANDA:XAUUSD"],["EUR/USD","FX:EURUSD"],["GBP/USD","FX:GBPUSD"],
+ ["USD/JPY","FX:USDJPY"],["USD/CAD","FX:USDCAD"],["BTC/USD","BITSTAMP:BTCUSD"],["ETH/USD","BITSTAMP:ETHUSD"]];
 const TV_TFS=[["1m","1"],["5m","5"],["15m","15"],["1H","60"],["4H","240"],["1D","D"]];
 let tvSym="OANDA:XAUUSD",tvTf="60",tvLoaded=false,tvKey="";
 function tvButtons(){
   const ctl=$("mkt-ctl"),tf=$("tv-tf");if(!ctl||!tf)return;
-  ctl.innerHTML=TV_SYMS.map(x=>'<button type="button" data-tv="'+x[1]+'" class="'+(x[1]===tvSym?"active":"")+'">'+x[0].replace("USD","/USD")+'</button>').join("");
+  ctl.innerHTML=TV_SYMS.map(x=>'<button type="button" data-tv="'+x[1]+'" class="'+(x[1]===tvSym?"active":"")+'">'+x[0]+'</button>').join("");
   tf.innerHTML=TV_TFS.map(x=>'<button type="button" data-tf="'+x[1]+'" class="'+(x[1]===tvTf?"active":"")+'">'+x[0]+'</button>').join("");
   ctl.querySelectorAll("button").forEach(b=>b.onclick=()=>{tvSym=b.dataset.tv;tvButtons();loadTV(true);});
   tf.querySelectorAll("button").forEach(b=>b.onclick=()=>{tvTf=b.dataset.tf;tvButtons();loadTV(true);});
