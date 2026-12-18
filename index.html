@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.52-public">
+<meta name="page-build" content="2026-12-18.53-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=true;window.scrollTo(0,0);</script>
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.52-public
+   Aurum Sentinel — redesign build 2026-12-18.53-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -49,7 +49,7 @@
   --r:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{
   font-family:var(--sans); color:var(--ink); font-size:14.5px; line-height:1.6;
   font-variant-numeric:tabular-nums; letter-spacing:-.002em;
@@ -1205,7 +1205,7 @@ html[data-theme="dark"] .analog .hand-h,html[data-theme="dark"] .analog .hand-m{
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.52-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.53-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1463,9 +1463,10 @@ document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",
   if(b.dataset.tab==="charts")requestAnimationFrame(()=>drawMarket(lastData));
   /* auto-scroll to the section (mobile + desktop), header offset */
   requestAnimationFrame(()=>{
+    if(window.__aurumInitialLoad){window.scrollTo({top:0,left:0,behavior:"instant"});return;}
     const y=sec.getBoundingClientRect().top+window.scrollY-12;
-    window.scrollTo({top:Math.max(0,y),behavior:"auto"});
-    b.scrollIntoView({block:"nearest",inline:"center"});
+    window.scrollTo({top:Math.max(0,y),behavior:"instant"});
+    const nav=b.parentElement;if(nav&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:Math.max(0,b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2),behavior:"instant"});
   });
 }));
 const SB_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/get_trackrecord_public";
@@ -1667,8 +1668,8 @@ function openTrade(idx){modalIdx=idx;const t=filteredRows[idx];if(!t)return;last
  $("trade-sub").textContent="Trade "+(idx+1)+" of "+filteredRows.length+" filtered · click Prev/Next or use ← →";
  const f=[["Opened",t.opened],["Closed",t.closed],["Lot",t.lot],["Entry",price(t.symbol,t.entry)],["Exit",price(t.symbol,t.exit)],["Gross",signed(t.gross)],["Costs",money(t.costs)],["Net",signed(t.net)],["Duration",(t.duration_h??"—")+"h"],["R multiple",t.r_multiple!=null?t.r_multiple.toFixed(2)+"R":"—"],["Exit reason",t.exit_reason||"—"],["AI score / provider",(t.ai_score??"—")+" · "+(t.ai_provider||"—")],["RSI / trend",(t.rsi??"—")+" · "+(t.trend||"—")],["Regime / stop",(t.regime||"—")+" · "+(t.stop_loss?price(t.symbol,t.stop_loss):"—")]];
  $("trade-grid").innerHTML=f.map(x=>"<div><span>"+x[0]+"</span><b>"+esc(x[1])+"</b></div>").join("");
- $("trade-modal").classList.add("open");$("trade-close").focus();}
-function closeTrade(){$("trade-modal").classList.remove("open");if(lastFocus)lastFocus.focus();}
+ $("trade-modal").classList.add("open");$("trade-close").focus({preventScroll:true});}
+function closeTrade(){$("trade-modal").classList.remove("open");if(lastFocus)lastFocus.focus({preventScroll:true});}
 $("trade-close").addEventListener("click",closeTrade);
 $("trade-modal").addEventListener("click",e=>{if(e.target.id==="trade-modal")closeTrade();});
 $("trade-prev").addEventListener("click",()=>openTrade(Math.max(0,modalIdx-1)));
@@ -1701,7 +1702,7 @@ document.addEventListener("keydown",e=>{
  if($("trade-modal").classList.contains("open")){if(e.key==="ArrowLeft")$("trade-prev").click();if(e.key==="ArrowRight")$("trade-next").click();return;}
  if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key>="1"&&e.key<="9"&&tabBtns[+e.key-1])tabBtns[+e.key-1].click();
- else if(e.key==="/"){e.preventDefault();tabBtns.find(b=>b.dataset.tab==="history").click();$("f-q").focus();}
+ else if(e.key==="/"){e.preventDefault();tabBtns.find(b=>b.dataset.tab==="history").click();$("f-q").focus({preventScroll:true});}
  else if(e.key.toLowerCase()==="r")$("refresh-btn").click();
  else if(e.key.toLowerCase()==="t")$("theme-btn").click();
  else if(e.key.toLowerCase()==="e")exportCsv();
@@ -2065,5 +2066,19 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
   m.setAttribute("transform","rotate("+(min*6)+" 24 24)");
   s.setAttribute("transform","rotate("+(sec*6)+" 24 24)");}
  tick();setInterval(tick,1000);})();
-</script></body>
+</script>
+<script>
+/* Refresh-scroll .53: pin top until user interacts (async render shifts) */
+(function(){if(!window.__aurumInitialLoad)return;var done=false;
+ function top(){if(!done)window.scrollTo({top:0,left:0,behavior:"instant"});}
+ function cancel(){done=true;window.__aurumInitialLoad=false;}
+ ["wheel","touchstart","pointerdown","keydown"].forEach(function(ev){
+  window.addEventListener(ev,cancel,{passive:true,once:true});});
+ top();requestAnimationFrame(top);
+ [0,60,200,500,1000,1800].forEach(function(ms){setTimeout(top,ms);});
+ window.addEventListener("load",top);
+ window.addEventListener("pageshow",function(){try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}top();});
+ setTimeout(cancel,2200);})();
+</script>
+</body>
 </html>
