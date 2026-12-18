@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.59-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=true;window.scrollTo(0,0);</script>
+<meta name="page-build" content="2026-12-18.60-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.59-public
+   Aurum Sentinel — redesign build 2026-12-18.60-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -1191,6 +1191,22 @@ html.theming td,html.theming th{transition:background-color .25s ease,color .25s
  body>.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
  .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
 }
+
+/* ===== Audit priority .60 ===== */
+.home-fab{z-index:60}
+body.modal-open .home-fab{display:none!important}
+.tv-wrap iframe,.news-timeline iframe{pointer-events:none}
+.tv-wrap.tv-live iframe,.news-timeline.tv-live iframe{pointer-events:auto}
+#news-tape iframe{pointer-events:none}
+.scroll-guard{position:absolute;right:10px;bottom:10px;z-index:5;border:1px solid #D9A441;
+ background:#0B3D2E;color:#F7F1E3;border-radius:999px;padding:8px 13px;
+ font:800 11px var(--sans);letter-spacing:.04em;cursor:pointer;min-height:38px;
+ box-shadow:0 8px 20px -8px rgba(6,35,27,.6)}
+.scroll-guard[aria-pressed="true"]{background:#D9A441;color:#2D1608}
+.news-timeline{position:relative}
+.mt5-body{overscroll-behavior:auto;touch-action:pan-y}
+#mt5-canvas{touch-action:pan-y}
+.table-wrap,.history-table-wrap{overscroll-behavior-x:contain}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation frozen until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
@@ -1207,8 +1223,8 @@ html.theming td,html.theming th{transition:background-color .25s ease,color .25s
 <div class="checked-line" id="checked-line" aria-live="polite"></div>
 <div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on Refresh. Not a broker account, no real funds traded.</div>
 </div></header>
-<div class="news-bar" aria-label="Live market news">
-<div class="lbl"><span class="live-dot"></span><span>Live market news · Gold &amp; forex — third-party TradingView headlines, not our prediction or advice</span><a class="news-jump" href="#market-news">All headlines ↓</a></div>
+<div class="news-bar" aria-label="Market news">
+<div class="lbl"><span class="live-dot"></span><span>Market news · Gold &amp; forex — third-party TradingView headlines; check each story's timestamp, older items may appear. Not our prediction or advice</span><a class="news-jump" href="#market-news">All headlines ↓</a></div>
 <div class="box" id="news-tape"><div class="news-fallback"><span class="run">LIVE&nbsp;·&nbsp;Gold (XAU/USD)&nbsp;·&nbsp;EUR/USD&nbsp;·&nbsp;GBP/USD&nbsp;·&nbsp;USD/JPY&nbsp;·&nbsp;USD/CAD&nbsp;·&nbsp;BTC/USD&nbsp;·&nbsp;ETH/USD&nbsp;·&nbsp;Silver&nbsp;·&nbsp;AUD/USD&nbsp;·&nbsp;loading live prices &amp; headlines…</span></div></div>
 </div>
 <div class="wrap">
@@ -1246,9 +1262,9 @@ html.theming td,html.theming th{transition:background-color .25s ease,color .25s
 <div id="open-table"><p class="note">Loading…</p></div><div class="note" id="open-note"></div>
 <div class="panel market-news" id="market-news">
 <h2>Market News — gold &amp; forex headlines</h2>
-<div class="hint">Realtime third-party gold headlines from TradingView (free widget). External headlines, <b>not Aurum Sentinel predictions or financial advice</b>.</div>
-<div class="news-timeline" id="news-timeline-home"><button type="button" class="news-load-btn" id="news-load-btn">Load live gold headlines</button></div>
-<div class="note" id="news-note">News by TradingView. If headlines stay blank, your network/browser is blocking TradingView — the running bar above and Live charts use the same free feed.</div>
+<div class="hint">Third-party gold headlines from TradingView (free widget) — <b>not necessarily today's news</b>; every story carries its own timestamp and older items can appear. External headlines, <b>not Aurum Sentinel predictions or financial advice</b>.</div>
+<div class="news-timeline" id="news-timeline-home"><button type="button" class="news-load-btn" id="news-load-btn">Load gold headlines</button></div>
+<div class="note" id="news-note">News by TradingView; headline age is shown on each story — do not read old items as today's market news. If headlines stay blank, your network/browser is blocking TradingView.</div>
 </div>
 </section>
 
@@ -1272,7 +1288,7 @@ html.theming td,html.theming th{transition:background-color .25s ease,color .25s
 <div class="mt5-view active" id="mt5-view-quotes">
 <div class="mt5-qhead"><span>Symbol</span><span>Bid</span><span>Ask</span><span>Spread</span><span>Time</span></div>
 <div id="mt5-quotes"></div>
-<div class="mt5-note-line">Tap a symbol for chart + demo trade. Simulated ticks from desk snapshot marks.</div>
+<div class="mt5-note-line" id="mt5-source-note">Simulated ticks seeded from desk snapshot marks — indicative only, not a broker feed. Tap a symbol for chart + demo trade.</div>
 </div>
 <div class="mt5-view" id="mt5-view-chart">
 <div class="mt5-chart-sym"><b id="mt5-chart-name">XAU/USD</b><span class="px" id="mt5-chart-px">—</span></div>
@@ -1334,10 +1350,10 @@ html.theming td,html.theming th{transition:background-color .25s ease,color .25s
 </div>
 <div class="chart-card"><h3 id="main-chart-title">Cumulative net P/L by trade</h3><div id="main-chart"></div></div>
 <div class="chart-grid">
-<div class="chart-card"><h3>Daily P/L (equity change)</h3><div id="daily-chart"></div></div>
+<div class="chart-card"><h3>Daily net P/L (filtered trades)</h3><div id="daily-chart"></div></div>
 <div class="chart-card"><h3>Daily drawdown (worst % each day)</h3><div id="daily-dd-chart"></div></div>
 <div class="chart-card"><h3>Net P/L by symbol — click to filter</h3><div id="symbol-chart"></div></div>
-<div class="chart-card"><h3>Wins vs losses · R distribution</h3><div id="wl-chart"></div></div>
+<div class="chart-card"><h3>Wins vs losses (net, filtered) · R distribution</h3><div id="wl-chart"></div></div>
 </div>
 <form class="toolbar" id="history-toolbar" aria-label="Filter trades">
 <label>Search<input type="search" id="f-q" placeholder="Symbol, exit, provider…" autocomplete="off"></label>
@@ -1406,7 +1422,7 @@ html.theming td,html.theming th{transition:background-color .25s ease,color .25s
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.59-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.60-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1438,7 +1454,7 @@ function render(d){lastData=d;try{drawMarket(d);}catch(e){}
     ['<span class="fl-age" data-prefix="Floating P/L">Floating P/L ('+flAge+')</span>',signed(flNow),d.open.length+" open"+(lv0?" · desk hourly "+signed(k.floating):" · desk hourly mark"),cls(flNow)],
     ["Net return ("+basis+")",(netPctNow>=0?"+":"−")+Math.abs(netPctNow).toFixed(2)+"%",signed(netNow)+" on equity · "+(k.net_balance_pct>=0?"+":"−")+Math.abs(k.net_balance_pct).toFixed(2)+"% balance",cls(netNow)],
     ["Max drawdown",k.max_dd_pct.toFixed(2)+"%","trough "+money(k.dd_trough)+" · "+esc(saudiFromUtc(k.dd_trough_time)),""],
-    ["Win rate",k.win_rate.toFixed(1)+"%",k.wins+" wins · "+k.losses+" losses (gross)",""]
+    ["Win rate (gross)",k.win_rate.toFixed(1)+"%",k.wins+" wins · "+k.losses+" losses (gross)",""]
   ];
   $("kpis").innerHTML=kpi.map(x=>'<div class="kpi"><div class="l">'+x[0]+'</div><div class="v '+x[3]+'">'+x[1]+'</div><div class="s">'+x[2]+'</div></div>').join("");
   const lv=lv0;
@@ -1446,7 +1462,7 @@ function render(d){lastData=d;try{drawMarket(d);}catch(e){}
     const lbl=String(lv.marked_label||"").replace(/\s*Riyadh\s*$/,"")+" Saudi Time";
     $("live-panel").style.display="block";
     $("live-mark").innerHTML="Live mark <b>"+esc(lbl)+"</b> — floating <b class=\""+cls(lv.floating)+"\">"+signed(lv.floating)+"</b>, equity <b>"+money(lv.equity)+"</b>";
-    $("live-mark-note").textContent=lv.positions.map(p=>p.symbol+" "+price(p.symbol,p.price)+" ("+signed(p.floating)+")").join(" · ")+" — display only; official desk record above is marked hourly and desk decisions remain hourly. Press Refresh for a new live mark.";
+    $("live-mark-note").textContent=lv.positions.map(p=>p.symbol+" "+price(p.symbol,p.price)+" ("+signed(p.floating)+")").join(" · ")+" — live mark "+String(lv.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time, display only; official desk record above is marked hourly and desk decisions remain hourly. Press Refresh for a new live mark.";
   }else{$("live-panel").style.display="none";}
   $("recon").innerHTML="Start "+money(r.start)+" · closed gross <b class=\""+cls(r.gross)+"\">"+signed(r.gross)+"</b> · slippage −"+money(r.slippage)+" → balance <b>"+money(r.balance)+"</b> · desk hourly floating <b class=\""+cls(r.floating)+"\">"+signed(r.floating)+"</b> → desk hourly equity <b>"+money(r.equity)+"</b>";
   $("costline").textContent="Costs under the FBS-realistic model: entry spread "+money(c.entry_spread)+" · exit spread "+money(c.exit_spread)+" · slippage "+money(c.slippage)+" (closed "+money(c.slippage_closed)+" + open "+money(c.slippage_open)+") · all-in "+money(c.all_in);
@@ -1456,7 +1472,7 @@ function render(d){lastData=d;try{drawMarket(d);}catch(e){}
   console.assert(Math.abs(openSum-flNow)<0.02,"open sum != KPI floating",openSum,flNow);
   const openHtml=d.open.length?'<table><tr><th>Symbol</th><th>Direction</th><th class="num">Lot</th><th class="num">Entry</th><th class="num">'+(useLive?"Live price":"Mark")+'</th><th class="num fl-age" data-prefix="Floating P/L">Floating P/L ('+flAge+')</th><th>Opened</th></tr>'+d.open.map(o=>{const px=useLive?o.live_price:o.mark,fl=useLive?o.live_floating:o.floating;return '<tr><td><b>'+o.symbol+'</b></td><td class="'+(o.direction==="buy"?"buy":"sell")+'">'+o.direction+'</td><td class="num">'+o.lot+'</td><td class="num">'+price(o.symbol,o.entry)+'</td><td class="num">'+price(o.symbol,px)+'</td><td class="num '+cls(fl)+'">'+signed(fl)+'</td><td>'+o.opened+'</td></tr>'}).join("")+'<tr><td colspan="5"><b class="fl-age" data-prefix="Total floating">Total floating ('+flAge+')</b></td><td class="num '+cls(openSum)+'"><b>'+signed(openSum)+'</b></td><td></td></tr></table>':'<p>No open positions.</p>';
   $("open-table").innerHTML=openHtml;$("open-table-2").innerHTML=openHtml;
-  $("open-hint").textContent=d.open.length+" open position"+(d.open.length===1?"":"s")+" · "+(useLive?"live prices — floating matches KPI exactly":"hourly bar-close marks");
+  $("open-hint").textContent=d.open.length+" open position"+(d.open.length===1?"":"s")+" · "+(useLive?"live-mark prices "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time — floating matches KPI exactly":"hourly bar-close marks, desk cycle "+updLabel(d.meta));
   $("open-note").textContent=d.open_note;$("open-note-2").textContent=d.open_note;
   renderHistory(d);;
   $("daily-table").innerHTML='<table><tr><th>Date</th><th class="num">Trades</th><th class="num">Gross</th><th class="num">Costs</th><th class="num">Net</th><th class="num">Balance Δ</th><th class="num">Equity Δ</th><th class="num">Balance</th><th class="num">Equity</th></tr>'+d.daily.map(x=>'<tr><td><b>'+x.date+'</b></td><td class="num">'+x.trades+'</td><td class="num '+cls(x.gross)+'">'+signed(x.gross)+'</td><td class="num">'+money(x.costs)+'</td><td class="num '+cls(x.net)+'">'+signed(x.net)+'</td><td class="num '+cls(x.balance_change)+'">'+signed(x.balance_change)+'</td><td class="num '+cls(x.equity_change)+'">'+signed(x.equity_change)+'</td><td class="num">'+money(x.balance)+'</td><td class="num">'+money(x.equity)+'</td></tr>').join("")+'</table>';
@@ -1472,7 +1488,7 @@ function render(d){lastData=d;try{drawMarket(d);}catch(e){}
     ["Total slippage",money(s.total_slippage)],["Max drawdown",s.max_dd_pct.toFixed(2)+"%"]
   ];
   $("stats-grid").innerHTML=stats.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
-  $("symbol-table").innerHTML='<table><tr><th>Symbol</th><th class="num">Trades</th><th class="num">Wins</th><th class="num">Losses</th><th class="num">Gross</th><th class="num">Costs</th><th class="num">Net</th><th class="num">Profit factor</th></tr>'+d.by_symbol.map(x=>'<tr><td><b>'+x.symbol+'</b></td><td class="num">'+x.trades+'</td><td class="num">'+x.wins+'</td><td class="num">'+x.losses+'</td><td class="num '+cls(x.gross)+'">'+signed(x.gross)+'</td><td class="num">'+money(x.costs)+'</td><td class="num '+cls(x.net)+'">'+signed(x.net)+'</td><td class="num">'+(x.profit_factor===null?"—":x.profit_factor.toFixed(2))+'</td></tr>').join("")+'</table>';
+  $("symbol-table").innerHTML='<table><tr><th>Symbol</th><th class="num">Trades</th><th class="num">Wins (gross)</th><th class="num">Losses (gross)</th><th class="num">Gross</th><th class="num">Costs</th><th class="num">Net</th><th class="num">Profit factor (gross)</th></tr>'+d.by_symbol.map(x=>'<tr><td><b>'+x.symbol+'</b></td><td class="num">'+x.trades+'</td><td class="num">'+x.wins+'</td><td class="num">'+x.losses+'</td><td class="num '+cls(x.gross)+'">'+signed(x.gross)+'</td><td class="num">'+money(x.costs)+'</td><td class="num '+cls(x.net)+'">'+signed(x.net)+'</td><td class="num">'+(x.profit_factor===null?"—":x.profit_factor.toFixed(2))+'</td></tr>').join("")+'</table>';
   const ai=d.ai||{};
   const aiProvider=d.open.length?d.open[d.open.length-1].ai_provider:(d.closed.length?d.closed[d.closed.length-1].ai_provider:"—");
   $("ai-stats").innerHTML=[["AI calls",ai.calls??"—"],["AI answers used",ai.used??"—"],["AI fallbacks",ai.fallbacks??"—"],["AI provider",(aiProvider||"—").toUpperCase()]].map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
@@ -1584,7 +1600,7 @@ function renderHistory(d){
 }
 function drawHistoryCharts(d){
   const a=d.analytics||{},s=d.stats;
-  const hs=[["Closed trades",s.trades],["Win rate",s.win_rate.toFixed(1)+"%"],["Profit factor",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],["Avg net / trade",money(s.avg_net)],["Avg duration",(a.avg_duration_h||0)+"h"],["Avg R",((a.avg_r||0)>=0?"+":"")+(a.avg_r||0).toFixed(2)+"R"],["Best day",a.best_day?signed(a.best_day.equity_change):"—"],["Worst day",a.worst_day?signed(a.worst_day.equity_change):"—"]];
+  const hs=[["Closed trades",s.trades],["Win rate (gross)",s.win_rate.toFixed(1)+"%"],["Profit factor (gross)",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],["Avg net / trade",money(s.avg_net)],["Avg duration",(a.avg_duration_h||0)+"h"],["Avg R",((a.avg_r||0)>=0?"+":"")+(a.avg_r||0).toFixed(2)+"R"],["Best day",a.best_day?signed(a.best_day.equity_change):"—"],["Worst day",a.worst_day?signed(a.worst_day.equity_change):"—"]];
   $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
   drawMainChart(d);
   barChart($("daily-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(8)+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+x.date.slice(5,7)-1]})),x=>signed(x,0));
@@ -1814,19 +1830,19 @@ function filteredCharts(d,rows){
  const rng=histState.range==="all"?1e9:+histState.range;
  const chrono=chronoAll.slice(-rng);
  let cum=0;const cumVals=chrono.map(t=>cum=Math.round((cum+t.net)*100)/100);
- const titles={cum:"Cumulative net P/L — filtered trades",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L — filtered trades"};
+ const rngLbl=histState.range==="all"?"":" — last "+histState.range+" filtered trades";const titles={cum:"Cumulative net P/L — filtered trades"+rngLbl,equity:"Equity curve (desk hourly marks)"+(histState.range==="all"?"":" — last "+histState.range+" marks"),dd:"Drawdown curve (% below peak equity)"+(histState.range==="all"?"":" — last "+histState.range+" marks"),daily:"Daily net P/L — filtered trades"+rngLbl};
  $("main-chart-title").textContent=titles[histState.view];
  if(histState.view==="cum")lineChart($("main-chart"),cumVals.length>1?cumVals:[0,...cumVals],x=>signed(x,0),cssVar("--chart-equity"),chrono.map(t=>t.symbol+" "+t.closed));
  else if(histState.view==="daily"){const by={};chrono.forEach(t=>{const k=t.closed.slice(0,17);by[k]=(by[k]||0)+t.net;});barChart($("main-chart"),Object.entries(by).map(([k,v])=>({label:k,v,short:shortDate(k)})),x=>signed(x,0));}
  else origDrawMain(d);
- {const byD={};rows.forEach(t=>{const k=t.closed.slice(0,17);byD[k]=(byD[k]||0)+t.net;});
+ {const byD={};chrono.forEach(t=>{const k=t.closed.slice(0,17);byD[k]=(byD[k]||0)+t.net;});
   barChart($("daily-chart"),Object.entries(byD).map(([k,v])=>({label:k+" net (filtered)",v,short:shortDate(k)})),x=>signed(x,0));}
- const wins=rows.filter(t=>t.net>0),losses=rows.filter(t=>t.net<0),grossW=wins.reduce((a,t)=>a+t.net,0),grossL=Math.abs(losses.reduce((a,t)=>a+t.net,0));
- const hs=[["Filtered trades",rows.length+" / "+d.closed.length],["Filtered net",signed(rows.reduce((a,t)=>a+t.net,0))],["Win rate",rows.length?(100*wins.length/rows.length).toFixed(1)+"%":"—"],["Profit factor",grossL?(grossW/grossL).toFixed(2):"—"],["Avg net",rows.length?money(rows.reduce((a,t)=>a+t.net,0)/rows.length):"—"],["Best trade",rows.length?signed(Math.max(...rows.map(t=>t.net))):"—"],["Worst trade",rows.length?signed(Math.min(...rows.map(t=>t.net))):"—"],["Avg R",rows.length?(rows.reduce((a,t)=>a+(t.r_multiple||0),0)/rows.length).toFixed(2)+"R":"—"]];
+ const wins=chrono.filter(t=>t.net>0),losses=chrono.filter(t=>t.net<0),grossW=wins.reduce((a,t)=>a+t.net,0),grossL=Math.abs(losses.reduce((a,t)=>a+t.net,0));
+ const hs=[["Filtered trades",chrono.length+" shown / "+rows.length+" filtered / "+d.closed.length+" total"],["Filtered net",signed(chrono.reduce((a,t)=>a+t.net,0))],["Win rate (net)",chrono.length?(100*wins.length/chrono.length).toFixed(1)+"%":"—"],["Profit factor (net)",grossL?(grossW/grossL).toFixed(2):"—"],["Avg net",chrono.length?money(chrono.reduce((a,t)=>a+t.net,0)/chrono.length):"—"],["Best trade (net)",chrono.length?signed(Math.max(...chrono.map(t=>t.net))):"—"],["Worst trade (net)",chrono.length?signed(Math.min(...chrono.map(t=>t.net))):"—"],["Avg R",chrono.length?(chrono.reduce((a,t)=>a+(t.r_multiple||0),0)/chrono.length).toFixed(2)+"R":"—"]];
  $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
- const bySym={};rows.forEach(t=>bySym[t.symbol]=(bySym[t.symbol]||0)+t.net);
+ const bySym={};chrono.forEach(t=>bySym[t.symbol]=(bySym[t.symbol]||0)+t.net);
  barChart($("symbol-chart"),Object.entries(bySym).map(([k,v])=>({label:k+" net — click to filter",v,short:k})),x=>signed(x,0),true);
- barChart($("wl-chart"),[{label:"Wins",v:wins.length,short:"Wins"},{label:"Losses",v:-losses.length,short:"Losses"}],x=>Math.abs(x));
+ barChart($("wl-chart"),[{label:"Wins (net)",v:wins.length,short:"Wins"},{label:"Losses (net)",v:-losses.length,short:"Losses"}],x=>Math.abs(x));
  animateNums($("history-stats"));
 }
 renderHistory=function(d){
@@ -1921,7 +1937,7 @@ document.addEventListener("keydown",e=>{
   $("hero-net").textContent=signed(eq-10000);$("hero-net").className="v "+cls(eq-10000);
   $("hero-net-sub").textContent=((eq-10000)/100).toFixed(2)+"% vs $10,000 start";
   $("hero-win").textContent=k.win_rate.toFixed(1)+"%";
-  $("hero-win-sub").textContent=k.wins+"W / "+k.losses+"L · "+k.trades+" closed";
+  $("hero-win-sub").textContent=k.wins+"W / "+k.losses+"L (gross) · "+k.trades+" closed";
   $("hero-open").textContent=d.open.length;
   $("hero-open-sub").textContent=d.open.map(o=>o.symbol+" "+o.direction).join(" · ")||"flat — waiting for setup";
   $("hero-float").textContent=signed(fl);$("hero-float").className="v "+cls(fl);
@@ -2280,6 +2296,131 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
  window.addEventListener("load",top);
  window.addEventListener("pageshow",function(){try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}top();});
  setTimeout(cancel,2200);})();
+</script>
+
+<script>
+/* Audit priority .60 — history/back, Home top, scroll traps, modal, sources */
+(function(){
+ var suppressPush=false,lastTab=null,gestureAt=0;
+ ["wheel","touchstart","pointerdown","keydown"].forEach(function(ev){
+  window.addEventListener(ev,function(){gestureAt=Date.now();},{passive:true});});
+ function tabFromHash(){
+  var h=location.hash.slice(1),parts=h.split("?"),tab=parts[0];
+  if(tab==="market-news")return{tab:"overview",anchor:"market-news",qs:parts[1]||""};
+  var b=document.querySelector('#tabs button[data-tab="'+tab+'"]');
+  return{tab:b?tab:"overview",anchor:null,qs:parts[1]||""};
+ }
+ function scrollTarget(tab,anchor){
+  if(anchor){var m=document.getElementById(anchor);
+   if(m){window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+window.scrollY-12),behavior:"instant"});return;}}
+  if(tab==="overview"){window.scrollTo({top:0,left:0,behavior:"instant"});return;}
+  var sec=document.getElementById("tab-"+tab);
+  if(sec)window.scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+window.scrollY-12),behavior:"instant"});
+ }
+ function settleScroll(tab,anchor,clickedAt){
+  requestAnimationFrame(function(){scrollTarget(tab,anchor);});
+  [120,380].forEach(function(ms){setTimeout(function(){
+   if(gestureAt<=clickedAt&&document.querySelector('#tabs button.active')&&
+      document.querySelector('#tabs button.active').dataset.tab===tab)scrollTarget(tab,anchor);
+  },ms);});
+ }
+ function applyFiltersFromQs(qs){
+  try{
+   var p=new URLSearchParams(qs||"");
+   if(typeof histState!=="undefined"){
+    histState.sym=p.get("sym")||"ALL";histState.q=p.get("q")||"";
+    histState.wl=p.get("wl")||"all";
+    var q=document.getElementById("f-q"),w=document.getElementById("f-wl");
+    if(q)q.value=histState.q;if(w)w.value=histState.wl;
+    if(q)q.dispatchEvent(new Event("input",{bubbles:true}));
+   }
+  }catch(e){}
+ }
+ function activateFromUrl(scroll){
+  var t=tabFromHash(),b=document.querySelector('#tabs button[data-tab="'+t.tab+'"]');
+  if(!b)return;
+  suppressPush=true;b.click();suppressPush=false;
+  lastTab=t.tab;applyFiltersFromQs(t.qs);
+  if(t.anchor&&window.__wantNewsTimeline)window.__wantNewsTimeline();
+  if(scroll)settleScroll(t.tab,t.anchor,Date.now());
+ }
+ /* user tab clicks create history entries so Back/Forward traverse tabs;
+    programmatic clicks (deep-link restore, Home, keyboard via .click is
+    still a user intent and pushes once) */
+ document.querySelectorAll("#tabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+   var tab=b.dataset.tab,clickedAt=Date.now();
+   if(!suppressPush&&tab!==lastTab){
+    try{history.pushState({aurumTab:tab},"",location.pathname+"#"+tab);}catch(e){}
+   }
+   lastTab=tab;
+   /* Home/overview always lands at the very top; other tabs at section top.
+      Runs after the base handler, so it wins the rAF race. */
+   settleScroll(tab,null,clickedAt);
+  });
+ });
+ document.querySelectorAll("[data-go-home]").forEach(function(el){
+  el.addEventListener("click",function(){
+   var clickedAt=Date.now();
+   if(lastTab!=="overview"){
+    try{history.pushState({aurumTab:"overview"},"",location.pathname+"#overview");}catch(e){}
+    lastTab="overview";
+   }
+   settleScroll("overview",null,clickedAt);
+  });
+ });
+ window.addEventListener("popstate",function(){activateFromUrl(true);});
+ window.addEventListener("hashchange",function(){
+  var t=tabFromHash();
+  var active=document.querySelector("#tabs button.active");
+  if(!active||active.dataset.tab!==t.tab||t.anchor)activateFromUrl(true);
+ });
+ /* initial deep-link: honour #tab / #market-news section, not just top.
+    Plain load / #overview stays at top (refresh fix .53 preserved). */
+ var init=tabFromHash();lastTab=init.tab;
+ try{history.replaceState({aurumTab:init.tab},"",location.pathname+location.hash);}catch(e){}
+ if(init.tab!=="overview"||init.anchor){
+  window.__aurumInitialLoad=false;
+  if(init.anchor&&window.__wantNewsTimeline)window.__wantNewsTimeline();
+  settleScroll(init.tab,init.anchor,0);
+  window.addEventListener("load",function(){settleScroll(init.tab,init.anchor,0);});
+ }
+ /* floating Home never above the trade modal */
+ var modal=document.getElementById("trade-modal");
+ function syncModal(){document.body.classList.toggle("modal-open",
+  !!(modal&&modal.classList.contains("open")));}
+ if(modal&&"MutationObserver" in window)
+  new MutationObserver(syncModal).observe(modal,{attributes:true,attributeFilter:["class"]});
+ syncModal();
+ /* scroll traps: TradingView iframes capture wheel/touch. Page scroll is
+    free by default; explicit tap enables chart/news interaction. */
+ function guard(wrap,label){
+  if(!wrap||wrap.querySelector(".scroll-guard"))return;
+  var btn=document.createElement("button");btn.type="button";
+  btn.className="scroll-guard";btn.setAttribute("aria-pressed","false");
+  btn.textContent="Tap to interact · scroll free";
+  btn.setAttribute("aria-label",label+": tap to interact; page scrolling stays free until then");
+  btn.addEventListener("click",function(){
+   var on=wrap.classList.toggle("tv-live");
+   btn.setAttribute("aria-pressed",on?"true":"false");
+   btn.textContent=on?"Release scroll":"Tap to interact · scroll free";
+  });
+  wrap.appendChild(btn);
+ }
+ guard(document.querySelector(".tv-wrap"),"Live chart");
+ guard(document.getElementById("news-timeline-home"),"Market news headlines");
+ /* price source + timestamps, refreshed from the loaded snapshot */
+ function sources(){
+  var d=(typeof lastData!=="undefined")?lastData:null;if(!d)return;
+  var pub=(d.meta&&(d.meta.published_label||d.meta.updated_label))||"";
+  var live=(d.live&&d.live.marked_label)||"";
+  var note=document.getElementById("mkt-note");
+  if(note)note.textContent="Chart stream: TradingView free widget (your browser, tick-live, Saudi Time) — display only, not a desk fill. Desk snapshot published "+pub+(live?"; desk live mark "+live+"." : ".")+" Desk decisions stay hourly; demo simulation, no real funds traded.";
+  var sim=document.getElementById("mt5-source-note");
+  if(sim)sim.textContent="Simulated ticks seeded from desk snapshot marks (published "+pub+(live?"; live mark "+live:"")+"), then a bounded simulated walk between publishes — indicative only, not a broker feed. Tap a symbol for chart + demo trade.";
+ }
+ sources();setInterval(sources,4000);
+})();
 </script>
 </body>
 </html>
