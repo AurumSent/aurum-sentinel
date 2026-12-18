@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.24-public">
+<meta name="page-build" content="2026-12-18.25-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.24-public
+   Aurum Sentinel — redesign build 2026-12-18.25-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -411,12 +411,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
 <div class="hero-tile"><div class="l">Floating P/L</div><div class="v" id="hero-float">—</div><div class="s">live mark, display only</div></div>
 </section><div class="kpis" id="kpis"><p class="note">Loading…</p></div>
 <div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
-<div class="action-bar" aria-label="Page actions">
-<button type="button" class="action-btn" id="copy-summary">Copy summary</button>
-<button type="button" class="action-btn" id="share-link">Share link</button>
-<button type="button" class="action-btn" id="export-csv-top">Export trades CSV</button>
-<button type="button" class="action-btn" id="shortcuts-btn" aria-haspopup="dialog">Keyboard shortcuts</button>
-</div><div class="tabs" id="tabs" role="tablist">
+<div class="tabs" id="tabs" role="tablist">
 <button data-tab="overview" class="active">Overview</button>
 <button data-tab="open">Open trades</button>
 <button data-tab="history">Trade history</button>
@@ -495,7 +490,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.24-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.25-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -874,15 +869,12 @@ function exportCsv(){
  const csv=[head.join(","),...rows.map(t=>head.map(h=>csvCell(t[h])).join(","))].join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="aurum-sentinel-trades.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("CSV exported — "+rows.length+" trades");
 }
-$("export-csv").addEventListener("click",exportCsv);$("export-csv-top").addEventListener("click",exportCsv);
+$("export-csv").addEventListener("click",exportCsv);
 async function copyText(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg);}catch(e){prompt("Copy:",txt);}}
-$("copy-summary").addEventListener("click",()=>{if(!lastData)return toast("Still loading");const d=lastData,k=d.kpis;
- copyText("Aurum Sentinel demo track record\nBalance "+money(k.balance)+" · Equity "+money(k.equity)+" · Net "+signed(k.net_equity)+" ("+k.net_equity_pct+"%)\n"+k.trades+" closed trades, "+k.wins+"W/"+k.losses+"L, win rate "+k.win_rate+"%\nOpen: "+(d.open.map(o=>o.symbol+" "+o.direction).join(", ")||"none")+"\nDemo simulation, no real funds. "+location.origin+location.pathname,"Summary copied");});
+
 function syncHash(){const tab=document.querySelector("#tabs button.active");if(!tab)return;const p=new URLSearchParams();if(histState.sym!=="ALL")p.set("sym",histState.sym);if(histState.q)p.set("q",histState.q);if(histState.wl!=="all")p.set("wl",histState.wl);
  history.replaceState(null,"",location.pathname+"#"+tab.dataset.tab+(p.toString()?"?"+p:""));}
-$("share-link").addEventListener("click",async()=>{syncHash();const url=location.origin+location.pathname+location.hash;
- if(navigator.share){try{await navigator.share({title:"Aurum Sentinel track record",url});return;}catch(e){if(e.name==="AbortError")return;}}
- copyText(url,"Share link copied (no password/token included)");});
+
 function openTrade(idx){modalIdx=idx;const t=filteredRows[idx];if(!t)return;lastFocus=document.activeElement;
  $("trade-title").textContent=t.symbol+" "+t.direction.toUpperCase()+" · "+signed(t.net);
  $("trade-sub").textContent="Trade "+(idx+1)+" of "+filteredRows.length+" filtered · click Prev/Next or use ← →";
@@ -913,7 +905,7 @@ const tabBtns=[...document.querySelectorAll("#tabs button")];
 tabBtns.forEach((b,i)=>{b.setAttribute("role","tab");b.title="Shortcut "+(i+1);b.addEventListener("click",()=>setTimeout(syncHash,0));});
 (function(){const h=location.hash.slice(1),[tab,qs]=h.split("?");const b=tabBtns.find(x=>x.dataset.tab===tab);if(b)b.click();
  if(qs){const p=new URLSearchParams(qs);if(p.get("sym"))histState.sym=p.get("sym");if(p.get("q"))histState.q=p.get("q");if(p.get("wl"))histState.wl=p.get("wl");syncToolbar();}})();
-$("shortcuts-btn").addEventListener("click",()=>toast("Keys: 1–8 tabs · / search · R refresh · T theme · E export · Esc close"));
+
 document.addEventListener("keydown",e=>{
  const tag=(e.target.tagName||"").toLowerCase(),typing=tag==="input"||tag==="select"||tag==="textarea";
  if(e.key==="Escape"){closeTrade();if(typing)e.target.blur();return;}
