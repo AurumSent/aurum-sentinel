@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.23-public">
+<meta name="page-build" content="2026-12-18.24-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.23-public
+   Aurum Sentinel — redesign build 2026-12-18.24-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -337,9 +337,55 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:focus-visible{outline-of
 kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:var(--paper)}
 @media(max-width:640px){.toolbar>*{flex:1 1 42%}.toolbar input,.toolbar select{width:100%}.action-btn{flex:1}.trade-grid{grid-template-columns:1fr 1fr}.tabs button{min-height:44px}.ctl button{min-height:40px}}
 @media print{.action-bar,.toolbar,.toast,.chart-tip{display:none!important}}
+
+/* ===== BOLD V2 architecture .24: sidebar + topbar + hero bento ===== */
+:root{--side:252px}
+body{background:linear-gradient(180deg,var(--paper),var(--paper-2))}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);z-index:40;padding:26px 18px;color:#F3EADB;
+ background:radial-gradient(420px 300px at 20% 0%,rgba(255,127,80,.34),transparent 65%),linear-gradient(175deg,#24402F,#16261D 72%);
+ display:flex;flex-direction:column;gap:18px;box-shadow:18px 0 44px -28px rgba(22,38,29,.8)}
+.side-brand{font-family:var(--serif);font-size:27px;line-height:1.05}.side-brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+.side-orb{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FFE3D3,var(--coral) 42%,#2D493B 78%);box-shadow:0 0 0 8px rgba(255,127,80,.14),0 18px 34px -14px rgba(255,127,80,.8);animation:orbPulse 3.2s ease-in-out infinite}
+@keyframes orbPulse{50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(255,127,80,.08),0 18px 34px -14px rgba(255,127,80,.8)}}
+.sidebar .tabs{position:static;display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none}
+.sidebar .tabs button{text-align:left;justify-content:flex-start;padding:12px 14px;border-radius:12px;color:rgba(243,234,219,.78);font-size:12px;letter-spacing:.08em}
+.sidebar .tabs button:hover{background:rgba(243,234,219,.10);color:#FFF9EE}
+.sidebar .tabs button.active{background:#F3EADB;color:#24402F;box-shadow:0 12px 24px -14px rgba(0,0,0,.7)}
+.side-foot{margin-top:auto;font-size:11px;line-height:1.6;color:rgba(243,234,219,.66)}
+header{margin-left:var(--side);padding:22px 34px 8px;background:none}
+header .wrap,body>.wrap{max-width:1440px;margin:0 auto}
+body>.wrap{margin-left:calc(var(--side) + max(0px,(100vw - var(--side) - 1440px)/2));padding:10px 34px 70px}
+header h1{font-size:clamp(34px,4vw,54px)}
+.ticker{margin-left:var(--side)}
+.hero{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:16px;margin:20px 0}
+.hero-main{grid-row:span 2;border-radius:26px;padding:30px;color:#F3EADB;position:relative;overflow:hidden;
+ background:radial-gradient(560px 320px at 88% 0%,rgba(255,127,80,.55),transparent 62%),linear-gradient(145deg,#2D493B,#16261D)}
+.hero-main:after{content:"";position:absolute;inset:auto -70px -110px auto;width:280px;height:280px;border:1px solid rgba(243,234,219,.28);border-radius:50%;box-shadow:0 0 0 34px rgba(243,234,219,.05),0 0 0 78px rgba(243,234,219,.035)}
+.hero-label{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--coral-soft)}
+.hero-equity{font-family:var(--serif);font-size:clamp(48px,6vw,82px);line-height:1;margin:14px 0 8px}
+.hero-sub{font-size:14px;color:rgba(243,234,219,.82);max-width:520px;line-height:1.6}
+.hero-tile{border-radius:22px;padding:22px;background:var(--surface);border:1px solid var(--rule-soft);box-shadow:var(--shadow)}
+.hero-tile .l{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.hero-tile .v{font-family:var(--serif);font-size:36px;margin:8px 0 4px}.hero-tile .s{font-size:12px;color:var(--muted)}
+.kpis{grid-template-columns:repeat(12,1fr)}.kpi{grid-column:span 3;border-radius:20px;padding:20px}.kpi:first-child{grid-column:span 6}
+.panel,.chart-card,#chart{border-radius:22px;padding:24px}
+.tab h2{font-size:30px}
+@media(max-width:980px){.sidebar{inset:auto 0 0 0;width:auto;height:68px;padding:8px 10px;flex-direction:row;align-items:center}
+ .side-brand,.side-orb,.side-foot{display:none}.sidebar .tabs{flex-direction:row;overflow-x:auto;width:100%}
+ .sidebar .tabs button{white-space:nowrap;padding:10px 12px}
+ header,.ticker{margin-left:0}body>.wrap{margin-left:auto;padding:10px 16px 96px}
+ .hero{grid-template-columns:1fr 1fr}.hero-main{grid-column:span 2}.kpi,.kpi:first-child{grid-column:span 6}}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.hero-main{grid-column:span 1}.kpi,.kpi:first-child{grid-column:span 12}}
+@media(prefers-reduced-motion:reduce){.side-orb{animation:none}}
+@media print{.sidebar{display:none}header,body>.wrap,.ticker{margin-left:0}}
 </style>
 </head>
-<body>
+<body><aside class="sidebar" aria-label="Primary">
+<div class="side-orb" aria-hidden="true"></div>
+<div class="side-brand"><small>Aurum Sentinel</small>Track<br>Record</div>
+<div id="side-nav-slot"></div>
+<div class="side-foot">Demo simulation<br>No real funds<br>Evidence over hype</div>
+</aside>
 <header><div class="wrap">
 <div class="header-top"><div class="eyebrow">Aurum Sentinel &nbsp;·&nbsp; Est. 2026</div>
 <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Toggle dark or light mode"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></div>
@@ -355,7 +401,15 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--rule);border-b
 <div id="live-note" class="ok" style="display:block">Loading latest record…</div>
 
 <div class="panel" id="live-panel" style="display:none"><h3>Live mark</h3><div class="recon" id="live-mark"></div><div class="note" id="live-mark-note"></div></div>
-<div class="kpis" id="kpis"><p class="note">Loading…</p></div>
+<section class="hero" aria-label="Headline results">
+<div class="hero-main"><div class="hero-label">Live equity · demo desk</div>
+<div class="hero-equity" id="hero-equity">Loading…</div>
+<div class="hero-sub" id="hero-sub">Hourly desk decisions, live-mark display, every trade reconciled in public.</div></div>
+<div class="hero-tile"><div class="l">Net return</div><div class="v" id="hero-net">—</div><div class="s" id="hero-net-sub">vs $10,000 start</div></div>
+<div class="hero-tile"><div class="l">Win rate</div><div class="v" id="hero-win">—</div><div class="s" id="hero-win-sub">closed trades</div></div>
+<div class="hero-tile"><div class="l">Open now</div><div class="v" id="hero-open">—</div><div class="s" id="hero-open-sub">positions</div></div>
+<div class="hero-tile"><div class="l">Floating P/L</div><div class="v" id="hero-float">—</div><div class="s">live mark, display only</div></div>
+</section><div class="kpis" id="kpis"><p class="note">Loading…</p></div>
 <div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
 <div class="action-bar" aria-label="Page actions">
 <button type="button" class="action-btn" id="copy-summary">Copy summary</button>
@@ -441,7 +495,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--rule);border-b
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.23-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.24-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -871,6 +925,26 @@ document.addEventListener("keydown",e=>{
  else if(e.key.toLowerCase()==="t")$("theme-btn").click();
  else if(e.key.toLowerCase()==="e")exportCsv();
 });
+})();
+
+/* ===== BOLD V2 .24 layout engine (additive) ===== */
+(function(){
+ const slot=document.getElementById("side-nav-slot"),tabs=document.getElementById("tabs");
+ if(slot&&tabs)slot.appendChild(tabs);
+ const prevRender=render;
+ render=function(d){prevRender(d);try{
+  const k=d.kpis,lv=d.live,eq=lv?lv.equity:k.equity,fl=lv?lv.floating:k.floating;
+  $("hero-equity").textContent=money(eq);
+  $("hero-net").textContent=signed(eq-10000);$("hero-net").className="v "+cls(eq-10000);
+  $("hero-net-sub").textContent=((eq-10000)/100).toFixed(2)+"% vs $10,000 start";
+  $("hero-win").textContent=k.win_rate.toFixed(1)+"%";
+  $("hero-win-sub").textContent=k.wins+"W / "+k.losses+"L · "+k.trades+" closed";
+  $("hero-open").textContent=d.open.length;
+  $("hero-open-sub").textContent=d.open.map(o=>o.symbol+" "+o.direction).join(" · ")||"flat — waiting for setup";
+  $("hero-float").textContent=signed(fl);$("hero-float").className="v "+cls(fl);
+  $("hero-sub").textContent="Balance "+money(k.balance)+" · "+k.trades+" closed trades · guard-checked hourly desk. Demo simulation, no real funds.";
+ }catch(e){}};
+ if(lastData)render(lastData);
 })();
 </script>
 </body>
