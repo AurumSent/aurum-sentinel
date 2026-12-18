@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.37-public">
+<meta name="page-build" content="2026-12-18.38-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.37-public
+   Aurum Sentinel — redesign build 2026-12-18.38-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -746,6 +746,117 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 .news-timeline{height:420px;border-radius:14px;overflow:hidden;border:1px solid var(--rule-soft);
  background:var(--surface);margin-top:10px}
 @media(max-width:700px){.news-bar{padding:0 12px}.news-timeline{height:380px}}
+
+/* ===== MT5 SIMULATOR .38 compact authentic MT5 mobile style ===== */
+#tab-mt5 h2{font-size:20px!important;margin-bottom:4px}
+#tab-mt5 .hint{font-size:12.5px!important;line-height:1.5!important;margin-bottom:10px}
+.mt5-entry{padding:10px 12px!important;border-radius:12px!important;gap:10px!important;margin-bottom:10px!important}
+.mt5-entry .ic{width:36px!important;height:36px!important;border-radius:9px!important}
+.mt5-entry b{font-size:14px!important}
+.mt5-entry small{font-size:11.5px!important;line-height:1.4!important}
+.mt5-entry .go{font-size:12px!important;padding:8px 12px!important}
+.mt5-phone{--mt-bg:#FBF6EA;--mt-ink:#1E3328;--mt-mut:#7A8471;--mt-line:#E4D9BE;
+ --mt-grey:#EFE6CF;--mt-blue:#2D493B;--mt-red:#D94F30;--mt-green:#2E7D4F;--mt-coral:#FF7F50;
+ max-width:420px!important;margin:4px auto 16px!important;border-radius:30px!important;
+ border:2px solid #2D493B!important;background:var(--mt-bg)!important;color:var(--mt-ink);
+ height:640px!important;max-height:84vh!important;font-family:-apple-system,"Segoe UI",Roboto,var(--sans);
+ -webkit-text-size-adjust:100%}
+html[data-theme="dark"] .mt5-phone{--mt-bg:#14231B;--mt-ink:#F3EADB;--mt-mut:#A9B8A4;
+ --mt-line:#2E4A38;--mt-grey:#1E3328;border-color:#3E5F4B!important}
+.mt5-status{background:var(--mt-bg)!important;color:var(--mt-mut)!important;
+ padding:7px 16px 0!important;font-size:10.5px!important}
+.mt5-head{background:var(--mt-bg)!important;color:var(--mt-ink)!important;
+ padding:2px 14px 7px!important;border-bottom:1px solid var(--mt-line);align-items:center!important}
+.mt5-head b{font-size:15px!important;font-weight:700;color:var(--mt-ink)}
+.mt5-head small{font-size:9px!important;color:var(--mt-mut)!important;max-width:210px!important;line-height:1.3!important}
+.mt5-acct{font-size:10.5px!important;color:var(--mt-mut)!important;line-height:1.35!important}
+.mt5-acct b{font-size:13px!important;color:var(--mt-blue)!important}
+.mt5-body{background:var(--mt-bg)}
+.mt5-view{padding:0 0 10px!important}
+.mt5-sec{background:var(--mt-grey);color:var(--mt-ink)!important;font:700 12.5px var(--sans)!important;
+ letter-spacing:0!important;text-transform:none!important;margin:0!important;
+ padding:7px 12px!important;display:flex;justify-content:space-between;align-items:center;
+ border-top:1px solid var(--mt-line);border-bottom:1px solid var(--mt-line)}
+.mt5-sec .dots{color:var(--mt-mut);font-weight:800;letter-spacing:2px}
+.mt5-acct-lines{padding:8px 12px 6px}
+.mt5-acct-lines .row{display:flex;justify-content:space-between;align-items:baseline;padding:2.5px 0}
+.mt5-acct-lines .l{font-size:13px;color:var(--mt-ink)}
+.mt5-acct-lines .v{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mt-ink)}
+.mt5-float-top{text-align:center;padding:8px 12px 2px;position:relative}
+.mt5-float-top .amt{font-size:21px;font-weight:700;color:var(--mt-green);font-variant-numeric:tabular-nums}
+.mt5-float-top .amt.neg{color:var(--mt-red)}
+.mt5-float-top .plus{position:absolute;right:12px;top:6px;width:26px;height:26px;border-radius:50%;
+ border:1.6px solid var(--mt-coral);color:var(--mt-coral);display:grid;place-items:center;
+ font-size:17px;font-weight:600;line-height:1;background:none;cursor:pointer;padding:0}
+.mt5-qhead,.mt5-qrow{display:grid!important;grid-template-columns:1.25fr 1fr 1fr .5fr .72fr!important;
+ gap:5px!important;align-items:center}
+.mt5-qhead{font:600 10px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;
+ color:var(--mt-mut)!important;padding:6px 12px 4px!important;border-bottom:1px solid var(--mt-line)}
+.mt5-qhead span:not(:first-child){text-align:right}
+.mt5-qrow{border:none!important;border-bottom:1px solid var(--mt-line)!important;background:transparent!important;
+ border-radius:0!important;padding:7px 12px!important;margin:0!important;min-height:0!important;color:var(--mt-ink)!important}
+.mt5-qrow:active{background:var(--mt-grey)!important}
+.mt5-qrow .sym{font-weight:700!important;font-size:13px!important;color:var(--mt-ink)}
+.mt5-qrow .sym small{display:block;font-weight:400!important;font-size:10px!important;color:var(--mt-mut)!important}
+.mt5-qrow .px{text-align:right;font-family:var(--sans)!important;font-size:12.5px!important;
+ font-weight:600!important;font-variant-numeric:tabular-nums;color:var(--mt-ink)}
+.mt5-qrow .sp,.mt5-qrow .tm{text-align:right;font-family:var(--sans)!important;font-size:11px!important;
+ color:var(--mt-mut)!important;font-variant-numeric:tabular-nums}
+.mt5-up{color:var(--mt-green)!important}.mt5-dn{color:var(--mt-red)!important}
+.mt5-card{border:none!important;border-bottom:1px solid var(--mt-line)!important;background:transparent!important;
+ border-radius:0!important;padding:7px 12px!important;margin:0!important;font-size:12.5px!important;line-height:1.45!important}
+.mt5-card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.mt5-card .sym{font-weight:700!important;font-size:13.5px!important;color:var(--mt-ink)}
+.mt5-dir-buy{color:var(--mt-blue)!important;font-weight:600!important}
+.mt5-dir-sell{color:var(--mt-red)!important;font-weight:600!important}
+.mt5-lot{font-weight:600;color:var(--mt-blue)}
+.mt5-lot.sell{color:var(--mt-red)}
+.mt5-pl{font-family:var(--sans)!important;font-weight:700!important;font-size:16px!important;
+ color:var(--mt-green);font-variant-numeric:tabular-nums;padding-top:1px}
+.mt5-pl.neg{color:var(--mt-red)}
+.mt5-meta{color:var(--mt-mut)!important;font-size:11.5px!important}
+.mt5-close{margin-top:5px!important;border:1px solid var(--mt-red)!important;color:var(--mt-red)!important;
+ font:600 11.5px var(--sans)!important;padding:5px 12px!important;border-radius:999px!important;min-height:0!important}
+.mt5-empty{color:var(--mt-mut)!important;font-size:12.5px!important;padding:12px!important;text-align:center}
+.mt5-sum{display:block!important;margin:0!important}
+.mt5-chart-sym{margin:0!important;padding:8px 12px 4px!important}
+.mt5-chart-sym b{font-size:15px!important;color:var(--mt-ink)}
+.mt5-chart-sym .px{font-family:var(--sans)!important;font-size:14px!important;font-variant-numeric:tabular-nums}
+#mt5-canvas{height:200px!important;border:none!important;border-bottom:1px solid var(--mt-line)!important;
+ border-radius:0!important;background:var(--mt-bg)!important}
+.mt5-order{gap:7px!important;margin:9px 12px!important}
+.mt5-order label{font:600 10px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mt-mut)!important}
+.mt5-order input{padding:7px 8px!important;border-radius:7px!important;border:1px solid var(--mt-line)!important;
+ background:var(--mt-bg)!important;color:var(--mt-ink)!important;font:600 14px var(--sans)!important;min-height:0!important}
+.mt5-vol button{flex:0 0 32px!important;border-radius:7px!important;border:1px solid var(--mt-line)!important;
+ background:var(--mt-grey)!important;color:var(--mt-ink)!important;font-size:16px!important;min-height:0!important}
+.mt5-bs{gap:0!important;margin:0 12px}
+.mt5-bs button{border-radius:0!important;padding:10px 8px!important;min-height:0!important;color:#fff!important}
+.mt5-bs .sell{background:var(--mt-red)!important;border-radius:8px 0 0 8px!important}
+.mt5-bs .buy{background:#2E7D4F!important;border-radius:0 8px 8px 0!important}
+.mt5-bs b{font-size:14px!important;letter-spacing:.04em!important}
+.mt5-bs span{font-family:var(--sans)!important;font-size:12px!important;font-variant-numeric:tabular-nums}
+.mt5-nav{border-top:none!important;background:transparent!important;padding:8px 12px 12px!important;
+ gap:2px}
+.mt5-nav-inner{display:flex;width:100%;background:var(--mt-bg);border-radius:999px;
+ box-shadow:0 4px 18px rgba(0,0,0,.18),0 1px 4px rgba(0,0,0,.12);padding:5px 6px;
+ border:1px solid var(--mt-line)}
+html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
+.mt5-nav button{flex:1;border:none;background:none;cursor:pointer;padding:4px 2px!important;
+ font:600 10px var(--sans)!important;color:var(--mt-mut)!important;min-height:0!important;border-radius:999px}
+.mt5-nav button .ic{display:block;font-size:16px!important;line-height:1.3!important}
+.mt5-nav button.active{color:#F3EADB!important;background:#2D493B}
+.mt5-reset{border:1px solid var(--mt-red)!important;color:var(--mt-red)!important;
+ font:600 13px var(--sans)!important;padding:10px!important;border-radius:9px!important;
+ min-height:0!important;margin:10px 12px 0!important;width:calc(100% - 24px)!important}
+.mt5-about{font-size:11.5px!important;color:var(--mt-mut)!important;line-height:1.55!important;padding:8px 12px}
+.mt5-note-line{padding:6px 12px;font-size:11px;color:var(--mt-mut);line-height:1.5}
+@media(max-width:700px){
+ .mt5-phone{max-width:100%!important;border-radius:22px!important;
+  height:calc(100dvh - 215px)!important;min-height:500px!important;margin-bottom:92px!important}
+ #mt5-canvas{height:185px!important}
+ .mt5-qrow .sym{font-size:12.5px!important}.mt5-qrow .px{font-size:12px!important}
+}
 </style>
 </head>
 <body><noscript><p style="padding:16px;font-family:sans-serif">Aurum Sentinel track record needs JavaScript to load live demo data.</p></noscript><aside class="sidebar" aria-label="Primary">
@@ -818,15 +929,15 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 </section>
 
 <section class="tab" id="tab-mt5">
-<h2>MT5 Simulator</h2><div class="hint">Tap the phone like the MT5 mobile app: live-ticking quotes, chart, one-tap demo buy/sell. <b>Trade</b> shows the Aurum Sentinel paper desk's current open trades and <b>History</b> its closed trades — your own practice trades stay separate under “Your demo trades”. Demo simulator — simulated prices, no real trading, not affiliated with MetaQuotes.</div>
+<h2>MT5 Simulator</h2><div class="hint"><b>Trade</b> = desk current open trades · <b>History</b> = desk closed trades · your $10,000 demo practice stays separate. Simulated prices, no real trading, not affiliated with MetaQuotes.</div>
 <div class="mt5-phone" id="mt5-phone">
 <div class="mt5-status"><span>Aurum Sentinel · Demo</span><span id="mt5-clock"></span></div>
 <div class="mt5-head"><div><b id="mt5-title">Quotes</b><small>Demo simulator — simulated prices, no real trading, not affiliated with MetaQuotes</small></div><div class="mt5-acct" id="mt5-acct"></div></div>
 <div class="mt5-body" id="mt5-body">
 <div class="mt5-view active" id="mt5-view-quotes">
-<div class="mt5-qhead"><span>Symbol</span><span>Bid</span><span>Ask</span><span>Spread</span></div>
+<div class="mt5-qhead"><span>Symbol</span><span>Bid</span><span>Ask</span><span>Spread</span><span>Time</span></div>
 <div id="mt5-quotes"></div>
-<div class="mt5-meta" style="padding:4px 2px">Tap a symbol to open its chart and place a demo trade. Prices tick from the desk's latest snapshot marks, simulated between publishes.</div>
+<div class="mt5-note-line">Tap a symbol for chart + demo trade. Simulated ticks from desk snapshot marks.</div>
 </div>
 <div class="mt5-view" id="mt5-view-chart">
 <div class="mt5-chart-sym"><b id="mt5-chart-name">XAU/USD</b><span class="px" id="mt5-chart-px">—</span></div>
@@ -840,36 +951,38 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 <button type="button" class="sell" id="mt5-sell"><b>SELL</b><span id="mt5-sell-px">—</span></button>
 <button type="button" class="buy" id="mt5-buy"><b>BUY</b><span id="mt5-buy-px">—</span></button>
 </div>
-<div class="mt5-meta" style="padding-top:10px">Your demo account starts at $10,000 and is saved on this device only. It is separate from the paper desk results above.</div>
+<div class="mt5-note-line">Demo $10,000, saved on this device only — separate from desk results.</div>
 </div>
 <div class="mt5-view" id="mt5-view-trade">
-<div class="mt5-sec">Aurum Sentinel paper desk — current open trades</div>
+<div id="mt5-desk-acct"></div>
+<div class="mt5-sec"><span>Positions — Aurum Sentinel desk</span><span class="dots">···</span></div>
 <div id="mt5-desk-open"><div class="mt5-empty">Loading desk trades…</div></div>
-<div class="mt5-sec">Your demo trades — open</div>
+<div class="mt5-sec"><span>Your demo account</span><span class="dots">···</span></div>
 <div class="mt5-sum" id="mt5-sum"></div>
+<div class="mt5-sec"><span>Positions — your demo</span><span class="dots">···</span></div>
 <div id="mt5-my-open"></div>
 </div>
 <div class="mt5-view" id="mt5-view-history">
-<div class="mt5-sec">Aurum Sentinel paper desk — closed trades</div>
+<div class="mt5-sec"><span>History — Aurum Sentinel desk</span><span class="dots">···</span></div>
 <div id="mt5-desk-closed"><div class="mt5-empty">Loading desk history…</div></div>
-<div class="mt5-sec">Your demo trades — closed</div>
+<div class="mt5-sec"><span>History — your demo</span><span class="dots">···</span></div>
 <div id="mt5-my-closed"></div>
 </div>
 <div class="mt5-view" id="mt5-view-settings">
-<div class="mt5-sec">Your demo account</div>
+<div class="mt5-sec"><span>Your demo account</span><span class="dots">···</span></div>
 <div class="mt5-sum" id="mt5-sum-2"></div>
 <button type="button" class="mt5-reset" id="mt5-reset">Reset demo account to $10,000</button>
-<div class="mt5-sec">About this simulator</div>
+<div class="mt5-sec"><span>About</span><span class="dots">···</span></div>
 <p class="mt5-about">Demo simulator — simulated prices, no real trading, not affiliated with MetaQuotes. Quotes tick from the paper desk's latest snapshot marks with a simulated walk between publishes, so they are indicative only and will differ from any broker feed. Your demo balance, positions and history are stored only in this browser (localStorage) and never affect the Aurum Sentinel track record. The desk trades shown in Trade and History are the paper simulation record — hourly decisions, no real funds.</p>
 </div>
 </div>
-<nav class="mt5-nav" aria-label="Simulator">
-<button type="button" data-mt5view="quotes" class="active"><span class="ic">≋</span>Quotes</button>
-<button type="button" data-mt5view="chart"><span class="ic">📈</span>Chart</button>
-<button type="button" data-mt5view="trade"><span class="ic">⇄</span>Trade</button>
-<button type="button" data-mt5view="history"><span class="ic">☰</span>History</button>
+<nav class="mt5-nav" aria-label="Simulator"><div class="mt5-nav-inner">
+<button type="button" data-mt5view="quotes" class="active"><span class="ic">⇅</span>Quotes</button>
+<button type="button" data-mt5view="chart"><span class="ic">▥</span>Chart</button>
+<button type="button" data-mt5view="trade"><span class="ic">⌁</span>Trade</button>
+<button type="button" data-mt5view="history"><span class="ic">↺</span>History</button>
 <button type="button" data-mt5view="settings"><span class="ic">⚙</span>Settings</button>
-</nav>
+</div></nav>
 </div>
 <div class="note" style="text-align:center">Demo simulator — simulated prices, no real trading, not affiliated with MetaQuotes. Separate from the paper desk record.</div>
 </section>
@@ -936,7 +1049,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.37-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.38-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1459,6 +1572,8 @@ function totals(){const fl=acct.positions.reduce((a,p)=>a+floatOf(p),0);
  const mg=acct.positions.reduce((a,p)=>a+marginOf(p),0);
  return{balance:acct.balance,floating:fl,equity:acct.balance+fl,margin:mg,free:acct.balance+fl-mg};}
 function saudiNow(){try{return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date())+" Saudi";}catch(e){return "";}}
+function mtMoney(v){const neg=v<0;const a=Math.abs(v).toFixed(2).split(".");a[0]=a[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (neg?"-":"")+a.join(".");}
+function mtSigned(v){return (v>0?"+":"")+mtMoney(v);}
 function seedFromSnapshot(){
  const d=(typeof lastData!=="undefined")?lastData:null;if(!d)return;
  const stamp=(d.market_charts&&d.market_charts.updated_label)||"";
@@ -1480,9 +1595,10 @@ function renderQuotes(){
  el.innerHTML=SIM.map(x=>{
   const dir=x.px>x.prev?"mt5-up":(x.px<x.prev?"mt5-dn":"");
   const sp=(x.spread/Math.pow(10,-x.dec)).toFixed(0);
-  return '<button type="button" class="mt5-qrow" data-sim="'+x.s+'"><span class="sym">'+x.n+
-   '<small>simulated</small></span><span class="px '+dir+'">'+fmt(x,bid(x))+'</span>'+
-   '<span class="px '+dir+'">'+fmt(x,ask(x))+'</span><span class="sp">'+sp+'</span></button>';
+  return '<button type="button" class="mt5-qrow" data-sim="'+x.s+'"><span class="sym">'+x.s+
+   '<small>'+x.n+'</small></span><span class="px '+dir+'">'+fmt(x,bid(x))+'</span>'+
+   '<span class="px '+dir+'">'+fmt(x,ask(x))+'</span><span class="sp">'+sp+'</span>'+
+   '<span class="tm">'+saudiNow().slice(0,8)+'</span></button>';
  }).join("");
  el.querySelectorAll("[data-sim]").forEach(b=>b.onclick=()=>{simSym=b.dataset.sim;showView("chart");});
 }
@@ -1506,17 +1622,24 @@ function drawChart(){
   ctx.fillText(fmt(x,hi-(hi-lo)*i/4),W-60,y+3);}
  const X=i=>6+(W-72)*i/(data.length-1),Y=v=>14+(H-28)*(hi-v)/(hi-lo);
  ctx.beginPath();data.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
- ctx.strokeStyle="#FF7F50";ctx.lineWidth=2;ctx.stroke();
+ ctx.strokeStyle="#2D493B";ctx.lineWidth=1.6;ctx.stroke();
  ctx.lineTo(X(data.length-1),H-14);ctx.lineTo(X(0),H-14);ctx.closePath();
- ctx.fillStyle="rgba(255,127,80,.14)";ctx.fill();
+ ctx.fillStyle="rgba(255,127,80,.16)";ctx.fill();
  ctx.setLineDash([4,4]);ctx.strokeStyle=dark?"#F6EEDC":"#2D493B";ctx.lineWidth=1;
  ctx.beginPath();ctx.moveTo(6,Y(x.px));ctx.lineTo(W-64,Y(x.px));ctx.stroke();ctx.setLineDash([]);
 }
+function acctLines(balance,equity,margin,free){
+ const lvl=margin>0?(equity/margin*100).toFixed(2):"0.00";
+ return '<div class="mt5-acct-lines">'+
+ '<div class="row"><span class="l">Balance:</span><span class="v">'+mtMoney(balance)+'</span></div>'+
+ '<div class="row"><span class="l">Equity:</span><span class="v">'+mtMoney(equity)+'</span></div>'+
+ '<div class="row"><span class="l">Margin:</span><span class="v">'+mtMoney(margin)+'</span></div>'+
+ '<div class="row"><span class="l">Free Margin:</span><span class="v">'+mtMoney(free)+'</span></div>'+
+ '<div class="row"><span class="l">Margin Level (%):</span><span class="v">'+mtMoney(parseFloat(lvl))+'</span></div></div>';
+}
 function sumHtml(t){
- return '<div class="cell"><div class="l">Balance</div><div class="v">'+money(t.balance)+'</div></div>'+
- '<div class="cell"><div class="l">Equity</div><div class="v '+cls(t.equity-10000)+'">'+money(t.equity)+'</div></div>'+
- '<div class="cell"><div class="l">Margin (1:100)</div><div class="v">'+money(t.margin)+'</div></div>'+
- '<div class="cell"><div class="l">Free margin</div><div class="v">'+money(t.free)+'</div></div>';
+ return '<div class="mt5-float-top"><span class="amt'+(t.floating<0?" neg":"")+'">'+
+  mtMoney(t.floating)+' USD</span></div>'+acctLines(t.balance,t.equity,t.margin,t.free);
 }
 function renderMine(){
  const t=totals();
@@ -1525,20 +1648,20 @@ function renderMine(){
  const mo=$("mt5-my-open");
  if(mo)mo.innerHTML=acct.positions.length?acct.positions.map(p=>{
   const x=bySym[p.sym],fl=floatOf(p);
-  return '<div class="mt5-card"><div class="top"><span class="sym">'+x.n+
-   ' <span class="mt5-dir-'+p.dir+'">'+p.dir.toUpperCase()+'</span> '+p.lot.toFixed(2)+'</span>'+
-   '<span class="mt5-pl '+cls(fl)+'">'+signed(fl)+'</span></div>'+
+  return '<div class="mt5-card"><div class="top"><span class="sym">'+p.sym+
+   ' <span class="mt5-dir-'+p.dir+'">'+p.dir+'</span> <span class="mt5-lot'+(p.dir==="sell"?" sell":"")+'">'+p.lot.toFixed(2)+'</span></span>'+
+   '<span class="mt5-pl'+(fl<0?" neg":"")+'">'+mtMoney(fl)+'</span></div>'+
    '<div class="mt5-meta">'+fmt(x,p.entry)+' → '+fmt(x,p.dir==="buy"?bid(x):ask(x))+
    (p.sl?' · SL '+fmt(x,p.sl):'')+(p.tp?' · TP '+fmt(x,p.tp):'')+' · '+esc(p.time)+'</div>'+
-   '<button type="button" class="mt5-close" data-close="'+p.id+'">Close position</button></div>';
+   '<button type="button" class="mt5-close" data-close="'+p.id+'">Close</button></div>';
  }).join(""):'<div class="mt5-empty">No open demo trades — tap a symbol in Quotes, then Buy or Sell.</div>';
  if(mo)mo.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closePos(+b.dataset.close,"Manual close"));
  const mc=$("mt5-my-closed");
  if(mc)mc.innerHTML=acct.history.length?acct.history.slice().reverse().map(p=>{
   const x=bySym[p.sym];
-  return '<div class="mt5-card"><div class="top"><span class="sym">'+x.n+
-   ' <span class="mt5-dir-'+p.dir+'">'+p.dir.toUpperCase()+'</span> '+p.lot.toFixed(2)+'</span>'+
-   '<span class="mt5-pl '+cls(p.profit)+'">'+signed(p.profit)+'</span></div>'+
+  return '<div class="mt5-card"><div class="top"><span class="sym">'+p.sym+
+   ' <span class="mt5-dir-'+p.dir+'">'+p.dir+'</span> <span class="mt5-lot'+(p.dir==="sell"?" sell":"")+'">'+p.lot.toFixed(2)+'</span></span>'+
+   '<span class="mt5-pl'+(p.profit<0?" neg":"")+'">'+mtMoney(p.profit)+'</span></div>'+
    '<div class="mt5-meta">'+fmt(x,p.entry)+' → '+fmt(x,p.exit)+' · '+esc(p.reason)+' · '+esc(p.closedTime)+'</div></div>';
  }).join(""):'<div class="mt5-empty">No closed demo trades yet.</div>';
 }
@@ -1551,22 +1674,29 @@ function renderDesk(){
  od.innerHTML=(open.length?open.map(o=>{
   const x=bySym[o.symbol],fl=o.live_floating!==undefined?o.live_floating:o.floating;
   const px=o.live_price!==undefined?o.live_price:o.mark;
-  return '<div class="mt5-card"><div class="top"><span class="sym">'+(x?x.n:o.symbol)+
-   ' <span class="mt5-dir-'+o.direction+'">'+o.direction.toUpperCase()+'</span> '+o.lot+'</span>'+
-   '<span class="mt5-pl '+cls(fl)+'">'+signed(fl)+'</span></div>'+
+  return '<div class="mt5-card"><div class="top"><span class="sym">'+o.symbol+
+   ' <span class="mt5-dir-'+o.direction+'">'+o.direction+'</span> <span class="mt5-lot'+(o.direction==="sell"?" sell":"")+'">'+o.lot+'</span></span>'+
+   '<span class="mt5-pl'+(fl<0?" neg":"")+'">'+mtMoney(fl)+'</span></div>'+
    '<div class="mt5-meta">'+price(o.symbol,o.entry)+' → '+price(o.symbol,px)+
-   (o.sl?' · SL '+price(o.symbol,o.sl):'')+' · opened '+esc(o.opened)+'</div></div>';
+   (o.sl?' · SL '+price(o.symbol,o.sl):'')+' · '+esc(o.opened)+'</div></div>';
  }).join(""):'<div class="mt5-empty">Desk is flat — no open positions.</div>')+
- '<div class="mt5-meta" style="padding:2px">Desk balance '+money(d.kpis.balance)+
- ' · floating '+signed(Math.round(flSum*100)/100)+' · paper simulation, hourly decisions.</div>';
+ '';
+ const da=$("mt5-desk-acct");
+ if(da){const bal=d.kpis.balance,eq=bal+Math.round(flSum*100)/100;
+  da.innerHTML='<div class="mt5-float-top"><span class="amt'+(flSum<0?" neg":"")+'">'+
+   mtMoney(Math.round(flSum*100)/100)+' USD</span>'+
+   '<button type="button" class="plus" id="mt5-plus" aria-label="New demo trade">+</button></div>'+
+   acctLines(bal,eq,0,eq)+
+   '<div class="mt5-note-line">Paper simulation, hourly decisions, no real funds. Margin n/a on desk.</div>';
+  const pb=$("mt5-plus");if(pb)pb.onclick=()=>showView("quotes");}
  const closed=(d.closed||[]).slice().reverse();
  cd.innerHTML=closed.length?closed.map(o=>{
   const x=bySym[o.symbol];
-  return '<div class="mt5-card"><div class="top"><span class="sym">'+(x?x.n:o.symbol)+
-   ' <span class="mt5-dir-'+o.direction+'">'+o.direction.toUpperCase()+'</span> '+o.lot+'</span>'+
-   '<span class="mt5-pl '+cls(o.net)+'">'+signed(o.net)+'</span></div>'+
+  return '<div class="mt5-card"><div class="top"><span class="sym">'+o.symbol+
+   ' <span class="mt5-dir-'+o.direction+'">'+o.direction+'</span> <span class="mt5-lot'+(o.direction==="sell"?" sell":"")+'">'+o.lot+'</span></span>'+
+   '<span class="mt5-pl'+(o.net<0?" neg":"")+'">'+mtMoney(o.net)+'</span></div>'+
    '<div class="mt5-meta">'+price(o.symbol,o.entry)+' → '+price(o.symbol,o.exit)+
-   ' · '+esc(o.exit_reason||"")+' · closed '+esc(o.closed)+'</div></div>';
+   ' · '+esc(o.exit_reason||"")+' · '+esc(o.closed)+'</div></div>';
  }).join(""):'<div class="mt5-empty">No closed desk trades yet.</div>';
 }
 function openPos(dir){
