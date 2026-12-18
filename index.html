@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aurum Sentinel — Track Record</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://zvtuokfidksyyeazyvwl.supabase.co; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Aurum Sentinel — live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds.">
@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.25-public">
+<meta name="page-build" content="2026-12-18.26-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.25-public
+   Aurum Sentinel — redesign build 2026-12-18.26-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -378,6 +378,98 @@ header h1{font-size:clamp(34px,4vw,54px)}
 @media(max-width:560px){.hero{grid-template-columns:1fr}.hero-main{grid-column:span 1}.kpi,.kpi:first-child{grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){.side-orb{animation:none}}
 @media print{.sidebar{display:none}header,body>.wrap,.ticker{margin-left:0}}
+
+/* ===== MOBILE .26: phone-first (390px tested layout rules) ===== */
+@media(max-width:700px){
+ html,body{overflow-x:clip;max-width:100%}
+ body{font-size:15px;-webkit-tap-highlight-color:transparent}
+ img,svg{max-width:100%}
+ header{margin-left:0;padding:10px 10px 0}
+ header .wrap{padding:20px 18px 18px;border-radius:20px}
+ .header-top{gap:10px;margin-bottom:14px}
+ .eyebrow{font-size:9.5px;letter-spacing:.2em}
+ h1{font-size:34px;line-height:1.05}
+ .badge{display:inline-block;margin:8px 0 0 10px;padding:4px 10px;font-size:8.5px;vertical-align:middle}
+ .sub{font-size:14px;margin-top:12px}
+ .meta{font-size:10.5px;line-height:1.75;margin-top:16px;padding-top:12px;overflow-wrap:anywhere}
+ .updated-pill{display:flex;width:100%;margin-top:16px;padding:11px 14px;font-size:10px;line-height:1.5;border-radius:14px}
+ .refresh-btn{display:flex;width:100%;justify-content:center;margin:10px 0 0;min-height:52px;font-size:13px}
+ .theme-btn{min-height:48px;padding:10px 16px}
+ .ticker{margin:10px 0 0;padding:0 10px}
+ body>.wrap{margin-left:0;padding:4px 10px calc(96px + env(safe-area-inset-bottom))}
+ /* hero bento: full-width equity + 2x2 tiles, no endless stack */
+ .hero{grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+ .hero-main{grid-column:span 2;grid-row:auto;padding:22px 20px;border-radius:20px}
+ .hero-equity{font-size:46px;margin:10px 0 6px}
+ .hero-sub{font-size:13px}
+ .hero-tile{padding:16px;border-radius:18px;min-width:0}
+ .hero-tile .v{font-size:27px;overflow-wrap:anywhere}
+ .hero-tile .l{font-size:9px;letter-spacing:.14em}
+ /* KPI bento 2-up */
+ .kpis{gap:10px}
+ .kpi,.kpi:first-child{grid-column:span 6;padding:15px;border-radius:18px;min-width:0}
+ .kpi .v{font-size:21px;overflow-wrap:anywhere}
+ .kpi .l{font-size:8.5px;letter-spacing:.14em}
+ .kpi .s{font-size:11px}
+ .panel,.chart-card,#chart{padding:16px;border-radius:18px}
+ .panel:hover,.kpi:hover,#chart:hover,.chart-card:hover,.stat:hover{transform:none}
+ .recon{font-size:15.5px}
+ .chart-grid{grid-template-columns:1fr;gap:10px}
+ #chart svg,.chart-card svg{width:100%;height:auto}
+ .stats{grid-template-columns:1fr 1fr;gap:9px}
+ .stat{padding:13px 14px;min-width:0}
+ .stat .v{font-size:18px;overflow-wrap:anywhere}
+ /* tabs become bottom nav */
+ .sidebar{inset:auto 0 0 0;width:auto;height:calc(66px + env(safe-area-inset-bottom));
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));flex-direction:row;align-items:stretch;
+  border-top:1px solid rgba(243,234,219,.18)}
+ .side-brand,.side-orb,.side-foot{display:none}
+ #side-nav-slot{width:100%;min-width:0}
+ .sidebar .tabs{flex-direction:row;gap:4px;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+ .sidebar .tabs::-webkit-scrollbar{display:none}
+ .sidebar .tabs button{flex:1 0 auto;min-width:74px;min-height:52px;padding:8px 10px;text-align:center;
+  justify-content:center;font-size:10px;letter-spacing:.05em;white-space:normal;line-height:1.25;
+  scroll-snap-align:start;border-radius:14px}
+ .tab{padding:22px 0 8px;overflow-x:visible}
+ .tab h2{font-size:24px}
+ .tab .hint{font-size:12px}
+ /* tables: contained sideways scroll, readable size */
+ #history-table,#open-table,#open-table-2,#daily-table,#monthly-table,#symbol-table,#ai-open-table,#ai-history-table{
+  overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;max-width:100%}
+ table{min-width:560px;font-size:12.5px}
+ th,td{padding:10px}
+ /* controls: 48px taps, 16px inputs stop iOS zoom */
+ .ctl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .ctl::-webkit-scrollbar{display:none}
+ .ctl button{flex:0 0 auto;min-height:46px;padding:10px 16px}
+ .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+ .toolbar label:first-child{grid-column:span 2}
+ .toolbar>*{min-width:0}
+ .toolbar input,.toolbar select{width:100%;min-width:0;min-height:48px;font-size:16px}
+ .toolbar input[type=search]{min-width:0}
+ .tool-btn,.action-btn{min-height:48px;padding:11px 16px}
+ .filter-count{grid-column:span 2;padding:0}
+ .trade-modal{padding:10px;align-items:flex-end}
+ .trade-card{padding:20px;border-radius:18px;max-height:92dvh}
+ .trade-grid{gap:8px 14px}
+ .modal-actions .tool-btn{flex:1}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center}
+ /* private gate / pin / admin */
+ .gate-overlay,.pin-overlay{padding:12px}
+ .gate-card{padding:28px 20px;border-radius:20px}
+ .gate-card h2{font-size:27px}
+ .pin-card{padding:24px 18px}
+ .gate-go{min-height:50px;padding:13px 24px}
+ #admin-panel .gate-go{flex:1 1 42%}
+ #admin-newkey{min-width:0!important;flex:1 1 100%!important;font-size:16px;min-height:48px}
+ footer{margin-top:28px}
+}
+@media(max-width:360px){
+ h1{font-size:30px}.hero-equity{font-size:40px}
+ .hero-tile .v{font-size:23px}.kpi .v{font-size:19px}
+ .sidebar .tabs button{min-width:68px}
+}
 </style>
 </head>
 <body><aside class="sidebar" aria-label="Primary">
@@ -490,7 +582,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.25-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.26-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
