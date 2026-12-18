@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.43-public">
+<meta name="page-build" content="2026-12-18.44-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.43-public
+   Aurum Sentinel — redesign build 2026-12-18.44-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -895,7 +895,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 @media(prefers-reduced-motion:reduce){.news-fallback .run{animation:none;padding-left:12px}}
 </style>
 </head>
-<body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L), win rate 37.5%</li><li>Window: 7 Dec 2026 – 5 Jun 2027 · started 2026-12-07 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
+<body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation frozen until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
 <div class="side-orb" aria-hidden="true"></div>
 <div class="side-brand"><small>Aurum Sentinel</small>Track<br>Record</div>
 <div id="side-nav-slot"></div>
@@ -1106,7 +1106,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.43-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.44-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1596,7 +1596,7 @@ document.addEventListener("keydown",e=>{
   $("hero-open").textContent=d.open.length;
   $("hero-open-sub").textContent=d.open.map(o=>o.symbol+" "+o.direction).join(" · ")||"flat — waiting for setup";
   $("hero-float").textContent=signed(fl);$("hero-float").className="v "+cls(fl);
-  $("hero-sub").textContent="Balance "+money(k.balance)+" · sample: "+k.trades+" closed trades since "+m.started+" ("+m.window+") · "+"guard-checked hourly desk. Demo simulation, no real funds.";
+  $("hero-sub").textContent="Balance "+money(k.balance)+" · sample: "+k.trades+" closed trades, elapsed since "+m.started+" · program ends 5 Jun 2027 · "+"guard-checked hourly desk. Demo simulation, no real funds.";
  }catch(e){}};
  if(lastData)render(lastData);
 })();
