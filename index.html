@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.63-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
+<meta name="page-build" content="2026-12-18.64-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.63-public
+   Aurum Sentinel — redesign build 2026-12-18.64-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -1233,6 +1233,46 @@ body.modal-open .home-fab{display:none!important}
 .fx-bar .fill.neg{background:#b23a2a}.fx-bar .fill.pos{background:#2e7d4f}
 .fx-uw{width:100%;height:auto;display:block}
 tr.fx-total td{font-weight:700;border-top:2px solid var(--rule-soft)}
+
+/* ===== Mobile fix .64 (owner screenshot): no overlap, no clipped nav ===== */
+@media(max-width:980px){
+ /* brand/foot belong to desktop sidebar only — never inside bottom nav */
+ .sidebar .side-brand,.sidebar .side-orb,.sidebar .side-foot{display:none!important}
+ #side-nav-slot{flex:1 1 auto;width:100%;min-width:0}
+ .sidebar .tabs{width:100%}
+ .sidebar .tabs button{white-space:normal;overflow-wrap:normal;word-break:normal}
+}
+@media(max-width:700px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ /* header: two clean rows — brand + Dark pill, then clock. Nothing overlaps. */
+ .header-top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"brand theme" "clock clock";
+  column-gap:10px;row-gap:8px;align-items:center;margin-bottom:10px}
+ .header-top .eyebrow{grid-area:brand;min-width:0;overflow:hidden;gap:9px}
+ .header-top .brand-mark{width:34px;height:34px}
+ .nameboard .nb-name{font-size:11px;letter-spacing:.16em}
+ .nameboard .nb-tag{display:none!important}
+ .header-top .theme-btn{grid-area:theme;margin-left:0!important;flex:none}
+ .header-top .live-clock{grid-area:clock;margin-left:0!important;
+  justify-self:start;gap:7px;padding:0!important}
+ .header-top .analog{width:30px;height:30px}
+ .header-top .live-clock .lc-main{font-size:13.5px}
+ /* status: pill full width, Refresh full width below — no squeeze */
+ .status-row{flex-direction:column;align-items:stretch;gap:8px}
+ .updated-pill{width:100%;box-sizing:border-box}
+ .refresh-btn{width:100%!important;min-height:44px}
+ /* news label full width, jump link on its own line */
+ .news-bar .lbl{flex-direction:column;align-items:flex-start;gap:3px;
+  font-size:10px;line-height:1.5;letter-spacing:.05em}
+ .news-bar .news-jump{margin-left:0}
+ #live-note{font-size:12.5px;line-height:1.55}
+ /* Home FAB: only after scrolling, smaller, clear of content at top */
+ .home-fab{right:12px;bottom:calc(72px + env(safe-area-inset-bottom));
+  padding:10px 15px;min-height:44px;font-size:13px;
+  opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity .2s ease,transform .2s ease}
+ .home-fab.show{opacity:1;pointer-events:auto;transform:none}
+}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation frozen until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
@@ -1448,7 +1488,7 @@ tr.fx-total td{font-weight:700;border-top:2px solid var(--rule-soft)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.63-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.64-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -2600,6 +2640,12 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
  if(typeof render==="function"){var _r=render;render=function(d){_r(d);try{render21(d);}catch(e){}};}
  if(typeof lastData!=="undefined"&&lastData)try{render21(lastData);}catch(e){}
 })();
+</script>
+<script>
+/* Mobile fix .64: Home FAB appears only after scrolling (mobile CSS hides it at top) */
+(function(){var f=document.querySelector(".home-fab");if(!f)return;
+ function upd(){f.classList.toggle("show",window.scrollY>500);}
+ window.addEventListener("scroll",upd,{passive:true});upd();})();
 </script>
 </body>
 </html>
