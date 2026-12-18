@@ -8,15 +8,27 @@
 <meta name="description" content="Aurum Sentinel — live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds.">
 <meta name="theme-color" content="#2D493B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%232D493B%27/%3E%3Cpath d=%27M14 44 L26 26 L34 36 L50 18%27 fill=%27none%27 stroke=%27%23FF7F50%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="canonical" href="https://aurumsent.github.io/aurum-sentinel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aurum Sentinel">
+<meta property="og:title" content="Aurum Sentinel — Track Record">
+<meta property="og:description" content="Live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds, every trade reconciled.">
+<meta property="og:url" content="https://aurumsent.github.io/aurum-sentinel/">
+<meta property="og:image" content="https://aurumsent.github.io/aurum-sentinel/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aurum Sentinel — Track Record">
+<meta name="twitter:description" content="Live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds.">
+<meta name="twitter:image" content="https://aurumsent.github.io/aurum-sentinel/og-image.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aurum Sentinel","url":"https://aurumsent.github.io/aurum-sentinel/","description":"Live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds.","sameAs":["https://x.com/Aurum_sent"]}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.42-public">
+<meta name="page-build" content="2026-12-18.43-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.42-public
+   Aurum Sentinel — redesign build 2026-12-18.43-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -883,7 +895,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 @media(prefers-reduced-motion:reduce){.news-fallback .run{animation:none;padding-left:12px}}
 </style>
 </head>
-<body><noscript><p style="padding:16px;font-family:sans-serif">Aurum Sentinel track record needs JavaScript to load live demo data.</p></noscript><aside class="sidebar" aria-label="Primary">
+<body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L), win rate 37.5%</li><li>Window: 7 Dec 2026 – 5 Jun 2027 · started 2026-12-07 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
 <div class="side-orb" aria-hidden="true"></div>
 <div class="side-brand"><small>Aurum Sentinel</small>Track<br>Record</div>
 <div id="side-nav-slot"></div>
@@ -1071,12 +1083,30 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <section class="tab" id="tab-method">
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
+<div class="panel" id="methodology-risk"><h3>Methodology &amp; risk</h3>
+<div class="note" style="font-size:13.5px;line-height:1.65">
+<p><b>Instruments &amp; timeframe.</b> XAU/USD, EUR/USD, GBP/USD, USD/JPY and USD/CAD on closed hourly (H1) bars, entries in the London/New York session window, exits monitored around the clock, positions force-closed before the weekend.</p>
+<p><b>Entries &amp; exits.</b> Trend/momentum/volatility scoring with an AI confirm/veto and score on every setup. There is <b>no fixed take-profit</b>: exits are the protective stop-loss, a trend/momentum cross-out on a closed bar, the Friday close, or a risk guard. A position can therefore give back open profit before it exits — that is a known weakness of the current benchmark entries, shown honestly in the results.</p>
+<p><b>Sizing &amp; risk controls.</b> Position size is derived from account equity and instrument volatility, with caps on aggregate open risk, correlated-cluster exposure and net-USD exposure, one position per symbol, and daily-loss / drawdown guards that latch trading off when breached. Guard state persists across restarts (EA v5.2).</p>
+<p><b>Costs &amp; realism.</b> No commission; one fixed spread per instrument plus 1bp slippage per fill. This is optimistic versus live trading: real spreads widen at news and rollover, swaps/overnight financing are not modelled, stop fills assume no gap through the stop, and hourly-bar fills cannot capture intrabar price paths. Live-mark figures on this page are display-only marks, not executable fills.</p>
+<p><b>AI role &amp; disagreement.</b> The AI confirms or vetoes and scores each setup; it never sizes, moves stops or rewrites rules. Deterministic risk/news vetoes run before the AI, and when providers disagree or fail, the setup is logged with the fallback used. AI agreement is not evidence of edge.</p>
+<p><b>Limitations &amp; failure cases.</b> This is a Python paper simulation, not MT5 and not broker-verified; there is no third-party tracker because there is no broker account to connect. Sample size is small (see headline count and date range), no strategy is certified yet, several tested families have been killed offline for failing to beat costs, and past demo performance does not predict future results.</p>
+</div></div>
+<div class="panel" id="about-legal"><h3>About, privacy, terms &amp; risk disclosure</h3>
+<div class="note" style="font-size:13.5px;line-height:1.65">
+<p><b>About.</b> Aurum Sentinel is an MT5 AI Expert Advisor built in the open over a six-month program (Dec 2026 – Jun 2027), demo-first and evidence-led. Latest EA build v5.2; the paper desk runs benchmark entries until a strategy is certified offline.</p>
+<p><b>Contact.</b> Aurum Sentinel on X: <b>@Aurum_sent</b> — contact via X.</p>
+<p><b>Privacy.</b> This page sets no advertising trackers. It stores only your theme choice (and simulator practice trades, if you use them) in your own browser. Market charts/news are free third-party TradingView widgets, which may set their own cookies under TradingView's policy.</p>
+<p><b>Terms.</b> Content is provided for information and education only, as-is, without warranty. Nothing here is an offer, solicitation or personalised financial advice, and no EA is offered for sale or installation from this page.</p>
+<p><b>Risk disclosure.</b> Trading forex and gold carries a high risk of loss, including loss of all capital. Demo/paper results differ from live results and do not predict future performance. Never trade money you cannot afford to lose.</p>
+</div></div>
+
 </section>
 <div class="trade-modal" id="trade-modal" role="dialog" aria-modal="true" aria-labelledby="trade-title"><div class="trade-card">
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.42-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.43-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1566,7 +1596,7 @@ document.addEventListener("keydown",e=>{
   $("hero-open").textContent=d.open.length;
   $("hero-open-sub").textContent=d.open.map(o=>o.symbol+" "+o.direction).join(" · ")||"flat — waiting for setup";
   $("hero-float").textContent=signed(fl);$("hero-float").className="v "+cls(fl);
-  $("hero-sub").textContent="Balance "+money(k.balance)+" · "+k.trades+" closed trades · guard-checked hourly desk. Demo simulation, no real funds.";
+  $("hero-sub").textContent="Balance "+money(k.balance)+" · sample: "+k.trades+" closed trades since "+m.started+" ("+m.window+") · "+"guard-checked hourly desk. Demo simulation, no real funds.";
  }catch(e){}};
  if(lastData)render(lastData);
 })();
