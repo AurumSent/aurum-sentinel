@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.60-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
+<meta name="page-build" content="2026-12-18.61-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.60-public
+   Aurum Sentinel — redesign build 2026-12-18.61-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -1422,7 +1422,7 @@ body.modal-open .home-fab{display:none!important}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.60-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.61-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1680,7 +1680,10 @@ document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",
   if(b.dataset.tab==="charts")requestAnimationFrame(()=>drawMarket(lastData));
   /* auto-scroll to the section (mobile + desktop), header offset */
   requestAnimationFrame(()=>{
-    if(window.__aurumInitialLoad){window.scrollTo({top:0,left:0,behavior:"instant"});return;}
+    /* Home-top .61: HOME/overview = absolute page top (header) */
+    if(window.__aurumInitialLoad||b.dataset.tab==="overview"){
+      window.scrollTo({top:0,left:0,behavior:"instant"});
+      document.documentElement.scrollTop=0;document.body.scrollTop=0;return;}
     const y=sec.getBoundingClientRect().top+window.scrollY-12;
     window.scrollTo({top:Math.max(0,y),behavior:"instant"});
     const nav=b.parentElement;if(nav&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:Math.max(0,b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2),behavior:"instant"});
@@ -2289,7 +2292,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
 (function(){if(!window.__aurumInitialLoad)return;var done=false;
  function top(){if(!done)window.scrollTo({top:0,left:0,behavior:"instant"});}
  function cancel(){done=true;window.__aurumInitialLoad=false;}
- ["wheel","touchstart","pointerdown","keydown"].forEach(function(ev){
+ ["wheel","touchstart","keydown"].forEach(function(ev){
   window.addEventListener(ev,cancel,{passive:true,once:true});});
  top();requestAnimationFrame(top);
  [0,60,200,500,1000,1800].forEach(function(ms){setTimeout(top,ms);});
@@ -2313,13 +2316,13 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
  function scrollTarget(tab,anchor){
   if(anchor){var m=document.getElementById(anchor);
    if(m){window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+window.scrollY-12),behavior:"instant"});return;}}
-  if(tab==="overview"){window.scrollTo({top:0,left:0,behavior:"instant"});return;}
+  if(tab==="overview"){window.scrollTo({top:0,left:0,behavior:"instant"});document.documentElement.scrollTop=0;document.body.scrollTop=0;return;}
   var sec=document.getElementById("tab-"+tab);
   if(sec)window.scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+window.scrollY-12),behavior:"instant"});
  }
  function settleScroll(tab,anchor,clickedAt){
   requestAnimationFrame(function(){scrollTarget(tab,anchor);});
-  [120,380].forEach(function(ms){setTimeout(function(){
+  [60,160,380,800,1400].forEach(function(ms){setTimeout(function(){
    if(gestureAt<=clickedAt&&document.querySelector('#tabs button.active')&&
       document.querySelector('#tabs button.active').dataset.tab===tab)scrollTarget(tab,anchor);
   },ms);});
