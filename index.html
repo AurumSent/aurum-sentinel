@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.62-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
+<meta name="page-build" content="2026-12-18.63-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.62-public
+   Aurum Sentinel — redesign build 2026-12-18.63-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -1218,6 +1218,21 @@ body.modal-open .home-fab{display:none!important}
 .fx-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dotted var(--rule-soft);font-size:13px}
 .fx-row:last-child{border-bottom:0}.fx-row b{text-align:right}
 .fx-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0}
+
+/* ===== Website v2.1 FXBlue gaps .63 ===== */
+.fx-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:560px}
+.fx-cal .dow{font-size:10px;text-align:center;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fx-day{border:1px solid var(--rule-soft);border-radius:9px;padding:6px 4px;text-align:center;font-size:11px;line-height:1.35;min-height:44px}
+.fx-day b{display:block;font-size:12px}.fx-day small{color:var(--muted)}
+.fx-day.pos{background:rgba(46,125,79,.20)}.fx-day.neg{background:rgba(178,58,42,.18)}
+.fx-day.flat{opacity:.55}
+.fx-bars{display:grid;gap:4px;font-size:12px}
+.fx-bar{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center}
+.fx-bar .track{background:var(--rule-soft);border-radius:6px;height:12px;overflow:hidden}
+.fx-bar .fill{height:100%;background:#c99a3c;border-radius:6px}
+.fx-bar .fill.neg{background:#b23a2a}.fx-bar .fill.pos{background:#2e7d4f}
+.fx-uw{width:100%;height:auto;display:block}
+tr.fx-total td{font-weight:700;border-top:2px solid var(--rule-soft)}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation frozen until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
@@ -1375,19 +1390,19 @@ body.modal-open .home-fab{display:none!important}
 <button type="button" class="tool-btn" id="export-csv">Export filtered CSV</button>
 <span class="filter-count" id="filter-count" aria-live="polite"></span>
 </form><div class="ctl" id="sym-ctl" role="group" aria-label="Symbol filter"></div>
-<div id="history-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed ledger — Website v2.0</h2><div class="hint">Every closed trade, FXBlue-style detail. Scroll sideways on mobile; all times Saudi Time.</div><div id="fx-ledger"><p class="note">Loading…</p></div>
+<div id="history-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed ledger — Website v2.1</h2><div class="hint">Every closed trade, FXBlue-style detail. Scroll sideways on mobile; all times Saudi Time.</div><div id="fx-ledger"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Statement ledger — open / close events</h2><div id="fx21-statement"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-daily">
 <h2>Daily results</h2><div class="hint">Day P&amp;L is the change in equity from that day's day-start equity.</div>
 <div id="daily-table"><p class="note">Loading…</p></div><div class="note" id="daily-note"></div>
 <h2 style="margin-top:18px">Monthly results</h2>
-<div id="monthly-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Calendar breakdown — Website v2.0</h2><div id="fx-calendar"><p class="note">Loading…</p></div>
+<div id="monthly-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Calendar breakdown — Website v2.1</h2><h2 style="margin-top:20px">Calendar heatmap — daily net</h2><div id="fx21-calendar"><p class="note">Loading…</p></div><div id="fx-calendar"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-stats">
 <h2>Statistics</h2><div class="hint">Closed trades only, unless labelled.</div>
 <div class="stats" id="stats-grid"><p class="note">Loading…</p></div>
 <h2>Results by symbol</h2>
-<div id="symbol-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed statistics — Website v2.0</h2><div id="fx-summary"><p class="note">Loading…</p></div>
+<div id="symbol-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed statistics — Website v2.1</h2><div id="fx-summary"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Summaries grid — with totals</h2><div id="fx21-summaries"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Risk panel — underwater, drawdowns, distributions</h2><div id="fx21-risk"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Insights — best / worst</h2><div id="fx21-insights"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-ai">
 <h2>AI &amp; decisions</h2><div class="hint">What the AI decided on each trade, and the technical picture behind it.</div>
@@ -1433,7 +1448,7 @@ body.modal-open .home-fab{display:none!important}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.62-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.63-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -2488,6 +2503,102 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
  }
  if(typeof render==="function"){var _r=render;render=function(d){_r(d);try{renderFx(d);}catch(e){}};}
  if(typeof lastData!=="undefined"&&lastData)try{renderFx(lastData);}catch(e){}
+})();
+</script>
+
+<script>
+/* Website v2.1 FXBlue gaps .63 */
+(function(){
+ function esc(s){return String(s==null?"—":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+ function m(v){return v==null?"—":(v<0?"-$":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+ function sg(v){return v==null?"—":(v>=0?"+":"")+m(v);}
+ function n2(v,suf){return v==null?"—":Number(v).toFixed(2)+(suf||"");}
+ function pc(v){return v==null?"—":Number(v).toFixed(1)+"%";}
+ function row(k,v){return '<div class="fx-row"><span>'+k+'</span><b>'+v+'</b></div>';}
+ function bars(items,labelKey,cls){
+  var mx=Math.max.apply(null,items.map(function(i){return i.count;}).concat([1]));
+  return '<div class="fx-bars">'+items.map(function(i){
+   return '<div class="fx-bar"><span>'+esc(i[labelKey])+'</span><span class="track"><span class="fill '+(cls||"")+'" style="display:block;width:'+Math.round(100*i.count/mx)+'%"></span></span><b>'+i.count+'</b></div>';
+  }).join("")+'</div>';
+ }
+ function sumTable(title,rows,keyLabel,total){
+  if(!rows||!rows.length)return "";
+  function tr(r,cls){return '<tr'+(cls?' class="'+cls+'"':"")+'><td><b>'+esc(r.key)+'</b></td><td class="num">'+r.trades+'</td><td class="num">'+pc(r.win_rate_net)+'</td><td class="num">'+pc(r.win_rate_gross)+'</td><td class="num">'+n2(r.lots)+'</td><td class="num">'+sg(r.gross)+'</td><td class="num">'+m(r.costs)+'</td><td class="num"><b>'+sg(r.net)+'</b></td><td class="num">'+n2(r.pf_net)+'</td><td class="num">'+n2(r.pf_gross)+'</td><td class="num">'+sg(r.expectancy_net)+'</td></tr>';}
+  var h='<h3 style="margin:16px 0 8px">'+title+'</h3><div class="fx-wrap"><table><thead><tr><th>'+keyLabel+'</th><th class="num">Trades</th><th class="num">Win % (net)</th><th class="num">Win % (gross)</th><th class="num">Lots</th><th class="num">Gross</th><th class="num">Slippage</th><th class="num">Net</th><th class="num">PF (net)</th><th class="num">PF (gross)</th><th class="num">Expectancy (net)</th></tr></thead><tbody>';
+  h+=rows.map(function(r){return tr(r);}).join("");
+  if(total)h+=tr(Object.assign({key:"TOTAL"},total),"fx-total");
+  return h+'</tbody></table></div>';
+ }
+ function render21(d){
+  if(!d||!d.fx21||!d.fxblue)return;
+  var x=d.fx21,f=d.fxblue;
+  var cal=document.getElementById("fx21-calendar");
+  if(cal&&x.calendar.length){
+   var first=new Date(x.calendar[0].date+"T00:00:00");
+   var lead=(first.getDay()+6)%7; /* Mon-first */
+   var h='<p class="fx-note">Daily closed-trade <b>net</b> by Saudi close date (gross in tooltip). Sample: '+x.sample+' closed trades. Blank = no closes that day. Calendar sums to the same gross/net totals (builder-asserted).</p><div class="fx-cal">';
+   h+=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(s){return '<div class="dow">'+s+'</div>';}).join("");
+   for(var i=0;i<lead;i++)h+='<div></div>';
+   h+=x.calendar.map(function(c){
+    var cls=c.trades?(c.net>0?"pos":(c.net<0?"neg":"")):"flat";
+    var dt=new Date(c.date+"T00:00:00");
+    return '<div class="fx-day '+cls+'" title="'+c.date+' · '+c.trades+' trades · gross '+sg(c.gross)+' · net '+sg(c.net)+' · W/L (net) '+c.wins_net+'/'+c.losses_net+'"><b>'+dt.getDate()+' '+dt.toLocaleString("en-GB",{month:"short"})+'</b>'+(c.trades?sg(c.net)+'<br><small>'+c.trades+' tr · '+c.wins_net+'W/'+c.losses_net+'L</small>':'<small>—</small>')+'</div>';
+   }).join("");
+   cal.innerHTML=h+'</div>';
+  }
+  var sum=document.getElementById("fx21-summaries");
+  if(sum){
+   sum.innerHTML='<p class="fx-note">Every grouping below sums to the TOTAL row — '+x.sample+' closed trades, gross '+sg(f.summary.gross)+', net '+sg(f.summary.net)+' (builder-asserted each publish). Weekday/hour/month by Saudi close time unless labelled open.</p>'
+   +sumTable("By symbol",f.by_symbol,"Symbol",f.summary)
+   +sumTable("By direction",[Object.assign({key:"Long (buy)"},f.long),Object.assign({key:"Short (sell)"},f.short)],"Direction",f.summary)
+   +sumTable("By weekday of close (Saudi)",f.by_weekday_close_saudi,"Weekday",f.summary)
+   +sumTable("By hour of close (Saudi)",f.by_hour_close_saudi,"Close hour",f.summary)
+   +sumTable("By hour of open (Saudi)",f.by_hour_open_saudi,"Open hour",f.summary)
+   +sumTable("By month of close (Saudi)",f.monthly,"Month",f.summary);
+  }
+  var st=document.getElementById("fx21-statement");
+  if(st){
+   var h2='<div class="fx-wrap"><table><thead><tr><th>Time (Saudi)</th><th>Event</th><th>Ticket</th><th>Symbol</th><th>Type</th><th class="num">Lots</th><th class="num">Price</th><th class="num">Gross</th><th class="num">Net</th><th class="num">Running net (closed)</th><th class="num">Balance after close</th></tr></thead><tbody>';
+   h2+=x.statement.map(function(e){
+    return '<tr><td>'+esc(e.time)+'</td><td>'+(e.kind==="open"?"Open":"Close"+(e.exit_reason?" · "+esc(e.exit_reason):""))+'</td><td>#'+e.ticket+'</td><td><b>'+esc(e.symbol)+'</b></td><td class="'+(e.direction==="buy"?"buy":"sell")+'">'+esc(e.direction)+'</td><td class="num">'+n2(e.lot)+'</td><td class="num">'+e.price+'</td><td class="num">'+sg(e.gross)+'</td><td class="num"><b>'+sg(e.net)+'</b></td><td class="num">'+sg(e.running_net)+'</td><td class="num">'+m(e.balance_after)+'</td></tr>';
+   }).join("");
+   st.innerHTML=h2+'</tbody></table></div><p class="fx-note">Statement of closed trades only (open positions are on Open Trades). Running net ends at total closed net '+sg(f.summary.net)+'. Balance after close is the desk balance at that close; current balance also reflects slippage on still-open entries.</p>';
+  }
+  var rk=document.getElementById("fx21-risk");
+  if(rk){
+   var r=x.risk,uw=r.underwater;
+   var svg="";
+   if(uw.length>1){
+    var mx=Math.max.apply(null,uw.map(function(u){return u.dd_pct;}).concat([0.1]));
+    var pts=uw.map(function(u,i){return (100*i/(uw.length-1)).toFixed(1)+","+(4+52*u.dd_pct/mx).toFixed(1);}).join(" ");
+    svg='<svg class="fx-uw" viewBox="0 0 100 60" preserveAspectRatio="none" role="img" aria-label="Underwater drawdown chart, max '+n2(r.max_dd_pct_chart,"%")+'"><polyline points="'+pts+'" fill="rgba(178,58,42,.18)" stroke="#b23a2a" stroke-width="0.7"/></svg><p class="fx-note">Underwater: equity below peak-to-date, % (down = deeper). Max on chart points '+n2(r.max_dd_pct_chart,"%")+' / '+m(r.max_dd_usd_chart)+'. Published chart points only, not tick-level.</p>';
+   }
+   var dd='<h3 style="margin:16px 0 8px">Largest drawdown episodes (chart equity)</h3><div class="fx-wrap"><table><thead><tr><th>Peak</th><th class="num">Peak equity</th><th>Trough</th><th class="num">Trough equity</th><th class="num">Depth $</th><th class="num">Depth %</th><th>Recovered</th></tr></thead><tbody>'
+    +r.largest_dd.map(function(e){return '<tr><td>'+esc(e.peak_time)+'</td><td class="num">'+m(e.peak_equity)+'</td><td>'+esc(e.trough_time)+'</td><td class="num">'+m(e.trough_equity)+'</td><td class="num">'+m(e.dd_usd)+'</td><td class="num">'+n2(e.dd_pct,"%")+'</td><td>'+esc(e.recovery_time||"not yet")+'</td></tr>';}).join("")
+    +'</tbody></table></div><p class="fx-note">'+r.dd_episodes+' drawdown episodes on chart points; top '+r.largest_dd.length+' shown. Desk guard max drawdown is in Detailed statistics.</p>';
+   rk.innerHTML=svg+dd+'<div class="fx-grid">'
+    +'<div class="fx-card"><h3>Streak distribution (net)</h3>'+bars(r.streak_dist_net,"run")+'<p class="fx-note">W/L run lengths across '+x.sample+' closed trades, net basis.</p></div>'
+    +'<div class="fx-card"><h3>Return distribution — net $ / trade</h3>'+bars(r.net_hist,"bucket")+'</div>'
+    +'<div class="fx-card"><h3>Return distribution — R / trade</h3>'+bars(r.r_hist,"bucket")+'<p class="fx-note">R = net ÷ initial risk to SL.</p></div>'
+    +'</div>';
+  }
+  var ins=document.getElementById("fx21-insights");
+  if(ins){
+   var n=x.insights;
+   function tref(t){return t?("#"+t.ticket+" "+t.symbol+" "+t.direction+" · net "+sg(t.net)+" · gross "+sg(t.gross)+(t.r==null?"":" · "+(t.r>=0?"+":"")+t.r.toFixed(2)+"R")+" · "+esc(t.closed)):"—";}
+   ins.innerHTML='<div class="fx-grid"><div class="fx-card"><h3>Best / worst</h3>'
+    +row("Best trade (net)",tref(n.best_trade_net))
+    +row("Worst trade (net)",tref(n.worst_trade_net))
+    +row("Best day (net)",n.best_day_net?(n.best_day_net.date+" · "+sg(n.best_day_net.net)+" · "+n.best_day_net.trades+" trades"):"—")
+    +row("Worst day (net)",n.worst_day_net?(n.worst_day_net.date+" · "+sg(n.worst_day_net.net)+" · "+n.worst_day_net.trades+" trades"):"—")
+    +row("Best symbol (net)",n.best_symbol_net?(n.best_symbol_net.key+" · "+sg(n.best_symbol_net.net)+" · "+n.best_symbol_net.trades+" trades"):"—")
+    +row("Worst symbol (net)",n.worst_symbol_net?(n.worst_symbol_net.key+" · "+sg(n.worst_symbol_net.net)+" · "+n.worst_symbol_net.trades+" trades"):"—")
+    +row("Long net / Short net",sg(n.long_net)+" / "+sg(n.short_net))
+    +'<p class="fx-note">'+esc(n.note)+'. Sample '+x.sample+' closed trades — descriptive only.</p></div></div>';
+  }
+ }
+ if(typeof render==="function"){var _r=render;render=function(d){_r(d);try{render21(d);}catch(e){}};}
+ if(typeof lastData!=="undefined"&&lastData)try{render21(lastData);}catch(e){}
 })();
 </script>
 </body>
