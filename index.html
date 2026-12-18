@@ -24,13 +24,10 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.64-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
+<script> try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=!(location.hash&&location.hash!=="#overview");if(window.__aurumInitialLoad)window.scrollTo(0,0);</script>
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
-/* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.64-public
-   Institutional ledger x trading terminal. Forest / cream / coral.
-   ============================================================ */
+ 
 :root{
   --paper:#EFE7D3; --paper-2:#E7DCC2; --surface:#FFFDF6; --surface-2:#F4EDD9;
   --ink:#1C2E24; --muted:#4C5F52; --faint:#71816F;
@@ -65,7 +62,7 @@ a{color:var(--forest)}
 :focus-visible{outline:2.5px solid var(--coral);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px 72px}
 
-/* ---------- Hero: shader-mesh command panel ---------- */
+ 
 header{padding:26px 22px 0}
 header .wrap{max-width:1120px;padding:0}
 header .wrap{
@@ -74,7 +71,7 @@ header .wrap{
   color:#F7F1E3; border-radius:18px; padding:34px 40px 30px;
   box-shadow:var(--shadow-lift); border:1px solid rgba(247,241,227,.14);
 }
-/* animated mesh + contour rings (paper-shader homage, pure CSS) */
+ 
 header .wrap::before{
   content:""; position:absolute; inset:-40%; z-index:-2; pointer-events:none;
   background:
@@ -104,7 +101,7 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
 .meta{font-family:var(--mono);color:#CFC7AC;font-size:11.5px;line-height:1.9;margin-top:22px;padding-top:16px;border-top:1px solid rgba(247,241,227,.22)}
 .meta b{color:#FFF9EE;font-weight:600}
 
-/* live status pill with agent orb */
+ 
 .updated-pill{display:inline-flex;align-items:center;gap:10px;margin-top:24px;
   font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   color:#F7F1E3;background:rgba(21,38,29,.45);border:1px solid rgba(247,241,227,.30);
@@ -115,7 +112,7 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
   }
   50%{box-shadow:0 0 0 6px rgba(217,164,65,.10),0 0 20px rgba(217,164,65,.95)}}
 
-/* buttons: micro-interactions */
+ 
 .refresh-btn{display:inline-flex;align-items:center;gap:8px;margin-top:24px;margin-left:12px;
   background:var(--coral);border:1px solid var(--coral-soft);color:var(--forest-3);
   font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
@@ -139,11 +136,11 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
   background:#F7F1E3;border-left:4px solid var(--coral);border-radius:8px;padding:11px 15px}
 .checked-line.show{display:block;}
 
-/* symbol ticker strip */
+ 
   background:rgba(251,246,233,.72);backdrop-filter:blur(6px)}
   text-transform:uppercase;color:var(--muted);padding:8px 20px;white-space:nowrap;border-right:1px solid var(--hair)}
 
-/* ---------- Panels & cards ---------- */
+ 
 #live-note{display:none;font-size:13px;color:var(--muted);margin:20px 0 0;padding:12px 16px;
   background:var(--surface);border:1px solid var(--rule-soft);border-left:4px solid var(--forest);border-radius:var(--r)}
 #live-note.err{display:block;color:var(--neg);border-left-color:var(--coral)}
@@ -162,7 +159,7 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
 .note{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic;line-height:1.6}
 .pos{color:var(--pos)} .neg{color:var(--neg)}
 
-/* KPI bento */
+ 
 .kpis{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin:16px 0 4px}
 .kpi{grid-column:span 4;position:relative;overflow:hidden;background:var(--surface);
   border:1px solid var(--rule-soft);border-radius:14px;box-shadow:var(--shadow);
@@ -181,7 +178,7 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
 .kpi .v{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-.018em;margin-top:7px;line-height:1.12}
 .kpi .s{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
 
-/* ---------- Tabs: sticky command bar ---------- */
+ 
 .tabs{position:sticky;top:12px;z-index:40;display:flex;gap:4px;margin-top:26px;flex-wrap:wrap;
   background:rgba(30,53,41,.94);backdrop-filter:blur(10px);border:1px solid rgba(247,241,227,.16);
   border-radius:14px;padding:6px;box-shadow:var(--shadow-lift)}
@@ -198,7 +195,7 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
   background:linear-gradient(90deg,var(--coral),var(--coral-soft))}
 .tab .hint{font-size:12.5px;color:var(--muted);margin:10px 0 18px;font-style:italic;max-width:820px}
 
-/* ---------- Charts ---------- */
+ 
 #chart,.chart-card{background:var(--surface);border:1px solid var(--rule-soft);border-radius:14px;
   box-shadow:var(--shadow);padding:20px 22px;
   background-image:radial-gradient(rgba(11,61,46,.10) 1px,transparent 1.1px);
@@ -218,7 +215,7 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
 .ctl button.active{background:var(--forest);color:#F7F1E3;border-color:var(--forest);
   box-shadow:0 8px 18px -8px rgba(11,61,46,.8)}
 
-/* ---------- Tables ---------- */
+ 
 table{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:13px;
   background:var(--surface);border:1px solid var(--rule-soft);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
 th{text-align:left;font-family:var(--mono);font-size:9.5px;font-weight:700;text-transform:uppercase;
@@ -237,7 +234,7 @@ th.sortable{cursor:pointer;user-select:none}
 th.sortable:hover{background:var(--forest)}
 th.sortable::after{content:" ↕";opacity:.55;font-size:9px}
 
-/* ---------- Stats / AI agent cards ---------- */
+ 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
 .stat{position:relative;background:var(--surface);border:1px solid var(--rule-soft);
   border-left:3px solid var(--forest);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;
@@ -248,14 +245,14 @@ th.sortable::after{content:" ↕";opacity:.55;font-size:9px}
 #tab-ai .stats .stat{border-left-color:var(--coral)}
 #tab-ai p{max-width:860px}
 
-/* loading shimmer */
+ 
 #kpis .note,#chart .note,.tab .note:only-child{position:relative;overflow:hidden}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:42px;padding-top:20px;
   border-top:1px solid var(--rule);font-style:italic;line-height:1.8}
 footer::before{content:"◆ ◆ ◆";display:block;font-style:normal;font-size:8px;letter-spacing:1.2em;
   color:var(--coral);margin-bottom:12px}
 
-/* ---------- Dark theme ---------- */
+ 
 html[data-theme="dark"]{
   --paper:#101E16; --paper-2:#0C1711; --surface:#1B2E23; --surface-2:#16261D;
   --ink:#F7F1E3; --muted:#C3CDB4; --faint:#93A58C;
@@ -278,7 +275,7 @@ html[data-theme="dark"] .ctl button{background:var(--surface)}
 html[data-theme="dark"] .ctl button.active{background:var(--coral);color:var(--forest-3);border-color:var(--coral)}
 html[data-theme="dark"] a{color:var(--coral-soft)}
 
-/* ---------- Responsive ---------- */
+ 
 @media(max-width:900px){
   .kpi{grid-column:span 6}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -300,7 +297,7 @@ html[data-theme="dark"] a{color:var(--coral-soft)}
 }
 @media(max-width:420px){.kpi{grid-column:span 12}.stats{grid-template-columns:1fr 1fr}}
 
-/* ---------- Motion safety & print ---------- */
+ 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -311,7 +308,7 @@ html[data-theme="dark"] a{color:var(--coral-soft)}
   .tab{display:block!important}
 }
 
-/* ===== v2.23 interactive functionals ===== */
+ 
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
 .action-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .action-btn,.tool-btn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;padding:9px 14px;min-height:40px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
@@ -335,7 +332,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--rule);border-b
 @media(max-width:640px){.toolbar>*{flex:1 1 42%}.toolbar input,.toolbar select{width:100%}.action-btn{flex:1}.trade-grid{grid-template-columns:1fr 1fr}.tabs button{min-height:44px}.ctl button{min-height:40px}}
 @media print{.action-bar,.toolbar,.toast,.chart-tip{display:none!important}}
 
-/* ===== BOLD V2 architecture .24: sidebar + topbar + hero bento ===== */
+ 
 :root{--side:252px}
 body{background:linear-gradient(180deg,var(--paper),var(--paper-2))}
 .sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);z-index:40;padding:26px 18px;color:#F7F1E3;
@@ -372,7 +369,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
 @media(max-width:560px){.hero{grid-template-columns:1fr}.hero-main{grid-column:span 1}.kpi,.kpi:first-child{grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){.side-orb{animation:none}}
 
-/* ===== MOBILE .26: phone-first (390px tested layout rules) ===== */
+ 
 @media(max-width:700px){
  html,body{overflow-x:clip;max-width:100%}
  body{font-size:15px;-webkit-tap-highlight-color:transparent}
@@ -389,7 +386,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
  .refresh-btn{display:flex;width:100%;justify-content:center;margin:10px 0 0;min-height:52px;font-size:13px}
  .theme-btn{min-height:48px;padding:10px 16px}
  body>.wrap{margin-left:0;padding:4px 10px calc(96px + env(safe-area-inset-bottom))}
- /* hero bento: full-width equity + 2x2 tiles, no endless stack */
+  
  .hero{grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
  .hero-main{grid-column:span 2;grid-row:auto;padding:22px 20px;border-radius:20px}
  .hero-equity{font-size:46px;margin:10px 0 6px}
@@ -397,7 +394,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
  .hero-tile{padding:16px;border-radius:18px;min-width:0}
  .hero-tile .v{font-size:27px;overflow-wrap:anywhere}
  .hero-tile .l{font-size:9px;letter-spacing:.14em}
- /* KPI bento 2-up */
+  
  .kpis{gap:10px}
  .kpi,.kpi:first-child{grid-column:span 6;padding:15px;border-radius:18px;min-width:0}
  .kpi .v{font-size:21px;overflow-wrap:anywhere}
@@ -411,7 +408,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
  .stats{grid-template-columns:1fr 1fr;gap:9px}
  .stat{padding:13px 14px;min-width:0}
  .stat .v{font-size:18px;overflow-wrap:anywhere}
- /* tabs become bottom nav */
+  
  .sidebar{inset:auto 0 0 0;width:auto;height:calc(66px + env(safe-area-inset-bottom));
   padding:6px 8px calc(6px + env(safe-area-inset-bottom));flex-direction:row;align-items:stretch;
   border-top:1px solid rgba(247,241,227,.18)}
@@ -426,12 +423,12 @@ header h1{font-size:clamp(34px,4vw,54px)}
  .tab{padding:22px 0 8px;overflow-x:visible}
  .tab h2{font-size:24px}
  .tab .hint{font-size:12px}
- /* tables: contained sideways scroll, readable size */
+  
  #history-table,#open-table,#open-table-2,#daily-table,#monthly-table,#symbol-table,#ai-open-table,#ai-history-table{
   overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;max-width:100%}
  table{min-width:560px;font-size:12.5px}
  th,td{padding:10px}
- /* controls: 48px taps, 16px inputs stop iOS zoom */
+  
  .ctl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .ctl::-webkit-scrollbar{display:none}
  .ctl button{flex:0 0 auto;min-height:46px;padding:10px 16px}
@@ -447,7 +444,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
  .trade-grid{gap:8px 14px}
  .modal-actions .tool-btn{flex:1}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center}
- /* private gate / pin / admin */
+  
  .gate-overlay,.pin-overlay{padding:12px}
  .gate-card{padding:28px 20px;border-radius:20px}
  .gate-card h2{font-size:27px}
@@ -463,7 +460,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
  .sidebar .tabs button{min-width:68px}
 }
 
-/* ===== MOBILE NAV FIX .27: single-row bottom nav, no overlap, visible labels ===== */
+ 
 @media(max-width:980px){
  html{scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -492,20 +489,20 @@ header h1{font-size:clamp(34px,4vw,54px)}
  .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 
-/* ===== MOBILE COMPACT .28: compact tables, open-position cards ===== */
+ 
 @media(max-width:700px){
- /* compact rhythm overall */
+  
  .tab{padding:14px 0 4px}
  .tab h2{font-size:21px;margin:0 0 4px}
  .tab .hint{font-size:11.5px;line-height:1.45;margin:0 0 10px}
  .note{font-size:11.5px;line-height:1.5}
  .panel,.chart-card,#chart{padding:12px;border-radius:16px}
- /* all tables: compact, no wrapping cells, no inflated rows */
+  
  table{min-width:520px;font-size:11.5px;line-height:1.3}
  th{padding:8px;font-size:8.5px;letter-spacing:.12em;white-space:nowrap}
  td{padding:7px 8px;white-space:nowrap;vertical-align:middle}
  td.buy,td.sell{display:table-cell;text-align:center;font-size:9.5px;padding:7px 8px}
- /* open positions: card layout, no sideways scroll */
+  
  #open-table,#open-table-2{overflow:visible;border-radius:0}
  #open-table table,#open-table-2 table{min-width:0;width:100%;border:0;box-shadow:none;
   background:transparent;border-radius:0;overflow:visible}
@@ -532,20 +529,20 @@ header h1{font-size:clamp(34px,4vw,54px)}
   color:var(--muted);font-size:11px;border-top:1px solid var(--rule-soft);
   padding-top:7px;margin-top:4px}
  #open-table td:nth-child(7)::before,#open-table-2 td:nth-child(7)::before{content:"Opened "}
- /* total row: compact strip, not a card */
+  
  #open-table tr:last-child,#open-table-2 tr:last-child{display:flex;align-items:center;
   justify-content:space-between;background:rgba(217,164,65,.10);box-shadow:none;
   padding:10px 14px;margin:0}
  #open-table tr:last-child td:nth-child(1),#open-table-2 tr:last-child td:nth-child(1){font-size:12.5px}
  #open-table tr:last-child td:nth-child(3),#open-table-2 tr:last-child td:nth-child(3){display:none}
  #open-table tr:last-child td::before,#open-table-2 tr:last-child td::before{content:""}
- /* footer / build note clear of bottom nav */
+  
  body>.wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
  footer{margin-top:20px;padding-top:14px;font-size:11.5px;line-height:1.6}
  body>.wrap>.note:last-child{margin:6px 0 calc(10px + env(safe-area-inset-bottom))}
 }
 
-/* ===== VERSION HISTORY FONTS .29 ===== */
+ 
 #changelog{overflow:visible;max-width:100%}
 #changelog table{min-width:0;width:100%;table-layout:fixed;
  font-family:var(--sans);font-size:14px;line-height:1.55;letter-spacing:normal}
@@ -563,7 +560,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
  #changelog th:nth-child(2),#changelog td:nth-child(2){width:78px;white-space:normal;font-size:12px}
 }
 
-/* ===== VERSION HISTORY FONTS .30 (forced) ===== */
+ 
 #tab-versions #changelog,#tab-versions #changelog *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
 #tab-versions #changelog table{min-width:0!important;width:100%!important;max-width:100%!important;table-layout:fixed!important;font-size:13px!important;line-height:1.5!important}
 #tab-versions #changelog td{font-family:var(--sans)!important;font-size:13px!important;line-height:1.5!important;font-weight:400!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;padding:10px 12px!important;vertical-align:top!important}
@@ -579,7 +576,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
  #tab-versions #changelog th{font-size:8px!important;padding:8px!important;letter-spacing:.08em!important}
 }
 
-/* ===== COLOR GRADE .31: elegant forest/cream/coral ===== */
+ 
 :root{--paper:#F0E7D2;--paper-2:#E2D3B4;--surface:#FCF7EC;--surface-2:#F1E7D0;
  --ink:#16281E;--muted:#3F5546;--faint:#5C705F;--forest:#0B3D2E;--forest-2:#1B3327;--forest-3:#10211A;
  --coral:#D9A441;--coral-soft:#F0C978;--coral-ink:#9A3518;--rule:#B9AC87;--rule-soft:#D8CCA9;
@@ -607,7 +604,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,#24402F,#15261D)!im
 html[data-theme="dark"] tbody tr:nth-child(even) td{background:rgba(247,241,227,.04)}
 html[data-theme="dark"] tbody tr:hover td{background:rgba(217,164,65,.12)}
 
-/* ===== LIVE CHARTS .32 ===== */
+ 
 .mkt-ctl{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
 .mkt-ctl button{min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--rule);
  background:var(--surface);color:var(--ink);font:700 12px var(--sans);letter-spacing:.06em;cursor:pointer}
@@ -625,7 +622,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#D9A441;color:#2D1608;
 @media(max-width:700px){#mkt-canvas{height:260px}.mkt-price{font-size:24px}
  .mkt-ctl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.mkt-ctl button{flex:0 0 auto;min-height:46px}}
 
-/* ===== TRADINGVIEW LIVE .33 ===== */
+ 
 .tv-wrap{position:relative;background:var(--surface);border:1px solid var(--rule-soft);
  border-radius:18px;overflow:hidden;height:540px}
 .tv-wrap iframe{width:100%!important;height:100%!important;border:0;display:block}
@@ -638,7 +635,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#D9A441;color:#2D1608;
  .tv-ctl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
  .tv-ctl button{flex:0 0 auto;min-height:46px}}
 
-/* ===== MT5 SIMULATOR .37 ===== */
+ 
 .mt5-entry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
  margin:0 0 14px;padding:14px 18px;border-radius:16px;border:1px solid var(--forest);
  background:linear-gradient(120deg,var(--forest) 0%,var(--forest-2) 70%);color:#F7F1E3;
@@ -729,7 +726,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#D9A441;color:#2D1608;
  #mt5-canvas{height:220px}
 }
 
-/* ===== LIVE NEWS BAR .37 (TradingView free widgets) ===== */
+ 
 .news-bar{max-width:1120px;margin:12px auto 0;padding:0 22px}
 .news-bar .lbl{font:800 10px var(--sans);letter-spacing:.09em;text-transform:uppercase;
  color:var(--muted);margin:0 2px 5px}
@@ -739,7 +736,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#D9A441;color:#2D1608;
  background:var(--surface);margin-top:10px}
 @media(max-width:700px){.news-bar{padding:0 12px}.news-timeline{height:380px}}
 
-/* ===== MT5 SIMULATOR .38 compact authentic MT5 mobile style ===== */
+ 
 #tab-mt5 h2{font-size:20px!important;margin-bottom:4px}
 #tab-mt5 .hint{font-size:12.5px!important;line-height:1.5!important;margin-bottom:10px}
 .mt5-entry{padding:10px 12px!important;border-radius:12px!important;gap:10px!important;margin-bottom:10px!important}
@@ -850,7 +847,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
  .mt5-qrow .sym{font-size:12.5px!important}.mt5-qrow .px{font-size:12px!important}
 }
 
-/* ===== MARKET NEWS VISIBLE .40 ===== */
+ 
 .news-bar{max-width:none;margin:14px 22px 0 calc(var(--side) + 22px)}
 .news-bar .lbl{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink)}
 .news-bar .live-dot{width:9px;height:9px;border-radius:50%;background:#D94F30;flex:none;
@@ -874,7 +871,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
  .market-news .news-timeline{height:400px}}
 @media(prefers-reduced-motion:reduce){.news-fallback .run{animation:none;padding-left:12px}}
 
-/* ===== BROWSER BUGS .46 ===== */
+ 
 td.buy,td.sell{display:table-cell!important;background:none!important;border:none!important;
  border-radius:0!important;padding:11px 12px!important;white-space:nowrap}
 .chart-tip{max-width:min(280px,calc(100vw - 24px));pointer-events:none;overflow-wrap:anywhere}
@@ -893,7 +890,7 @@ td.buy,td.sell{display:table-cell!important;background:none!important;border:non
 @media(max-width:700px){#tv-chart{min-height:380px}.mt5-order{gap:5px!important}
  .mt5-order label{font-size:9px!important}.mt5-vol button{flex-basis:24px!important}}
 
-/* ===== live clock .48 ===== */
+ 
 .live-clock{display:flex;align-items:center;gap:10px;background:var(--surface,rgba(255,255,255,.55));border:1px solid var(--border,rgba(45,73,59,.25));border-radius:999px;padding:7px 14px 7px 12px;box-shadow:0 2px 10px rgba(30,51,40,.08);max-width:100%}
 .live-clock .lc-dot{width:8px;height:8px;border-radius:50%;background:#2e7d4f;flex:none;animation:lcPulse 1s ease-in-out infinite}
 @keyframes lcPulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -903,7 +900,7 @@ td.buy,td.sell{display:table-cell!important;background:none!important;border:non
 @media (max-width:700px){.live-clock{order:3;width:100%;justify-content:center;padding:8px 10px}.live-clock .lc-main{font-size:20px}.live-clock .lc-sub{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.live-clock .lc-dot{animation:none}}
 
-/* ===== .48 premium 3-colour palette: deep emerald / warm ivory / amber gold ===== */
+ 
 :root{
   --paper:#F3EBD8; --paper-2:#EADFC6; --surface:#FFFDF6; --surface-2:#F7F1E3;
   --ink:#0A2E22; --muted:#3E5548; --faint:#5F7263;
@@ -935,7 +932,7 @@ html[data-theme="dark"] body{background:
 .live-clock .lc-dot{background:#0E6B45}
 html[data-theme="dark"] .live-clock{background:rgba(10,46,34,.92);color:#F7F1E3}
 
-/* ===== Home button .49 ===== */
+ 
 .home-btn{display:inline-flex;align-items:center;gap:7px;background:#0B3D2E;color:#F7F1E3;border:1px solid #D9A441;
  border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;font-weight:800;letter-spacing:.06em;cursor:pointer;
  box-shadow:0 6px 18px -8px rgba(6,35,27,.55);min-height:42px}
@@ -954,7 +951,7 @@ html[data-theme="dark"] .home-btn .hic{color:#0B3D2E}
 @media(min-width:981px){.home-fab{bottom:24px}}
 @media(max-width:700px){.home-btn{order:2}.home-fab{right:12px;padding:12px 16px}}
 
-/* ===== compact clock .50: single-line pill ===== */
+ 
 .live-clock{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 10px;border-radius:999px;
  box-shadow:none;flex:none;width:auto;max-width:max-content}
 .live-clock .lc-dot{width:7px;height:7px}
@@ -965,7 +962,7 @@ html[data-theme="dark"] .home-btn .hic{color:#0B3D2E}
 @media(max-width:700px){.live-clock{order:0;width:auto;justify-content:flex-start;padding:5px 11px 5px 9px}
  .live-clock .lc-main{font-size:13.5px}.header-top{gap:8px}}
 
-/* ===== Lighter .51 ===== */
+ 
 .side-orb{display:none}
 .hero::before,.hero-main::before{animation:none!important}
 .kpi,.tab.active{animation:none!important}
@@ -976,7 +973,7 @@ html[data-theme="dark"] .news-load-btn{background:#D9A441;color:#2D1608}
 .market-news .news-timeline.loaded{height:440px}
 @media(max-width:700px){.market-news .news-timeline.loaded{height:400px}}
 
-/* Analog clock .52 — real clock, not a button */
+ 
 .live-clock{background:none!important;border:0!important;box-shadow:none!important;padding:2px 4px!important;border-radius:0!important}
 .analog{width:44px;height:44px;flex:none;filter:drop-shadow(0 3px 6px rgba(6,35,27,.25))}
 .analog .face{fill:#F7F1E3;stroke:#D9A441;stroke-width:2}
@@ -990,7 +987,7 @@ html[data-theme="dark"] .analog .hand-h,html[data-theme="dark"] .analog .hand-m{
 .analog .pin{fill:#D9A441}
 @media(max-width:700px){.analog{width:38px;height:38px}}
 
-/* ===== Compact professional header .54 ===== */
+ 
 header{padding:16px 28px 6px}
 header .wrap{padding:18px 26px 16px;border-radius:16px}
 .header-top{flex-wrap:nowrap;gap:14px;margin-bottom:10px}
@@ -1032,7 +1029,7 @@ header .sub{font-size:12.5px;line-height:1.45;margin-top:8px;max-width:820px;col
  .checked-line{font-size:10.5px;margin-top:6px}
 }
 
-/* ===== Theme pill restored .55 — previous style, far right edge ===== */
+ 
 .header-top .theme-btn{margin-left:auto;flex:none;width:auto;height:auto;min-height:42px;
  padding:10px 18px;border-radius:999px;justify-content:center;
  background:rgba(247,241,227,.08);border:1px solid rgba(247,241,227,.45);color:#F7F1E3;
@@ -1044,7 +1041,7 @@ header .sub{font-size:12.5px;line-height:1.45;margin-top:8px;max-width:820px;col
  .header-top .theme-btn{min-height:40px;padding:9px 13px;font-size:10px;letter-spacing:.07em}
 }
 
-/* ===== Clock/header contrast .56 — header is emerald in BOTH themes ===== */
+ 
 header .live-clock,html[data-theme="dark"] header .live-clock{color:#F7F1E3!important}
 header .live-clock .lc-main{color:#F7F1E3}
 header .live-clock .lc-main small{color:#F0C978;opacity:1}
@@ -1066,7 +1063,7 @@ header .theme-btn{color:#F7F1E3}
 :root{--faint:#4E6253}
 html[data-theme="dark"]{--faint:#A9B8A4}
 
-/* Header order .56: brand | clock | dark pill LAST at far right, no wrap */
+ 
 .header-top{display:flex!important;flex-wrap:nowrap!important;width:100%;align-items:center}
 .header-top .eyebrow{order:1;flex:0 1 auto;min-width:0}
 .header-top .live-clock{order:2;margin-left:auto!important;margin-right:0}
@@ -1079,7 +1076,7 @@ html[data-theme="dark"]{--faint:#A9B8A4}
  .header-top .theme-btn{margin-left:8px!important;padding:9px 11px;font-size:9.5px}
 }
 
-/* ===== Branding + colour audit + Refresh .57 ===== */
+ 
 .brand-mark{flex:none;display:block}
 .side-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .side-brand .brand-mark{width:48px;height:48px}
@@ -1092,26 +1089,26 @@ html[data-theme="dark"]{--faint:#A9B8A4}
 .nameboard{display:flex;flex-direction:column;gap:2px;line-height:1.15;min-width:0}
 .nameboard .nb-name{font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#F7F1E3;white-space:nowrap}
 .nameboard .nb-tag{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#F0C978;white-space:nowrap}
-/* clock cream/gold both modes */
+ 
 header .live-clock .lc-main,html[data-theme="dark"] header .live-clock .lc-main{color:#F7F1E3!important}
 header .live-clock .lc-main small,html[data-theme="dark"] header .live-clock .lc-main small{color:#F0C978!important;opacity:1!important}
-/* muted-on-dark lighter */
+ 
 .sidebar .tabs button{color:rgba(247,241,227,.92)}
 .side-foot{color:rgba(247,241,227,.92)}
-/* gold-on-cream small text -> bronze; MT5 secondary grey raised */
+ 
 :root{--coral-ink:#7A4A0E}
 html[data-theme="dark"]{--coral-ink:#F0C978}
 .mt5-phone{--mt-mut:#4E6253}
 html[data-theme="dark"] .mt5-phone{--mt-mut:#BCCDB4}
-/* dark pill border/focus, far right (order/margins from .56 kept) */
+ 
 .header-top .theme-btn{background:rgba(247,241,227,.12);border:1.5px solid rgba(240,201,120,.7);color:#F7F1E3}
 .header-top .theme-btn:hover{background:rgba(247,241,227,.2);border-color:#F0C978}
 .header-top .theme-btn:focus-visible{outline:3px solid #D9A441;outline-offset:2px}
-/* theme transition sync */
+ 
 html.theming body,html.theming header .wrap,html.theming .panel,html.theming .kpi,
 html.theming .hero-tile,html.theming .chart-card,html.theming .sidebar,
 html.theming td,html.theming th{transition:background-color .25s ease,color .25s ease,border-color .25s ease!important}
-/* Refresh: original gold button, both modes, never grey/small */
+ 
 .status-row{align-items:center}
 .refresh-btn,html[data-theme="dark"] .refresh-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;
  width:auto!important;min-height:44px;padding:11px 24px!important;margin:0!important;flex:none;
@@ -1130,7 +1127,7 @@ html.theming td,html.theming th{transition:background-color .25s ease,color .25s
  .refresh-btn{min-height:44px;padding:11px 18px!important;font-size:11.5px}
 }
 
-/* ===== Premium branding .58 ===== */
+ 
 .side-brand{gap:9px;padding:4px 2px 14px;border-bottom:1px solid rgba(217,164,65,.35)}
 .side-brand .brand-mark{width:56px;height:56px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 .side-brand .brand-word{font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.30em;line-height:1.35}
@@ -1147,7 +1144,7 @@ html.theming td,html.theming th{transition:background-color .25s ease,color .25s
  .nameboard .nb-name{font-size:11px;letter-spacing:.20em}
 }
 
-/* ===== Compact accessible tabs .59 ===== */
+ 
 @media(min-width:981px){
  .sidebar{padding:14px 12px;gap:10px;overflow-y:auto;overflow-x:hidden;
   overscroll-behavior:contain;scrollbar-width:thin;
@@ -1192,7 +1189,7 @@ html.theming td,html.theming th{transition:background-color .25s ease,color .25s
  .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 
-/* ===== Audit priority .60 ===== */
+ 
 .home-fab{z-index:60}
 body.modal-open .home-fab{display:none!important}
 .tv-wrap iframe,.news-timeline iframe{pointer-events:none}
@@ -1208,7 +1205,7 @@ body.modal-open .home-fab{display:none!important}
 #mt5-canvas{touch-action:pan-y}
 .table-wrap,.history-table-wrap{overscroll-behavior-x:contain}
 
-/* ===== Website v2.0 FXBlue-style detail .62 ===== */
+ 
 .fx-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule-soft);border-radius:14px}
 .fx-wrap table{font-size:12px;white-space:nowrap}
 .fx-wrap th{position:sticky;top:0}
@@ -1219,7 +1216,7 @@ body.modal-open .home-fab{display:none!important}
 .fx-row:last-child{border-bottom:0}.fx-row b{text-align:right}
 .fx-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0}
 
-/* ===== Website v2.1 FXBlue gaps .63 ===== */
+ 
 .fx-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:560px}
 .fx-cal .dow{font-size:10px;text-align:center;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .fx-day{border:1px solid var(--rule-soft);border-radius:9px;padding:6px 4px;text-align:center;font-size:11px;line-height:1.35;min-height:44px}
@@ -1234,9 +1231,9 @@ body.modal-open .home-fab{display:none!important}
 .fx-uw{width:100%;height:auto;display:block}
 tr.fx-total td{font-weight:700;border-top:2px solid var(--rule-soft)}
 
-/* ===== Mobile fix .64 (owner screenshot): no overlap, no clipped nav ===== */
+ 
 @media(max-width:980px){
- /* brand/foot belong to desktop sidebar only — never inside bottom nav */
+  
  .sidebar .side-brand,.sidebar .side-orb,.sidebar .side-foot{display:none!important}
  #side-nav-slot{flex:1 1 auto;width:100%;min-width:0}
  .sidebar .tabs{width:100%}
@@ -1244,7 +1241,7 @@ tr.fx-total td{font-weight:700;border-top:2px solid var(--rule-soft)}
 }
 @media(max-width:700px){
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
- /* header: two clean rows — brand + Dark pill, then clock. Nothing overlaps. */
+  
  .header-top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;
   grid-template-areas:"brand theme" "clock clock";
   column-gap:10px;row-gap:8px;align-items:center;margin-bottom:10px}
@@ -1257,16 +1254,16 @@ tr.fx-total td{font-weight:700;border-top:2px solid var(--rule-soft)}
   justify-self:start;gap:7px;padding:0!important}
  .header-top .analog{width:30px;height:30px}
  .header-top .live-clock .lc-main{font-size:13.5px}
- /* status: pill full width, Refresh full width below — no squeeze */
+  
  .status-row{flex-direction:column;align-items:stretch;gap:8px}
  .updated-pill{width:100%;box-sizing:border-box}
  .refresh-btn{width:100%!important;min-height:44px}
- /* news label full width, jump link on its own line */
+  
  .news-bar .lbl{flex-direction:column;align-items:flex-start;gap:3px;
   font-size:10px;line-height:1.5;letter-spacing:.05em}
  .news-bar .news-jump{margin-left:0}
  #live-note{font-size:12.5px;line-height:1.55}
- /* Home FAB: only after scrolling, smaller, clear of content at top */
+  
  .home-fab{right:12px;bottom:calc(72px + env(safe-area-inset-bottom));
   padding:10px 15px;min-height:44px;font-size:13px;
   opacity:0;pointer-events:none;transform:translateY(8px);
@@ -1430,19 +1427,19 @@ tr.fx-total td{font-weight:700;border-top:2px solid var(--rule-soft)}
 <button type="button" class="tool-btn" id="export-csv">Export filtered CSV</button>
 <span class="filter-count" id="filter-count" aria-live="polite"></span>
 </form><div class="ctl" id="sym-ctl" role="group" aria-label="Symbol filter"></div>
-<div id="history-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed ledger — Website v2.1</h2><div class="hint">Every closed trade, FXBlue-style detail. Scroll sideways on mobile; all times Saudi Time.</div><div id="fx-ledger"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Statement ledger — open / close events</h2><div id="fx21-statement"><p class="note">Loading…</p></div>
+<div id="history-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed ledger</h2><div class="hint">Every closed trade in full detail. Scroll sideways on mobile; all times Saudi Time.</div><div id="fx-ledger"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Statement ledger — open / close events</h2><div id="fx21-statement"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-daily">
 <h2>Daily results</h2><div class="hint">Day P&amp;L is the change in equity from that day's day-start equity.</div>
 <div id="daily-table"><p class="note">Loading…</p></div><div class="note" id="daily-note"></div>
 <h2 style="margin-top:18px">Monthly results</h2>
-<div id="monthly-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Calendar breakdown — Website v2.1</h2><h2 style="margin-top:20px">Calendar heatmap — daily net</h2><div id="fx21-calendar"><p class="note">Loading…</p></div><div id="fx-calendar"><p class="note">Loading…</p></div>
+<div id="monthly-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Calendar breakdown</h2><h2 style="margin-top:20px">Calendar heatmap — daily net</h2><div id="fx21-calendar"><p class="note">Loading…</p></div><div id="fx-calendar"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-stats">
 <h2>Statistics</h2><div class="hint">Closed trades only, unless labelled.</div>
 <div class="stats" id="stats-grid"><p class="note">Loading…</p></div>
 <h2>Results by symbol</h2>
-<div id="symbol-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed statistics — Website v2.1</h2><div id="fx-summary"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Summaries grid — with totals</h2><div id="fx21-summaries"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Risk panel — underwater, drawdowns, distributions</h2><div id="fx21-risk"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Insights — best / worst</h2><div id="fx21-insights"><p class="note">Loading…</p></div>
+<div id="symbol-table"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Detailed statistics</h2><div id="fx-summary"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Summaries grid — with totals</h2><div id="fx21-summaries"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Risk panel — underwater, drawdowns, distributions</h2><div id="fx21-risk"><p class="note">Loading…</p></div><h2 style="margin-top:20px">Insights — best / worst</h2><div id="fx21-insights"><p class="note">Loading…</p></div>
 </section>
 <section class="tab" id="tab-ai">
 <h2>AI &amp; decisions</h2><div class="hint">What the AI decided on each trade, and the technical picture behind it.</div>
@@ -1461,9 +1458,9 @@ tr.fx-total td{font-weight:700;border-top:2px solid var(--rule-soft)}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 
-<div class="panel" id="validation-metrics"><h3>Strategy validation (v5.3 plan)</h3>
+<div class="panel" id="validation-metrics"><h3>Strategy validation</h3>
 <div class="note" style="font-size:13.5px;line-height:1.65">
-<p>Validation edition — no feature churn. Exact figures, 24 closed trades (small sample; evaluation frozen until 200 trades or 3 months): expectancy <b>-0.18R/trade</b>, net profit factor <b>0.83</b>, average MFE <b>+$62.66</b>, average MAE <b>-$40.05</b>, average giveback (MFE minus gross) <b>$62.23</b> — exit giveback is the dominant leak. Stressed costs (double spreads + 5x gold slippage + swap estimate) would take net from -$83.01 to about -$190. AI ablation runs via a shadow log of vetoed setups (log-only). Trade CSV: use Export filtered CSV in Trade history.</p>
+<p>Exact figures, 24 closed trades (small sample; evaluation frozen until 200 trades or 3 months): expectancy <b>-0.18R/trade</b>, net profit factor <b>0.83</b>, average MFE <b>+$62.66</b>, average MAE <b>-$40.05</b>, average giveback (MFE minus gross) <b>$62.23</b> — exit giveback is the dominant leak. Stressed costs (double spreads + 5x gold slippage + swap estimate) would take net from -$83.01 to about -$190. AI ablation runs via a shadow log of vetoed setups (log-only). Trade CSV: use Export filtered CSV in Trade history.</p>
 </div></div>
 <div class="panel" id="methodology-risk"><h3>Methodology &amp; risk</h3>
 <div class="note" style="font-size:13.5px;line-height:1.65">
@@ -1488,7 +1485,7 @@ tr.fx-total td{font-weight:700;border-top:2px solid var(--rule-soft)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.64-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1682,7 +1679,7 @@ function drawHistoryCharts(d){
 }
 
 
-/* ===== TRADINGVIEW LIVE .33 ===== */
+ 
 const TV_SYMS=[["XAU/USD","OANDA:XAUUSD"],["EUR/USD","FX:EURUSD"],["GBP/USD","FX:GBPUSD"],
  ["USD/JPY","FX:USDJPY"],["USD/CAD","FX:USDCAD"],["BTC/USD","BITSTAMP:BTCUSD"],["ETH/USD","BITSTAMP:ETHUSD"]];
 const TV_TFS=[["1m","1"],["5m","5"],["15m","15"],["1H","60"],["4H","240"],["1D","D"]];
@@ -1718,14 +1715,14 @@ function loadTV(force){
   document.head.appendChild(sc);
 }
 function drawMarket(d){tvButtons();loadTV(false);renderSessions();}
-/* Market sessions clock (free, client-side) */
+ 
 const SESSIONS=[["Sydney",21,6],["Tokyo",0,9],["London",8,17],["New York",13,22]]; // UTC hours approx
 function renderSessions(){const el=$("sessions");if(!el)return;const now=new Date();const utcH=now.getUTCHours()+now.getUTCMinutes()/60;const day=now.getUTCDay();const weekend=(day===0||day===6);
  el.innerHTML=SESSIONS.map(s=>{let open=false;if(!weekend){open=s[1]<s[2]?(utcH>=s[1]&&utcH<s[2]):(utcH>=s[1]||utcH<s[2]);}
   const fmt=h=>{const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));return d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Riyadh"});};
   return '<div class="stat"><div class="l">'+s[0]+'</div><div class="v" style="color:'+(open?"#2e7d4f":"#b3543f")+'">'+(open?"● Open":"○ Closed")+'</div><div class="l">'+fmt(s[1])+" – "+fmt(s[2])+" Saudi</div></div>";}).join("");}
 renderSessions();setInterval(()=>{const t=$("tab-charts");if(t&&t.classList.contains("active"))renderSessions();},60000);
-/* Live clock .48 — Saudi + UTC, ticking every second, session status */
+ 
 (function(){const sEl=$("live-clock-saudi");if(!sEl)return;const dEl=$("live-clock-date"),uEl=$("live-clock-utc"),xEl=$("live-clock-session");
  const fS=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
  const fD=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -1744,9 +1741,9 @@ document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");const sec=$("tab-"+b.dataset.tab);sec.classList.add("active");
   if(b.dataset.tab==="charts")requestAnimationFrame(()=>drawMarket(lastData));
-  /* auto-scroll to the section (mobile + desktop), header offset */
+   
   requestAnimationFrame(()=>{
-    /* Home-top .61: HOME/overview = absolute page top (header) */
+     
     if(window.__aurumInitialLoad||b.dataset.tab==="overview"){
       window.scrollTo({top:0,left:0,behavior:"instant"});
       document.documentElement.scrollTop=0;document.body.scrollTop=0;return;}
@@ -1865,7 +1862,7 @@ refreshBtn.addEventListener("click",async()=>{
   btn.addEventListener("click",()=>{const y=window.scrollY;apply(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true);requestAnimationFrame(()=>window.scrollTo(0,y));});
 })();
 
-/* ===== v2.23 interactive layer (additive; data engine above unchanged) ===== */
+ 
 (function(){
 Object.assign(histState,{q:"",wl:"all",from:"",to:""});
 try{Object.assign(histState,JSON.parse(localStorage.getItem("aurum-filters")||"{}"));}catch(e){}
@@ -1883,7 +1880,7 @@ function applyFilters(d){
  const key=histState.sort;rows.sort((a,b)=>{const av=(key==="closed"||key==="opened")?a._i:a[key],bv=(key==="closed"||key==="opened")?b._i:b[key];return(av>bv?1:av<bv?-1:0)*histState.dir;});
  return rows;
 }
-function animateNums(scope){return; /* .46: no count-up — showed zeros and truncated 9 / 15 to 9 */
+function animateNums(scope){return;  
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  scope.querySelectorAll(".kpi .v,.stat .v").forEach(el=>{
   const m=el.textContent.replace(/,/g,"").match(/([−+-]?)\$?([\d.]+)(%?)/);if(!m||el.dataset.done)return;el.dataset.done=1;
@@ -1961,7 +1958,7 @@ $("trade-modal").addEventListener("click",e=>{if(e.target.id==="trade-modal")clo
 $("trade-prev").addEventListener("click",()=>openTrade(Math.max(0,modalIdx-1)));
 $("trade-next").addEventListener("click",()=>openTrade(Math.min(filteredRows.length-1,modalIdx+1)));
 $("trade-copy").addEventListener("click",()=>{const t=filteredRows[modalIdx];if(t)copyText(JSON.stringify(t,null,2),"Trade copied");});
-/* crosshair + tooltip on line charts */
+ 
 document.addEventListener("pointermove",e=>{
  const svg=e.target.closest?e.target.closest("#chart svg,#main-chart svg"):null,tip=$("chart-tip");
  if(!svg){tip.classList.remove("show");return;}
@@ -1976,7 +1973,7 @@ document.addEventListener("pointermove",e=>{
 document.addEventListener("pointerleave",()=>$("chart-tip").classList.remove("show"),true);
 window.addEventListener("scroll",()=>$("chart-tip").classList.remove("show"),{passive:true});
 document.addEventListener("pointerout",e=>{if(!e.relatedTarget)$("chart-tip").classList.remove("show");});
-/* tabs: aria + hash + keyboard */
+ 
 const tabBtns=[...document.querySelectorAll("#tabs button")];
 tabBtns.forEach((b,i)=>{b.setAttribute("role","tab");b.title="Shortcut "+(i+1);b.addEventListener("click",()=>setTimeout(syncHash,0));});
 (function(){const h=location.hash.slice(1),[tab,qs]=h.split("?");const b=tabBtns.find(x=>x.dataset.tab===tab);if(b)b.click();
@@ -1995,7 +1992,7 @@ document.addEventListener("keydown",e=>{
 });
 })();
 
-/* ===== BOLD V2 .24 layout engine (additive) ===== */
+ 
 (function(){
  const slot=document.getElementById("side-nav-slot"),tabs=document.getElementById("tabs");
  if(slot&&tabs)slot.appendChild(tabs);
@@ -2015,7 +2012,7 @@ document.addEventListener("keydown",e=>{
  if(lastData)render(lastData);
 })();
 
-/* ===== MT5 SIMULATOR .37 (client-side demo; desk trades from snapshot) ===== */
+ 
 (function(){
 const SIM=[
  {s:"XAUUSD",n:"XAU/USD",dec:2,spread:0.30,vol:0.00035,seed:3653.63,contract:100,conv:false},
@@ -2261,7 +2258,7 @@ setInterval(()=>{const t=$("tab-mt5");if((t&&t.classList.contains("active"))||(t
 window.addEventListener("resize",()=>{if(simView==="chart")drawChart();});
 })();
 
-/* ===== LIVE NEWS .40: prominent tape + Overview timeline, fallback marquee ===== */
+ 
 (function(){
 function theme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
 function embed(el,src,config){
@@ -2303,7 +2300,7 @@ function loadTimeline(force){
   feedMode:"symbol",symbol:"OANDA:XAUUSD",isTransparent:false,displayMode:"regular",
   width:"100%",height:"100%",colorTheme:key,locale:"en"});
 }
-/* lighter .51: tape after idle, timeline only on scroll/click */
+ 
 let tlWanted=false;
 function wantTimeline(){if(tlWanted)return;tlWanted=true;const el=$("news-timeline-home");if(el)el.classList.add("loaded");loadTimeline();}
 const loadBtn=$("news-load-btn");if(loadBtn)loadBtn.addEventListener("click",wantTimeline);
@@ -2323,7 +2320,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
 })();
 </script>
 <button type="button" class="home-fab" data-go-home aria-label="Home — back to Overview"><span class="hic" aria-hidden="true">⌂</span>Home</button><script>
-/* Home button .49 — header, brand, floating: back to Overview top, hash #overview */
+ 
 (function(){function goHome(){var b=document.querySelector('#tabs button[data-tab="overview"]');
  if(b)b.click();
  try{history.replaceState(null,"",location.pathname+"#overview");}catch(e){}
@@ -2332,7 +2329,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
  document.querySelectorAll("[data-go-home]").forEach(function(el){
   el.addEventListener("click",goHome);});})();
 </script><script>
-/* Compact clock .50 — UTC/date/session in tooltip, dot = session open/closed */
+ 
 (function(){var c=document.querySelector(".live-clock");if(!c)return;
  function upd(){var d=document.getElementById("live-clock-date"),
   u=document.getElementById("live-clock-utc"),x=document.getElementById("live-clock-session"),
@@ -2343,7 +2340,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
   if(dot)dot.classList.toggle("closed",/closed/i.test(sess));}
  upd();setInterval(upd,1000);})();
 </script><script>
-/* Analog hands .52 Saudi */
+ 
 (function(){var h=document.getElementById("clock-h"),m=document.getElementById("clock-m"),s=document.getElementById("clock-s");if(!h)return;
  var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
  function tick(){var p={};f.formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);
@@ -2354,7 +2351,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
  tick();setInterval(tick,1000);})();
 </script>
 <script>
-/* Refresh-scroll .53: pin top until user interacts (async render shifts) */
+ 
 (function(){if(!window.__aurumInitialLoad)return;var done=false;
  function top(){if(!done)window.scrollTo({top:0,left:0,behavior:"instant"});}
  function cancel(){done=true;window.__aurumInitialLoad=false;}
@@ -2368,7 +2365,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
 </script>
 
 <script>
-/* Audit priority .60 — history/back, Home top, scroll traps, modal, sources */
+ 
 (function(){
  var suppressPush=false,lastTab=null,gestureAt=0;
  ["wheel","touchstart","pointerdown","keydown"].forEach(function(ev){
@@ -2413,9 +2410,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
   if(t.anchor&&window.__wantNewsTimeline)window.__wantNewsTimeline();
   if(scroll)settleScroll(t.tab,t.anchor,Date.now());
  }
- /* user tab clicks create history entries so Back/Forward traverse tabs;
-    programmatic clicks (deep-link restore, Home, keyboard via .click is
-    still a user intent and pushes once) */
+  
  document.querySelectorAll("#tabs button").forEach(function(b){
   b.addEventListener("click",function(){
    var tab=b.dataset.tab,clickedAt=Date.now();
@@ -2423,8 +2418,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
     try{history.pushState({aurumTab:tab},"",location.pathname+"#"+tab);}catch(e){}
    }
    lastTab=tab;
-   /* Home/overview always lands at the very top; other tabs at section top.
-      Runs after the base handler, so it wins the rAF race. */
+    
    settleScroll(tab,null,clickedAt);
   });
  });
@@ -2444,8 +2438,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
   var active=document.querySelector("#tabs button.active");
   if(!active||active.dataset.tab!==t.tab||t.anchor)activateFromUrl(true);
  });
- /* initial deep-link: honour #tab / #market-news section, not just top.
-    Plain load / #overview stays at top (refresh fix .53 preserved). */
+  
  var init=tabFromHash();lastTab=init.tab;
  try{history.replaceState({aurumTab:init.tab},"",location.pathname+location.hash);}catch(e){}
  if(init.tab!=="overview"||init.anchor){
@@ -2454,15 +2447,14 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
   settleScroll(init.tab,init.anchor,0);
   window.addEventListener("load",function(){settleScroll(init.tab,init.anchor,0);});
  }
- /* floating Home never above the trade modal */
+  
  var modal=document.getElementById("trade-modal");
  function syncModal(){document.body.classList.toggle("modal-open",
   !!(modal&&modal.classList.contains("open")));}
  if(modal&&"MutationObserver" in window)
   new MutationObserver(syncModal).observe(modal,{attributes:true,attributeFilter:["class"]});
  syncModal();
- /* scroll traps: TradingView iframes capture wheel/touch. Page scroll is
-    free by default; explicit tap enables chart/news interaction. */
+  
  function guard(wrap,label){
   if(!wrap||wrap.querySelector(".scroll-guard"))return;
   var btn=document.createElement("button");btn.type="button";
@@ -2478,7 +2470,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
  }
  guard(document.querySelector(".tv-wrap"),"Live chart");
  guard(document.getElementById("news-timeline-home"),"Market news headlines");
- /* price source + timestamps, refreshed from the loaded snapshot */
+  
  function sources(){
   var d=(typeof lastData!=="undefined")?lastData:null;if(!d)return;
   var pub=(d.meta&&(d.meta.published_label||d.meta.updated_label))||"";
@@ -2493,7 +2485,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
 </script>
 
 <script>
-/* Website v2.0 FXBlue-style detail .62 */
+ 
 (function(){
  function esc(s){return String(s==null?"—":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function m(v){return v==null?"—":(v<0?"-$":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -2547,7 +2539,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
 </script>
 
 <script>
-/* Website v2.1 FXBlue gaps .63 */
+ 
 (function(){
  function esc(s){return String(s==null?"—":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function m(v){return v==null?"—":(v<0?"-$":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -2575,7 +2567,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
   var cal=document.getElementById("fx21-calendar");
   if(cal&&x.calendar.length){
    var first=new Date(x.calendar[0].date+"T00:00:00");
-   var lead=(first.getDay()+6)%7; /* Mon-first */
+   var lead=(first.getDay()+6)%7;  
    var h='<p class="fx-note">Daily closed-trade <b>net</b> by Saudi close date (gross in tooltip). Sample: '+x.sample+' closed trades. Blank = no closes that day. Calendar sums to the same gross/net totals (builder-asserted).</p><div class="fx-cal">';
    h+=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(s){return '<div class="dow">'+s+'</div>';}).join("");
    for(var i=0;i<lead;i++)h+='<div></div>';
@@ -2642,7 +2634,7 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
 })();
 </script>
 <script>
-/* Mobile fix .64: Home FAB appears only after scrolling (mobile CSS hides it at top) */
+ 
 (function(){var f=document.querySelector(".home-fab");if(!f)return;
  function upd(){f.classList.toggle("show",window.scrollY>500);}
  window.addEventListener("scroll",upd,{passive:true});upd();})();
