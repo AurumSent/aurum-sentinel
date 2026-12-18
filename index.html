@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.39-public">
+<meta name="page-build" content="2026-12-18.40-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.39-public
+   Aurum Sentinel — redesign build 2026-12-18.40-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -857,6 +857,30 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
  #mt5-canvas{height:185px!important}
  .mt5-qrow .sym{font-size:12.5px!important}.mt5-qrow .px{font-size:12px!important}
 }
+
+/* ===== MARKET NEWS VISIBLE .40 ===== */
+.news-bar{max-width:none;margin:14px 22px 0 calc(var(--side) + 22px)}
+.news-bar .lbl{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink)}
+.news-bar .live-dot{width:9px;height:9px;border-radius:50%;background:#D94F30;flex:none;
+ box-shadow:0 0 0 0 rgba(217,79,48,.55);animation:newsPulse 1.6s infinite}
+@keyframes newsPulse{70%{box-shadow:0 0 0 8px rgba(217,79,48,0)}100%{box-shadow:0 0 0 0 rgba(217,79,48,0)}}
+.news-bar .news-jump{margin-left:auto;color:var(--coral-ink);font-weight:800;text-decoration:none;
+ text-transform:none;letter-spacing:0;font-size:12px;white-space:nowrap}
+.news-bar .box{position:relative;height:56px;border:1.5px solid var(--coral);background:var(--surface)}
+.news-fallback{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;
+ font:700 13px var(--sans);color:var(--ink);white-space:nowrap}
+.news-fallback .run{display:inline-block;padding-left:100%;animation:newsRun 22s linear infinite}
+@keyframes newsRun{to{transform:translateX(-100%)}}
+.news-bar .box .tradingview-widget-container,.news-timeline .tradingview-widget-container{
+ position:absolute;inset:0;background:var(--surface)}
+.news-timeline{position:relative}
+.market-news{margin:0 0 18px}
+.market-news h2{margin-bottom:4px}
+.market-news .news-timeline{height:440px}
+@media(max-width:980px){.news-bar{margin:12px 12px 0}}
+@media(max-width:700px){.news-bar{padding:0}.news-bar .lbl{font-size:10.5px}
+ .market-news .news-timeline{height:400px}}
+@media(prefers-reduced-motion:reduce){.news-fallback .run{animation:none;padding-left:12px}}
 </style>
 </head>
 <body><noscript><p style="padding:16px;font-family:sans-serif">Aurum Sentinel track record needs JavaScript to load live demo data.</p></noscript><aside class="sidebar" aria-label="Primary">
@@ -876,9 +900,9 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <div class="meta" id="meta-line">Loading latest record…</div>
 </div></header>
 <div class="ticker" aria-hidden="true"><div class="ticker-in"><div class="ticker-track"><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span></div></div></div>
-<div class="news-bar" aria-label="Live market prices and headlines">
-<div class="lbl">Live market bar · gold first · third-party TradingView feed — headlines are not our prediction or advice</div>
-<div class="box" id="news-tape"></div>
+<div class="news-bar" aria-label="Live market news">
+<div class="lbl"><span class="live-dot"></span><span>Live market news · Gold · Macro · Trump — third-party TradingView headlines, not our prediction or advice</span><a class="news-jump" href="#market-news">All headlines ↓</a></div>
+<div class="box" id="news-tape"><div class="news-fallback"><span class="run">LIVE&nbsp;·&nbsp;Gold (XAU/USD)&nbsp;·&nbsp;EUR/USD&nbsp;·&nbsp;GBP/USD&nbsp;·&nbsp;USD/JPY&nbsp;·&nbsp;USD/CAD&nbsp;·&nbsp;BTC/USD&nbsp;·&nbsp;ETH/USD&nbsp;·&nbsp;US Dollar Index&nbsp;·&nbsp;US 10Y Yield&nbsp;·&nbsp;loading live prices &amp; headlines…</span></div></div>
 </div>
 <div class="wrap">
 <div id="live-note" class="ok" style="display:block">Loading latest record…</div>
@@ -908,6 +932,12 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <button type="button" role="tab" aria-selected="false" data-tab="method">System &amp; method</button>
 </div>
 <section class="tab active" id="tab-overview">
+<div class="panel market-news" id="market-news">
+<h2>Market News — gold, macro &amp; Trump headlines</h2>
+<div class="hint">Realtime third-party headlines from TradingView (free widget): today's gold price drivers, macro and Trump/policy announcements, analyst predictions. External headlines, <b>not Aurum Sentinel predictions or financial advice</b>.</div>
+<div class="news-timeline" id="news-timeline-home"><div class="news-fallback"><span class="run">Loading live market headlines — gold, macro, Trump/policy, forex &amp; crypto…</span></div></div>
+<div class="note" id="news-note">News by TradingView. If headlines stay blank, your network/browser is blocking TradingView — the running bar above and Live charts use the same free feed.</div>
+</div>
 <h2>Equity growth</h2><div class="hint">Account equity and balance, USD — marked at each desk cycle.</div>
 <div id="chart"><p class="note">Loading…</p></div>
 <h2 style="margin-top:18px">Open positions</h2><div class="hint" id="open-hint"></div>
@@ -922,10 +952,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <div class="tv-wrap"><div id="tv-chart" aria-label="TradingView live chart"></div></div>
 <div class="note" id="mkt-note">Live chart by TradingView (free widget). Desk decisions stay hourly; demo simulation, no real funds traded.</div>
 
-<h2 style="margin-top:20px">Market news — gold, macro &amp; Trump headlines</h2>
-<div class="hint">Realtime third-party headlines from TradingView (free widget): today's gold price drivers, macro and Trump/policy news, analyst predictions. These are external headlines, <b>not Aurum Sentinel predictions or financial advice</b> — desk decisions stay hourly and evidence-led.</div>
-<div class="news-timeline" id="news-timeline"></div>
-<div class="note">News by TradingView. Headlines may include third-party forecasts; treat predictions as opinion, not signal.</div>
+<div class="note">Market news headlines (gold, macro &amp; Trump) are on the <b>Overview</b> tab under “Market News”, with the live running bar under the header.</div>
 </section>
 
 <section class="tab" id="tab-mt5">
@@ -1049,7 +1076,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.39-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.40-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1785,21 +1812,28 @@ setInterval(tick,900);
 window.addEventListener("resize",()=>{if(simView==="chart")drawChart();});
 })();
 
-/* ===== LIVE NEWS .37: TradingView ticker tape + timeline (free, lazy) ===== */
+/* ===== LIVE NEWS .40: prominent tape + Overview timeline, fallback marquee ===== */
 (function(){
 function theme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
 function embed(el,src,config){
- if(!el)return;el.innerHTML="";
+ if(!el)return;
+ el.querySelectorAll(".tradingview-widget-container").forEach(n=>n.remove());
+ const fb=el.querySelector(".news-fallback");if(fb)fb.style.display="flex";
  const wrap=document.createElement("div");wrap.className="tradingview-widget-container";
- wrap.style.height="100%";wrap.style.width="100%";
  const inner=document.createElement("div");inner.className="tradingview-widget-container__widget";
  inner.style.height="100%";inner.style.width="100%";wrap.appendChild(inner);
  const sc=document.createElement("script");sc.type="text/javascript";sc.async=true;sc.src=src;
  sc.textContent=JSON.stringify(config);wrap.appendChild(sc);el.appendChild(wrap);
+ let tries=0;const iv=setInterval(()=>{
+  const fr=el.querySelector("iframe");tries++;
+  if(fr){clearInterval(iv);if(fb)fb.style.display="none";}
+  else if(tries>75){clearInterval(iv);
+   if(fb)fb.innerHTML='<span class="run">TradingView feed is blocked or slow on this connection — live headlines cannot load here. Gold · Macro · Trump headlines will appear automatically when the feed connects.</span>';}
+ },200);
 }
-let tapeKey="";
-function loadTape(){
- const key=theme();if(key===tapeKey)return;tapeKey=key;
+let tapeKey="",tlKey="";
+function loadTape(force){
+ const key=theme();if(!force&&key===tapeKey)return;tapeKey=key;
  embed($("news-tape"),"https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js",{
   symbols:[
    {proName:"OANDA:XAUUSD",title:"Gold"},
@@ -1811,24 +1845,23 @@ function loadTape(){
    {proName:"BITSTAMP:ETHUSD",title:"ETH/USD"},
    {proName:"TVC:DXY",title:"US Dollar Index"},
    {proName:"TVC:US10Y",title:"US 10Y Yield"}],
-  showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",
+  showSymbolLogo:true,isTransparent:false,displayMode:"adaptive",
   colorTheme:key,locale:"en"});
 }
-let tlKey="";
-function loadTimeline(){
- const tab=$("tab-charts");if(!tab||!tab.classList.contains("active"))return;
- const key=theme();if(key===tlKey)return;tlKey=key;
- embed($("news-timeline"),"https://s3.tradingview.com/external-embedding/embed-widget-timeline.js",{
-  feedMode:"market",market:"forex",isTransparent:true,displayMode:"regular",
+function loadTimeline(force){
+ const key=theme();if(!force&&key===tlKey)return;tlKey=key;
+ embed($("news-timeline-home"),"https://s3.tradingview.com/external-embedding/embed-widget-timeline.js",{
+  feedMode:"market",market:"forex",isTransparent:false,displayMode:"regular",
   width:"100%",height:"100%",colorTheme:key,locale:"en"});
 }
-/* lazy: tape after first paint/idle; timeline only when charts tab opens */
-if("requestIdleCallback" in window)requestIdleCallback(loadTape,{timeout:2500});
-else setTimeout(loadTape,1200);
-document.querySelectorAll('#tabs button[data-tab="charts"]').forEach(b=>
- b.addEventListener("click",()=>setTimeout(loadTimeline,60)));
+/* immediate load — news must be visible on first screen, no idle/tab delay */
+loadTape();loadTimeline();
+const jump=document.querySelector(".news-jump");
+if(jump)jump.addEventListener("click",e=>{e.preventDefault();
+ const b=document.querySelector('#tabs button[data-tab="overview"]');if(b)b.click();
+ setTimeout(()=>{const m=$("market-news");if(m)m.scrollIntoView({behavior:"smooth",block:"start"});},80);});
 const tb=$("theme-btn");
-if(tb)tb.addEventListener("click",()=>setTimeout(()=>{loadTape();loadTimeline();},350));
+if(tb)tb.addEventListener("click",()=>setTimeout(()=>{loadTape(true);loadTimeline(true);},350));
 })();
 </script>
 </body>
