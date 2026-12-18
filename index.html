@@ -736,6 +736,16 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
  .mt5-entry{padding:12px 14px}.mt5-entry .go{padding:9px 12px}
  #mt5-canvas{height:220px}
 }
+
+/* ===== LIVE NEWS BAR .37 (TradingView free widgets) ===== */
+.news-bar{max-width:1120px;margin:12px auto 0;padding:0 22px}
+.news-bar .lbl{font:800 10px var(--sans);letter-spacing:.09em;text-transform:uppercase;
+ color:var(--muted);margin:0 2px 5px}
+.news-bar .box{height:48px;overflow:hidden;border-radius:12px;border:1px solid var(--rule-soft);
+ background:var(--surface)}
+.news-timeline{height:420px;border-radius:14px;overflow:hidden;border:1px solid var(--rule-soft);
+ background:var(--surface);margin-top:10px}
+@media(max-width:700px){.news-bar{padding:0 12px}.news-timeline{height:380px}}
 </style>
 </head>
 <body><noscript><p style="padding:16px;font-family:sans-serif">Aurum Sentinel track record needs JavaScript to load live demo data.</p></noscript><aside class="sidebar" aria-label="Primary">
@@ -755,6 +765,10 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 <div class="meta" id="meta-line">Loading latest record…</div>
 </div></header>
 <div class="ticker" aria-hidden="true"><div class="ticker-in"><div class="ticker-track"><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span></div></div></div>
+<div class="news-bar" aria-label="Live market prices and headlines">
+<div class="lbl">Live market bar · gold first · third-party TradingView feed — headlines are not our prediction or advice</div>
+<div class="box" id="news-tape"></div>
+</div>
 <div class="wrap">
 <div id="live-note" class="ok" style="display:block">Loading latest record…</div>
 
@@ -796,6 +810,11 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 <div class="panel" id="sessions-panel" style="margin:14px 0"><h3 style="margin:0 0 8px">Market sessions</h3><div class="hint">Free session clock — Saudi Time, updates every minute. FX/gold sessions; weekends closed.</div><div id="sessions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px"></div></div>
 <div class="tv-wrap"><div id="tv-chart" aria-label="TradingView live chart"></div></div>
 <div class="note" id="mkt-note">Live chart by TradingView (free widget). Desk decisions stay hourly; demo simulation, no real funds traded.</div>
+
+<h2 style="margin-top:20px">Market news — gold, macro &amp; Trump headlines</h2>
+<div class="hint">Realtime third-party headlines from TradingView (free widget): today's gold price drivers, macro and Trump/policy news, analyst predictions. These are external headlines, <b>not Aurum Sentinel predictions or financial advice</b> — desk decisions stay hourly and evidence-led.</div>
+<div class="news-timeline" id="news-timeline"></div>
+<div class="note">News by TradingView. Headlines may include third-party forecasts; treat predictions as opinion, not signal.</div>
 </section>
 
 <section class="tab" id="tab-mt5">
@@ -1621,6 +1640,52 @@ function tick(){
 renderQuotes();renderMine();renderDesk();
 setInterval(tick,900);
 window.addEventListener("resize",()=>{if(simView==="chart")drawChart();});
+})();
+
+/* ===== LIVE NEWS .37: TradingView ticker tape + timeline (free, lazy) ===== */
+(function(){
+function theme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
+function embed(el,src,config){
+ if(!el)return;el.innerHTML="";
+ const wrap=document.createElement("div");wrap.className="tradingview-widget-container";
+ wrap.style.height="100%";wrap.style.width="100%";
+ const inner=document.createElement("div");inner.className="tradingview-widget-container__widget";
+ inner.style.height="100%";inner.style.width="100%";wrap.appendChild(inner);
+ const sc=document.createElement("script");sc.type="text/javascript";sc.async=true;sc.src=src;
+ sc.textContent=JSON.stringify(config);wrap.appendChild(sc);el.appendChild(wrap);
+}
+let tapeKey="";
+function loadTape(){
+ const key=theme();if(key===tapeKey)return;tapeKey=key;
+ embed($("news-tape"),"https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js",{
+  symbols:[
+   {proName:"OANDA:XAUUSD",title:"Gold"},
+   {proName:"FX:EURUSD",title:"EUR/USD"},
+   {proName:"FX:GBPUSD",title:"GBP/USD"},
+   {proName:"FX:USDJPY",title:"USD/JPY"},
+   {proName:"FX:USDCAD",title:"USD/CAD"},
+   {proName:"BITSTAMP:BTCUSD",title:"BTC/USD"},
+   {proName:"BITSTAMP:ETHUSD",title:"ETH/USD"},
+   {proName:"TVC:DXY",title:"US Dollar Index"},
+   {proName:"TVC:US10Y",title:"US 10Y Yield"}],
+  showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",
+  colorTheme:key,locale:"en"});
+}
+let tlKey="";
+function loadTimeline(){
+ const tab=$("tab-charts");if(!tab||!tab.classList.contains("active"))return;
+ const key=theme();if(key===tlKey)return;tlKey=key;
+ embed($("news-timeline"),"https://s3.tradingview.com/external-embedding/embed-widget-timeline.js",{
+  feedMode:"market",market:"forex",isTransparent:true,displayMode:"regular",
+  width:"100%",height:"100%",colorTheme:key,locale:"en"});
+}
+/* lazy: tape after first paint/idle; timeline only when charts tab opens */
+if("requestIdleCallback" in window)requestIdleCallback(loadTape,{timeout:2500});
+else setTimeout(loadTape,1200);
+document.querySelectorAll('#tabs button[data-tab="charts"]').forEach(b=>
+ b.addEventListener("click",()=>setTimeout(loadTimeline,60)));
+const tb=$("theme-btn");
+if(tb)tb.addEventListener("click",()=>setTimeout(()=>{loadTape();loadTimeline();},350));
 })();
 </script>
 </body>
