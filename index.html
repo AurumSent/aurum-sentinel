@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.38-public">
+<meta name="page-build" content="2026-12-18.39-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.38-public
+   Aurum Sentinel — redesign build 2026-12-18.39-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -1049,7 +1049,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.38-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.39-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1587,7 +1587,7 @@ function seedFromSnapshot(){
    if(!x.hist.length)x.hist=bars.slice(-90).map(b=>b[4]);
   }
   if(d.live&&d.live.positions){const lp=d.live.positions.find(p=>p.symbol===x.s);if(lp&&lp.price)seed=lp.price;}
-  if(seed&&seed>0){x.px+=seed-x.anchor;x.anchor=seed;if(!x.hist.length)x.hist=[seed];}
+  if(seed&&seed>0){x.anchor=seed;x.px=seed;x.prev=seed;if(!x.hist.length)x.hist=[seed];else x.hist.push(seed);}
  });
 }
 function renderQuotes(){
@@ -1629,13 +1629,13 @@ function drawChart(){
  ctx.beginPath();ctx.moveTo(6,Y(x.px));ctx.lineTo(W-64,Y(x.px));ctx.stroke();ctx.setLineDash([]);
 }
 function acctLines(balance,equity,margin,free){
- const lvl=margin>0?(equity/margin*100).toFixed(2):"0.00";
+ const lvl=margin>0?mtMoney(equity/margin*100):"—";
  return '<div class="mt5-acct-lines">'+
  '<div class="row"><span class="l">Balance:</span><span class="v">'+mtMoney(balance)+'</span></div>'+
  '<div class="row"><span class="l">Equity:</span><span class="v">'+mtMoney(equity)+'</span></div>'+
  '<div class="row"><span class="l">Margin:</span><span class="v">'+mtMoney(margin)+'</span></div>'+
  '<div class="row"><span class="l">Free Margin:</span><span class="v">'+mtMoney(free)+'</span></div>'+
- '<div class="row"><span class="l">Margin Level (%):</span><span class="v">'+mtMoney(parseFloat(lvl))+'</span></div></div>';
+ '<div class="row"><span class="l">Margin Level (%):</span><span class="v">'+lvl+'</span></div></div>';
 }
 function sumHtml(t){
  return '<div class="mt5-float-top"><span class="amt'+(t.floating<0?" neg":"")+'">'+
@@ -1675,25 +1675,38 @@ function renderDesk(){
   const x=bySym[o.symbol],fl=o.live_floating!==undefined?o.live_floating:o.floating;
   const px=o.live_price!==undefined?o.live_price:o.mark;
   return '<div class="mt5-card"><div class="top"><span class="sym">'+o.symbol+
-   ' <span class="mt5-dir-'+o.direction+'">'+o.direction+'</span> <span class="mt5-lot'+(o.direction==="sell"?" sell":"")+'">'+o.lot+'</span></span>'+
+   ' <span class="mt5-dir-'+o.direction+'">'+o.direction+'</span> <span class="mt5-lot'+(o.direction==="sell"?" sell":"")+'">'+o.lot.toFixed(2)+'</span></span>'+
    '<span class="mt5-pl'+(fl<0?" neg":"")+'">'+mtMoney(fl)+'</span></div>'+
    '<div class="mt5-meta">'+price(o.symbol,o.entry)+' → '+price(o.symbol,px)+
    (o.sl?' · SL '+price(o.symbol,o.sl):'')+' · '+esc(o.opened)+'</div></div>';
  }).join(""):'<div class="mt5-empty">Desk is flat — no open positions.</div>')+
  '';
  const da=$("mt5-desk-acct");
- if(da){const bal=d.kpis.balance,eq=bal+Math.round(flSum*100)/100;
-  da.innerHTML='<div class="mt5-float-top"><span class="amt'+(flSum<0?" neg":"")+'">'+
-   mtMoney(Math.round(flSum*100)/100)+' USD</span>'+
+ if(da){const bal=d.kpis.balance;
+  const fl=Math.round((d.live?d.live.floating:flSum)*100)/100;
+  const eq=d.live?d.live.equity:Math.round((bal+fl)*100)/100;
+  const mg=Math.round(open.reduce((a2,o)=>{const x=bySym[o.symbol];if(!x)return a2;
+   const px=o.live_price!==undefined?o.live_price:o.mark;
+   let n=o.lot*x.contract*px;if(x.conv)n/=px;return a2+n/100;},0)*100)/100;
+  da.innerHTML='<div class="mt5-float-top"><span class="amt'+(fl<0?" neg":"")+'">'+
+   mtMoney(fl)+' USD</span>'+
    '<button type="button" class="plus" id="mt5-plus" aria-label="New demo trade">+</button></div>'+
-   acctLines(bal,eq,0,eq)+
-   '<div class="mt5-note-line">Paper simulation, hourly decisions, no real funds. Margin n/a on desk.</div>';
+   acctLines(bal,eq,mg,Math.round((eq-mg)*100)/100)+
+   '<div class="mt5-note-line">'+(d.live?'Live mark '+esc(String(d.live.marked_label).replace(/ Riyadh$/,''))+' Saudi Time — same basis as headline Equity (live). Desk hourly: floating '+mtSigned(d.kpis.floating)+' · equity '+mtMoney(d.kpis.equity)+'. ':'Desk hourly mark — same basis as headline KPIs. ')+
+   'Margin indicative at 1:100 (paper desk has no broker margin account). Paper simulation, hourly decisions, no real funds.</div>';
   const pb=$("mt5-plus");if(pb)pb.onclick=()=>showView("quotes");}
  const closed=(d.closed||[]).slice().reverse();
- cd.innerHTML=closed.length?closed.map(o=>{
+ const netSum=Math.round(closed.reduce((a2,o)=>a2+o.net,0)*100)/100;
+ const openSlip=(d.costs&&d.costs.slippage_open)||0;
+ const resid=Math.round((d.kpis.balance-((d.meta.start_balance||10000)+netSum-openSlip))*100)/100;
+ const closedHead='<div class="mt5-note-line">'+closed.length+' closed · profit shown <b>net after costs</b> · net total '+mtSigned(netSum)+
+  ' · start '+mtMoney(d.meta.start_balance||10000)+' '+mtSigned(netSum)+' − open-trade slippage '+mtMoney(openSlip)+
+  (resid?' '+mtSigned(resid)+' rounding':'')+' = balance '+mtMoney(d.kpis.balance)+
+  '. KPI wins/losses ('+d.kpis.wins+'W/'+d.kpis.losses+'L) count gross profit before costs.</div>';
+ cd.innerHTML=closed.length?closedHead+closed.map(o=>{
   const x=bySym[o.symbol];
   return '<div class="mt5-card"><div class="top"><span class="sym">'+o.symbol+
-   ' <span class="mt5-dir-'+o.direction+'">'+o.direction+'</span> <span class="mt5-lot'+(o.direction==="sell"?" sell":"")+'">'+o.lot+'</span></span>'+
+   ' <span class="mt5-dir-'+o.direction+'">'+o.direction+'</span> <span class="mt5-lot'+(o.direction==="sell"?" sell":"")+'">'+o.lot.toFixed(2)+'</span></span>'+
    '<span class="mt5-pl'+(o.net<0?" neg":"")+'">'+mtMoney(o.net)+'</span></div>'+
    '<div class="mt5-meta">'+price(o.symbol,o.entry)+' → '+price(o.symbol,o.exit)+
    ' · '+esc(o.exit_reason||"")+' · '+esc(o.closed)+'</div></div>';
