@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://s3.tradingview.com; style-src 'unsafe-inline'; connect-src https://zvtuokfidksyyeazyvwl.supabase.co; frame-src https://www.tradingview.com https://s.tradingview.com; img-src data: https://www.tradingview.com; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Aurum Sentinel — live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds.">
 <meta name="theme-color" content="#0B3D2E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%232D493B%27/%3E%3Cpath d=%27M14 44 L26 26 L34 36 L50 18%27 fill=%27none%27 stroke=%27%23FF7F50%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%230B3D2E%22%2F%3E%3Cpath%20d%3D%22M24%205%20L38%2010.5%20V24%20C38%2033.5%2032%2040%2024%2043%20C16%2040%2010%2033.5%2010%2024%20V10.5%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23D9A441%22%20stroke-width%3D%222.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%2033%20L24%2016%20L32%2033%20M19.5%2027%20H28.5%22%20fill%3D%22none%22%20stroke%3D%22%23F7F1E3%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2212.5%22%20r%3D%221.9%22%20fill%3D%22%23D9A441%22%2F%3E%3C%2Fsvg%3E">
 <link rel="canonical" href="https://aurumsent.github.io/aurum-sentinel/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aurum Sentinel">
@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.56-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=true;window.scrollTo(0,0);</script>
+<meta name="page-build" content="2026-12-18.57-public"><script>/* Refresh-scroll .53: manual restoration, start at top */try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}window.__aurumInitialLoad=true;window.scrollTo(0,0);</script>
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.56-public
+   Aurum Sentinel — redesign build 2026-12-18.57-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -1078,15 +1078,66 @@ html[data-theme="dark"]{--faint:#A9B8A4}
  .header-top .live-clock .lc-main{font-size:12.5px}
  .header-top .theme-btn{margin-left:8px!important;padding:9px 11px;font-size:9.5px}
 }
+
+/* ===== Branding + colour audit + Refresh .57 ===== */
+.brand-mark{flex:none;display:block}
+.side-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.side-brand .brand-mark{width:48px;height:48px}
+.side-brand .brand-word{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#F0C978}
+.side-brand .brand-name{font-family:var(--serif);font-size:27px;line-height:1.05;color:#F7F1E3}
+.side-brand .brand-tag{font-family:var(--sans);font-size:10.5px;letter-spacing:.06em;color:rgba(247,241,227,.92)}
+.header-top .eyebrow{display:flex;align-items:center;gap:11px;overflow:visible}
+.header-top .eyebrow::before{content:none}
+.header-top .brand-mark{width:38px;height:38px}
+.nameboard{display:flex;flex-direction:column;gap:2px;line-height:1.15;min-width:0}
+.nameboard .nb-name{font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#F7F1E3;white-space:nowrap}
+.nameboard .nb-tag{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#F0C978;white-space:nowrap}
+/* clock cream/gold both modes */
+header .live-clock .lc-main,html[data-theme="dark"] header .live-clock .lc-main{color:#F7F1E3!important}
+header .live-clock .lc-main small,html[data-theme="dark"] header .live-clock .lc-main small{color:#F0C978!important;opacity:1!important}
+/* muted-on-dark lighter */
+.sidebar .tabs button{color:rgba(247,241,227,.92)}
+.side-foot{color:rgba(247,241,227,.92)}
+/* gold-on-cream small text -> bronze; MT5 secondary grey raised */
+:root{--coral-ink:#7A4A0E}
+html[data-theme="dark"]{--coral-ink:#F0C978}
+.mt5-phone{--mt-mut:#4E6253}
+html[data-theme="dark"] .mt5-phone{--mt-mut:#BCCDB4}
+/* dark pill border/focus, far right (order/margins from .56 kept) */
+.header-top .theme-btn{background:rgba(247,241,227,.12);border:1.5px solid rgba(240,201,120,.7);color:#F7F1E3}
+.header-top .theme-btn:hover{background:rgba(247,241,227,.2);border-color:#F0C978}
+.header-top .theme-btn:focus-visible{outline:3px solid #D9A441;outline-offset:2px}
+/* theme transition sync */
+html.theming body,html.theming header .wrap,html.theming .panel,html.theming .kpi,
+html.theming .hero-tile,html.theming .chart-card,html.theming .sidebar,
+html.theming td,html.theming th{transition:background-color .25s ease,color .25s ease,border-color .25s ease!important}
+/* Refresh: original gold button, both modes, never grey/small */
+.status-row{align-items:center}
+.refresh-btn,html[data-theme="dark"] .refresh-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;
+ width:auto!important;min-height:44px;padding:11px 24px!important;margin:0!important;flex:none;
+ background:linear-gradient(180deg,#E7BC63,#D9A441)!important;border:1.5px solid #B9862F!important;
+ color:#0B3D2E!important;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+ border-radius:999px;cursor:pointer;opacity:1!important;box-shadow:0 8px 20px -8px rgba(217,164,65,.9)}
+.refresh-btn:hover{background:linear-gradient(180deg,#F0C978,#DFAF4E)!important;transform:translateY(-1px)}
+.refresh-btn:active{transform:scale(.97)}
+.refresh-btn:focus-visible{outline:3px solid #F7F1E3;outline-offset:2px;box-shadow:0 0 0 5px rgba(217,164,65,.65)}
+.refresh-btn:disabled{opacity:1!important;cursor:wait;background:linear-gradient(180deg,#E7BC63,#D9A441)!important;color:#0B3D2E!important;transform:none}
+.refresh-btn.loading .spin{animation:spin .85s linear infinite}
+@media(max-width:700px){
+ .header-top .brand-mark{width:32px;height:32px}
+ .nameboard .nb-name{font-size:10px;letter-spacing:.2em}
+ .nameboard .nb-tag{display:none}
+ .refresh-btn{min-height:44px;padding:11px 18px!important;font-size:11.5px}
+}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation frozen until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
-<button type="button" class="side-brand" data-go-home aria-label="Home — back to Overview"><small>Aurum Sentinel</small>Track<br>Record</button>
+<button type="button" class="side-brand" data-go-home aria-label="Home — back to Overview"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L40 9 V24 C40 35 33 42.5 24 46 C15 42.5 8 35 8 24 V9 Z" fill="#0B3D2E" stroke="#D9A441" stroke-width="2.4" stroke-linejoin="round"/><path d="M15.5 34 L24 15 L32.5 34 M19.2 27.5 H28.8" fill="none" stroke="#F7F1E3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.5" r="2" fill="#D9A441"/></svg><span class="brand-word">Aurum Sentinel</span><span class="brand-name">Track<br>Record</span><span class="brand-tag">Evidence-led demo desk</span></button>
 <div id="side-nav-slot"></div>
 <div class="side-foot">Demo simulation<br>No real funds<br>Evidence over hype</div>
 </aside>
 <header><div class="wrap">
-<div class="header-top"><div class="eyebrow">Aurum Sentinel &nbsp;·&nbsp; Est. 2026</div><div class="live-clock" role="timer" aria-label="Live clock, Saudi Time"><svg class="analog" viewBox="0 0 48 48" aria-hidden="true"><circle class="face" cx="24" cy="24" r="21"/><g class="ticks"><line class="tick" x1="24" y1="5" x2="24" y2="9"/><line class="tick" x1="43" y1="24" x2="39" y2="24"/><line class="tick" x1="24" y1="43" x2="24" y2="39"/><line class="tick" x1="5" y1="24" x2="9" y2="24"/></g><line id="clock-h" class="hand-h" x1="24" y1="24" x2="24" y2="14"/><line id="clock-m" class="hand-m" x1="24" y1="24" x2="24" y2="9"/><line id="clock-s" class="hand-s" x1="24" y1="27" x2="24" y2="7"/><circle class="pin" cx="24" cy="24" r="2.2"/></svg><span class="lc-dot" aria-hidden="true"></span><span class="lc-main"><span id="live-clock-saudi">--:--:--</span><small>Saudi</small></span><span class="lc-sub"><span id="live-clock-date"></span><br><span id="live-clock-utc">--:--:-- UTC</span> · <span id="live-clock-session"></span></span></div>
+<div class="header-top"><div class="eyebrow"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L40 9 V24 C40 35 33 42.5 24 46 C15 42.5 8 35 8 24 V9 Z" fill="#0B3D2E" stroke="#D9A441" stroke-width="2.4" stroke-linejoin="round"/><path d="M15.5 34 L24 15 L32.5 34 M19.2 27.5 H28.8" fill="none" stroke="#F7F1E3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.5" r="2" fill="#D9A441"/></svg><span class="nameboard"><span class="nb-name">Aurum Sentinel</span><span class="nb-tag">Est. 2026 · Evidence-led demo desk</span></span></div><div class="live-clock" role="timer" aria-label="Live clock, Saudi Time"><svg class="analog" viewBox="0 0 48 48" aria-hidden="true"><circle class="face" cx="24" cy="24" r="21"/><g class="ticks"><line class="tick" x1="24" y1="5" x2="24" y2="9"/><line class="tick" x1="43" y1="24" x2="39" y2="24"/><line class="tick" x1="24" y1="43" x2="24" y2="39"/><line class="tick" x1="5" y1="24" x2="9" y2="24"/></g><line id="clock-h" class="hand-h" x1="24" y1="24" x2="24" y2="14"/><line id="clock-m" class="hand-m" x1="24" y1="24" x2="24" y2="9"/><line id="clock-s" class="hand-s" x1="24" y1="27" x2="24" y2="7"/><circle class="pin" cx="24" cy="24" r="2.2"/></svg><span class="lc-dot" aria-hidden="true"></span><span class="lc-main"><span id="live-clock-saudi">--:--:--</span><small>Saudi</small></span><span class="lc-sub"><span id="live-clock-date"></span><br><span id="live-clock-utc">--:--:-- UTC</span> · <span id="live-clock-session"></span></span></div>
 <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Toggle dark or light mode"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></div>
 <h1>Track Record<span class="badge">Demo trading</span></h1>
 <div class="status-row"><div class="updated-pill" id="updated-pill"><span class="dot"></span><span id="updated-text">Loading latest record…</span></div>
@@ -1293,7 +1344,7 @@ html[data-theme="dark"]{--faint:#A9B8A4}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.56-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="meta-footer" id="meta-line">Loading latest record…</div><div class="note" style="text-align:center">Page build 2026-12-18.57-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1656,7 +1707,7 @@ refreshBtn.addEventListener("click",async()=>{
 (function(){
   const btn=$("theme-btn"),label=$("theme-label"),icon=$("theme-icon");
   function apply(t,persist){
-    document.documentElement.setAttribute("data-theme",t);
+    document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("theming");setTimeout(()=>document.documentElement.classList.remove("theming"),300);
     btn.setAttribute("aria-pressed",t==="dark"?"true":"false");
     label.textContent=t==="dark"?"Light mode":"Dark mode";
     icon.textContent=t==="dark"?"☀":"☾";
