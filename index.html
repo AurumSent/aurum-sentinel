@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.50-public">
+<meta name="page-build" content="2026-12-18.51-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.50-public
+   Aurum Sentinel — redesign build 2026-12-18.51-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -81,7 +81,7 @@ header .wrap::before{
     radial-gradient(38% 46% at 78% 18%, rgba(217,164,65,.34), transparent 70%),
     radial-gradient(42% 52% at 12% 88%, rgba(122,168,138,.30), transparent 70%),
     radial-gradient(30% 38% at 55% 110%, rgba(255,181,154,.20), transparent 70%);
-  animation:mesh 16s var(--ease) infinite alternate;
+  
 }
 header .wrap::after{
   content:""; position:absolute; right:-150px; top:-190px; width:460px; height:460px;
@@ -91,8 +91,6 @@ header .wrap::after{
   -webkit-mask-image:radial-gradient(circle,#000 30%,transparent 72%);
           mask-image:radial-gradient(circle,#000 30%,transparent 72%);
 }
-@keyframes mesh{
-  from{transform:translate3d(-2%,-1%,0) scale(1)}
   to  {transform:translate3d(2.5%,2%,0) scale(1.07)}
 }
 .header-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
@@ -114,8 +112,7 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
 .updated-pill .dot{position:relative;width:10px;height:10px;border-radius:50%;flex:none;
   background:radial-gradient(circle at 35% 32%,#FFD9C7,var(--coral) 62%,#D8542A);
   box-shadow:0 0 0 3px rgba(217,164,65,.22),0 0 14px rgba(217,164,65,.75);
-  animation:orb 2.6s var(--ease) infinite}
-@keyframes orb{0%,100%{box-shadow:0 0 0 3px rgba(217,164,65,.22),0 0 12px rgba(217,164,65,.65)}
+  }
   50%{box-shadow:0 0 0 6px rgba(217,164,65,.10),0 0 20px rgba(217,164,65,.95)}}
 
 /* buttons: micro-interactions */
@@ -140,18 +137,11 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
 .theme-btn:active{transform:scale(.96)}
 .checked-line{display:none;margin-top:16px;font-size:13px;font-weight:600;color:var(--forest-3);
   background:#F7F1E3;border-left:4px solid var(--coral);border-radius:8px;padding:11px 15px}
-.checked-line.show{display:block;animation:rise .3s var(--ease-out)}
+.checked-line.show{display:block;}
 
 /* symbol ticker strip */
-.ticker{max-width:1120px;margin:14px auto 0;padding:0 22px}
-.ticker-in{display:flex;gap:0;overflow:hidden;border:1px solid var(--hair);border-radius:999px;
   background:rgba(251,246,233,.72);backdrop-filter:blur(6px)}
-.ticker-track{display:flex;flex:none;gap:0;animation:tick 38s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
-.ticker span{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;
   text-transform:uppercase;color:var(--muted);padding:8px 20px;white-space:nowrap;border-right:1px solid var(--hair)}
-.ticker b{color:var(--coral-ink);font-weight:700}
-@keyframes tick{to{transform:translateX(-50%)}}
 
 /* ---------- Panels & cards ---------- */
 #live-note{display:none;font-size:13px;color:var(--muted);margin:20px 0 0;padding:12px 16px;
@@ -176,7 +166,7 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
 .kpis{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin:16px 0 4px}
 .kpi{grid-column:span 4;position:relative;overflow:hidden;background:var(--surface);
   border:1px solid var(--rule-soft);border-radius:14px;box-shadow:var(--shadow);
-  padding:20px 22px 17px;animation:rise .55s var(--ease-out) both;
+  padding:20px 22px 17px;
   transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out),border-color .22s}
 .kpi:nth-child(1){animation-delay:.02s}.kpi:nth-child(2){animation-delay:.07s}
 .kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.17s}
@@ -190,7 +180,6 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
 .kpi .l{font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.22em}
 .kpi .v{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-.018em;margin-top:7px;line-height:1.12}
 .kpi .s{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ---------- Tabs: sticky command bar ---------- */
 .tabs{position:sticky;top:12px;z-index:40;display:flex;gap:4px;margin-top:26px;flex-wrap:wrap;
@@ -203,8 +192,7 @@ h1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em
 .tabs button:active{transform:scale(.96)}
 .tabs button.active{color:var(--forest-3);background:var(--coral);box-shadow:0 6px 16px -6px rgba(217,164,65,.9)}
 .tab{display:none;padding:30px 2px 10px;margin-bottom:16px;overflow-x:auto}
-.tab.active{display:block;animation:tabin .32s var(--ease-out)}
-@keyframes tabin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.tab.active{display:block;}
 .tab h2{color:var(--forest-2);font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:-.014em;margin-bottom:4px}
 .tab h2::after{content:"";display:block;width:56px;height:3px;border-radius:2px;margin-top:9px;
   background:linear-gradient(90deg,var(--coral),var(--coral-soft))}
@@ -281,7 +269,6 @@ html[data-theme="dark"] body{background:
   radial-gradient(1100px 520px at 85% -120px, rgba(217,164,65,.12), transparent 60%),
   radial-gradient(900px 600px at -10% 240px, rgba(122,168,138,.10), transparent 55%),
   linear-gradient(180deg,var(--paper),var(--paper-2));background-attachment:fixed}
-html[data-theme="dark"] .ticker-in{background:rgba(27,46,35,.8)}
 html[data-theme="dark"] .tab h2{color:#F7F1E3}
 html[data-theme="dark"] tbody tr:nth-child(even) td{background:rgba(247,241,227,.03)}
 html[data-theme="dark"] tbody tr:hover td{background:#24402F}
@@ -304,7 +291,6 @@ html[data-theme="dark"] a{color:var(--coral-soft)}
   .badge{display:block;width:max-content;margin:12px 0 0}
   .refresh-btn{margin-left:0}
   .wrap{padding:0 14px 56px}
-  .ticker{padding:0 12px}
   .kpi{grid-column:span 6;padding:16px}
   .kpi .v{font-size:23px}
   .panel{padding:18px}
@@ -320,7 +306,6 @@ html[data-theme="dark"] a{color:var(--coral-soft)}
   html{scroll-behavior:auto}
 }
 @media print{
-  .tabs,.refresh-btn,.theme-btn,.ticker{display:none!important}
   body{background:#fff}
   .panel,.kpi,.chart-card,#chart,table{box-shadow:none}
   .tab{display:block!important}
@@ -342,7 +327,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:focus-visible{outline-of
 .chart-tip{position:fixed;z-index:80;pointer-events:none;max-width:280px;padding:8px 11px;border-radius:9px;background:var(--forest-3);color:#F7F1E3;font-size:12px;line-height:1.45;box-shadow:0 14px 30px -12px rgba(0,0,0,.55);opacity:0;transition:opacity .12s}
 .chart-tip.show{opacity:1}.crosshair{stroke:var(--coral);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
 .trade-modal{display:none;position:fixed;inset:0;z-index:70;background:rgba(21,38,29,.68);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px}
-.trade-modal.open{display:flex}.trade-card{background:var(--surface);color:var(--ink);border-top:3px solid var(--coral);border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:26px;box-shadow:var(--shadow-lift);animation:rise .3s var(--ease-out)}
+.trade-modal.open{display:flex}.trade-card{background:var(--surface);color:var(--ink);border-top:3px solid var(--coral);border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:26px;box-shadow:var(--shadow-lift);}
 .trade-card h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 4px}.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:18px 0}
 .trade-grid div{border-bottom:1px solid var(--rule-soft);padding-bottom:8px}.trade-grid span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}.trade-grid b{font-size:15px}
 .modal-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:90;background:var(--forest-3);color:#F7F1E3;padding:11px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
@@ -357,8 +342,7 @@ body{background:linear-gradient(180deg,var(--paper),var(--paper-2))}
  background:radial-gradient(420px 300px at 20% 0%,rgba(217,164,65,.34),transparent 65%),linear-gradient(175deg,#24402F,#16261D 72%);
  display:flex;flex-direction:column;gap:18px;box-shadow:18px 0 44px -28px rgba(22,38,29,.8)}
 .side-brand{font-family:var(--serif);font-size:27px;line-height:1.05}.side-brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
-.side-orb{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FFE3D3,var(--coral) 42%,#0B3D2E 78%);box-shadow:0 0 0 8px rgba(217,164,65,.14),0 18px 34px -14px rgba(217,164,65,.8);animation:orbPulse 3.2s ease-in-out infinite}
-@keyframes orbPulse{50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(217,164,65,.08),0 18px 34px -14px rgba(217,164,65,.8)}}
+.side-orb{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FFE3D3,var(--coral) 42%,#0B3D2E 78%);box-shadow:0 0 0 8px rgba(217,164,65,.14),0 18px 34px -14px rgba(217,164,65,.8);}
 .sidebar .tabs{position:static;display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none}
 .sidebar .tabs button{text-align:left;justify-content:flex-start;padding:12px 14px;border-radius:12px;color:rgba(247,241,227,.78);font-size:12px;letter-spacing:.08em}
 .sidebar .tabs button:hover{background:rgba(247,241,227,.10);color:#FFF9EE}
@@ -368,7 +352,6 @@ header{margin-left:var(--side);padding:22px 34px 8px;background:none}
 header .wrap,body>.wrap{max-width:1440px;margin:0 auto}
 body>.wrap{margin-left:calc(var(--side) + max(0px,(100vw - var(--side) - 1440px)/2));padding:10px 34px 70px}
 header h1{font-size:clamp(34px,4vw,54px)}
-.ticker{margin-left:var(--side)}
 .hero{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:16px;margin:20px 0}
 .hero-main{grid-row:span 2;border-radius:26px;padding:30px;color:#F7F1E3;position:relative;overflow:hidden;
  background:radial-gradient(560px 320px at 88% 0%,rgba(217,164,65,.55),transparent 62%),linear-gradient(145deg,#0B3D2E,#16261D)}
@@ -385,11 +368,9 @@ header h1{font-size:clamp(34px,4vw,54px)}
 @media(max-width:980px){.sidebar{inset:auto 0 0 0;width:auto;height:68px;padding:8px 10px;flex-direction:row;align-items:center}
  .side-brand,.side-orb,.side-foot{display:none}.sidebar .tabs{flex-direction:row;overflow-x:auto;width:100%}
  .sidebar .tabs button{white-space:nowrap;padding:10px 12px}
- header,.ticker{margin-left:0}body>.wrap{margin-left:auto;padding:10px 16px 96px}
  .hero{grid-template-columns:1fr 1fr}.hero-main{grid-column:span 2}.kpi,.kpi:first-child{grid-column:span 6}}
 @media(max-width:560px){.hero{grid-template-columns:1fr}.hero-main{grid-column:span 1}.kpi,.kpi:first-child{grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){.side-orb{animation:none}}
-@media print{.sidebar{display:none}header,body>.wrap,.ticker{margin-left:0}}
 
 /* ===== MOBILE .26: phone-first (390px tested layout rules) ===== */
 @media(max-width:700px){
@@ -407,7 +388,6 @@ header h1{font-size:clamp(34px,4vw,54px)}
  .updated-pill{display:flex;width:100%;margin-top:16px;padding:11px 14px;font-size:10px;line-height:1.5;border-radius:14px}
  .refresh-btn{display:flex;width:100%;justify-content:center;margin:10px 0 0;min-height:52px;font-size:13px}
  .theme-btn{min-height:48px;padding:10px 16px}
- .ticker{margin:10px 0 0;padding:0 10px}
  body>.wrap{margin-left:0;padding:4px 10px calc(96px + env(safe-area-inset-bottom))}
  /* hero bento: full-width equity + 2x2 tiles, no endless stack */
  .hero{grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
@@ -984,10 +964,20 @@ html[data-theme="dark"] .home-btn .hic{color:#0B3D2E}
 .live-clock .lc-sub{display:none}
 @media(max-width:700px){.live-clock{order:0;width:auto;justify-content:flex-start;padding:5px 11px 5px 9px}
  .live-clock .lc-main{font-size:13.5px}.header-top{gap:8px}}
+
+/* ===== Lighter .51 ===== */
+.side-orb{display:none}
+.hero::before,.hero-main::before{animation:none!important}
+.kpi,.tab.active{animation:none!important}
+.news-fallback .run{animation:none;padding-left:12px}
+.news-load-btn{display:block;margin:14px auto;padding:11px 18px;border-radius:999px;border:1px solid #D9A441;background:#0B3D2E;color:#F7F1E3;font:inherit;font-weight:800;cursor:pointer}
+html[data-theme="dark"] .news-load-btn{background:#D9A441;color:#2D1608}
+.market-news .news-timeline{height:auto;min-height:64px}
+.market-news .news-timeline.loaded{height:440px}
+@media(max-width:700px){.market-news .news-timeline.loaded{height:400px}}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation frozen until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
-<div class="side-orb" aria-hidden="true"></div>
 <button type="button" class="side-brand" data-go-home aria-label="Home — back to Overview"><small>Aurum Sentinel</small>Track<br>Record</button>
 <div id="side-nav-slot"></div>
 <div class="side-foot">Demo simulation<br>No real funds<br>Evidence over hype</div>
@@ -1002,7 +992,6 @@ html[data-theme="dark"] .home-btn .hic{color:#0B3D2E}
 <div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on Refresh. Not a broker account, no real funds traded.</div>
 <div class="meta" id="meta-line">Loading latest record…</div>
 </div></header>
-<div class="ticker" aria-hidden="true"><div class="ticker-in"><div class="ticker-track"><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span></div></div></div>
 <div class="news-bar" aria-label="Live market news">
 <div class="lbl"><span class="live-dot"></span><span>Live market news · Gold &amp; forex — third-party TradingView headlines, not our prediction or advice</span><a class="news-jump" href="#market-news">All headlines ↓</a></div>
 <div class="box" id="news-tape"><div class="news-fallback"><span class="run">LIVE&nbsp;·&nbsp;Gold (XAU/USD)&nbsp;·&nbsp;EUR/USD&nbsp;·&nbsp;GBP/USD&nbsp;·&nbsp;USD/JPY&nbsp;·&nbsp;USD/CAD&nbsp;·&nbsp;BTC/USD&nbsp;·&nbsp;ETH/USD&nbsp;·&nbsp;Silver&nbsp;·&nbsp;AUD/USD&nbsp;·&nbsp;loading live prices &amp; headlines…</span></div></div>
@@ -1036,16 +1025,16 @@ html[data-theme="dark"] .home-btn .hic{color:#0B3D2E}
 <button type="button" role="tab" aria-selected="false" data-tab="method">System &amp; method</button>
 </div>
 <section class="tab active" id="tab-overview">
-<div class="panel market-news" id="market-news">
-<h2>Market News — gold &amp; forex headlines</h2>
-<div class="hint">Realtime third-party gold headlines from TradingView (free widget). External headlines, <b>not Aurum Sentinel predictions or financial advice</b>.</div>
-<div class="news-timeline" id="news-timeline-home"><div class="news-fallback"><span class="run">Loading live gold headlines…</span></div></div>
-<div class="note" id="news-note">News by TradingView. If headlines stay blank, your network/browser is blocking TradingView — the running bar above and Live charts use the same free feed.</div>
-</div>
 <h2>Equity growth</h2><div class="hint">Account equity and balance, USD — marked at each desk cycle.</div>
 <div id="chart"><p class="note">Loading…</p></div>
 <h2 style="margin-top:18px">Open positions</h2><div class="hint" id="open-hint"></div>
 <div id="open-table"><p class="note">Loading…</p></div><div class="note" id="open-note"></div>
+<div class="panel market-news" id="market-news">
+<h2>Market News — gold &amp; forex headlines</h2>
+<div class="hint">Realtime third-party gold headlines from TradingView (free widget). External headlines, <b>not Aurum Sentinel predictions or financial advice</b>.</div>
+<div class="news-timeline" id="news-timeline-home"><button type="button" class="news-load-btn" id="news-load-btn">Load live gold headlines</button></div>
+<div class="note" id="news-note">News by TradingView. If headlines stay blank, your network/browser is blocking TradingView — the running bar above and Live charts use the same free feed.</div>
+</div>
 </section>
 
 <section class="tab" id="tab-charts">
@@ -1202,7 +1191,7 @@ html[data-theme="dark"] .home-btn .hic{color:#0B3D2E}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.50-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.51-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1438,7 +1427,7 @@ function renderSessions(){const el=$("sessions");if(!el)return;const now=new Dat
  el.innerHTML=SESSIONS.map(s=>{let open=false;if(!weekend){open=s[1]<s[2]?(utcH>=s[1]&&utcH<s[2]):(utcH>=s[1]||utcH<s[2]);}
   const fmt=h=>{const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));return d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Riyadh"});};
   return '<div class="stat"><div class="l">'+s[0]+'</div><div class="v" style="color:'+(open?"#2e7d4f":"#b3543f")+'">'+(open?"● Open":"○ Closed")+'</div><div class="l">'+fmt(s[1])+" – "+fmt(s[2])+" Saudi</div></div>";}).join("");}
-renderSessions();setInterval(renderSessions,60000);
+renderSessions();setInterval(()=>{const t=$("tab-charts");if(t&&t.classList.contains("active"))renderSessions();},60000);
 /* Live clock .48 — Saudi + UTC, ticking every second, session status */
 (function(){const sEl=$("live-clock-saudi");if(!sEl)return;const dEl=$("live-clock-date"),uEl=$("live-clock-utc"),xEl=$("live-clock-session");
  const fS=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
@@ -1967,7 +1956,7 @@ function tick(){
  }
 }
 renderQuotes();renderMine();renderDesk();
-setInterval(tick,900);
+setInterval(()=>{const t=$("tab-mt5");if((t&&t.classList.contains("active"))||(typeof mine!=="undefined"&&mine&&mine.open&&mine.open.length))tick();},1200);
 window.addEventListener("resize",()=>{if(simView==="chart")drawChart();});
 })();
 
@@ -2013,14 +2002,23 @@ function loadTimeline(force){
   feedMode:"symbol",symbol:"OANDA:XAUUSD",isTransparent:false,displayMode:"regular",
   width:"100%",height:"100%",colorTheme:key,locale:"en"});
 }
-/* immediate load — news must be visible on first screen, no idle/tab delay */
-loadTape();loadTimeline();
+/* lighter .51: tape after idle, timeline only on scroll/click */
+let tlWanted=false;
+function wantTimeline(){if(tlWanted)return;tlWanted=true;const el=$("news-timeline-home");if(el)el.classList.add("loaded");loadTimeline();}
+const loadBtn=$("news-load-btn");if(loadBtn)loadBtn.addEventListener("click",wantTimeline);
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){wantTimeline();io.disconnect();}});},{rootMargin:"200px"});
+ const mn=$("market-news");if(mn)io.observe(mn);
+ const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){loadTape();io2.disconnect();}});},{rootMargin:"100px"});
+ const nt=$("news-tape");if(nt)io2.observe(nt);
+}else{loadTape();}
+window.__wantNewsTimeline=wantTimeline;
 const jump=document.querySelector(".news-jump");
 if(jump)jump.addEventListener("click",e=>{e.preventDefault();
  const b=document.querySelector('#tabs button[data-tab="overview"]');if(b)b.click();
- setTimeout(()=>{const m=$("market-news");if(m)m.scrollIntoView({behavior:"smooth",block:"start"});},80);});
+ if(window.__wantNewsTimeline)window.__wantNewsTimeline();setTimeout(()=>{const m=$("market-news");if(m)m.scrollIntoView({behavior:"smooth",block:"start"});},80);});
 const tb=$("theme-btn");
-if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{loadTape(true);loadTimeline(true);window.scrollTo(0,y);},350);});
+if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if(tapeKey)loadTape(true);if(tlKey)loadTimeline(true);window.scrollTo(0,y);},350);});
 })();
 </script>
 <button type="button" class="home-fab" data-go-home aria-label="Home — back to Overview"><span class="hic" aria-hidden="true">⌂</span>Home</button><script>
