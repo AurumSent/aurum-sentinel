@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.31-public">
+<meta name="page-build" content="2026-12-18.32-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.31-public
+   Aurum Sentinel — redesign build 2026-12-18.32-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -614,6 +614,24 @@ html[data-theme="dark"] body{background:
 html[data-theme="dark"] th{background:linear-gradient(180deg,#24402F,#15261D)!important}
 html[data-theme="dark"] tbody tr:nth-child(even) td{background:rgba(243,234,219,.04)}
 html[data-theme="dark"] tbody tr:hover td{background:rgba(255,127,80,.12)}
+
+/* ===== LIVE CHARTS .32 ===== */
+.mkt-ctl{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.mkt-ctl button{min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--rule);
+ background:var(--surface);color:var(--ink);font:700 12px var(--sans);letter-spacing:.06em;cursor:pointer}
+.mkt-ctl button.active{background:var(--forest);color:#F3EADB;border-color:var(--forest)}
+html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;border-color:#FF7F50}
+.mkt-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-bottom:8px}
+.mkt-price{font:600 30px var(--serif);color:var(--ink)}
+.mkt-chg{font:700 13px var(--sans)} .mkt-chg.pos{color:var(--pos)} .mkt-chg.neg{color:var(--neg)}
+.mkt-meta{font-size:12px;color:var(--muted)}
+.mkt-wrap{position:relative;background:var(--surface);border:1px solid var(--rule-soft);
+ border-radius:18px;padding:10px 6px 4px;overflow:hidden}
+#mkt-canvas{display:block;width:100%;height:340px;touch-action:pan-y}
+.mkt-tip{position:absolute;pointer-events:none;display:none;background:var(--forest);color:#F3EADB;
+ font:600 11.5px var(--sans);padding:7px 9px;border-radius:9px;white-space:nowrap;z-index:3}
+@media(max-width:700px){#mkt-canvas{height:260px}.mkt-price{font-size:24px}
+ .mkt-ctl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.mkt-ctl button{flex:0 0 auto;min-height:46px}}
 </style>
 </head>
 <body><aside class="sidebar" aria-label="Primary">
@@ -649,6 +667,7 @@ html[data-theme="dark"] tbody tr:hover td{background:rgba(255,127,80,.12)}
 <div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
 <div class="tabs" id="tabs" role="tablist">
 <button data-tab="overview" class="active">Overview</button>
+<button data-tab="charts">Live charts</button>
 <button data-tab="open">Open trades</button>
 <button data-tab="history">Trade history</button>
 <button data-tab="daily">Daily &amp; monthly</button>
@@ -662,6 +681,14 @@ html[data-theme="dark"] tbody tr:hover td{background:rgba(255,127,80,.12)}
 <div id="chart"><p class="note">Loading…</p></div>
 <h2 style="margin-top:18px">Open positions</h2><div class="hint" id="open-hint"></div>
 <div id="open-table"><p class="note">Loading…</p></div><div class="note" id="open-note"></div>
+</section>
+
+<section class="tab" id="tab-charts">
+<h2>Live charts</h2><div class="hint">Hourly (H1) candles for the desk pairs plus BTC &amp; ETH — refreshed with every publish and on Refresh. Display only, not a trading signal. All times Saudi Time.</div>
+<div class="mkt-ctl" id="mkt-ctl" role="group" aria-label="Chart symbol"></div>
+<div class="mkt-head"><span class="mkt-price" id="mkt-price">—</span><span class="mkt-chg" id="mkt-chg"></span><span class="mkt-meta" id="mkt-meta"></span></div>
+<div class="mkt-wrap"><canvas id="mkt-canvas" aria-label="Hourly candlestick chart"></canvas><div class="mkt-tip" id="mkt-tip"></div></div>
+<div class="note" id="mkt-note"></div>
 </section>
 <section class="tab" id="tab-open">
 <h2>Open trades</h2><div class="hint">Positions currently open — live prices, floating P/L matching the KPI exactly.</div>
@@ -726,7 +753,7 @@ html[data-theme="dark"] tbody tr:hover td{background:rgba(255,127,80,.12)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.31-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.32-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -740,7 +767,7 @@ function updLabel(m){if(m&&m.updated_label)return String(m.updated_label).replac
 function agoLabel(ms){if(!ms||isNaN(ms))return "—";const s=Math.max(0,Math.floor((Date.now()-ms)/1000));if(s<45)return "just now";const m=Math.floor(s/60);if(m<60)return Math.max(1,m)+" min ago";const h=Math.floor(m/60);if(h<24)return h+"h"+(m%60?" "+(m%60)+"m":"")+" ago";const dd=Math.floor(h/24);return dd+"d"+(h%24?" "+(h%24)+"h":"")+" ago"}
 function updFlAge(){document.querySelectorAll(".fl-age").forEach(el=>{el.textContent=el.dataset.prefix+" ("+agoLabel(window.__flMarkMs)+")"})}
 setInterval(updFlAge,30000);
-function render(d){lastData=d;
+function render(d){lastData=d;try{drawMarket(d);}catch(e){}
   const m=d.meta,k=d.kpis,r=d.reconciliation,c=d.costs;
   $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · "+esc(m.refresh);
   $("updated-text").textContent="Desk cycle "+updLabel(m)+(m.published_label?" · Published "+String(m.published_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":"");
@@ -917,10 +944,79 @@ function drawHistoryCharts(d){
     drawMainChart(lastData);
   });
 }
+
+/* ===== LIVE CHARTS .32: canvas candles from snapshot market_charts ===== */
+const MKT_SYMS=["XAUUSD","EURUSD","GBPUSD","USDJPY","USDCAD","BTCUSD","ETHUSD"];
+let mktSym="XAUUSD",mktBars=[],mktDec=2,mktHover=-1;
+function mktFmt(v){return Number(v).toLocaleString("en-US",{minimumFractionDigits:mktDec,maximumFractionDigits:mktDec});}
+function drawMarket(d){
+  const mc=(d&&d.market_charts)||null,ctl=$("mkt-ctl");if(!ctl)return;
+  ctl.innerHTML=MKT_SYMS.map(s=>'<button type="button" data-mkt="'+s+'" class="'+(s===mktSym?"active":"")+'">'+s.replace("USD","/USD")+'</button>').join("");
+  ctl.querySelectorAll("button").forEach(b=>b.onclick=()=>{mktSym=b.dataset.mkt;mktHover=-1;drawMarket(lastData);});
+  const ser=mc&&mc.series?mc.series[mktSym]:null;
+  mktBars=ser&&ser.bars?ser.bars:[];mktDec=ser?ser.decimals:2;
+  if(!mktBars.length){$("mkt-price").textContent="—";$("mkt-chg").textContent="";
+    $("mkt-meta").textContent="";$("mkt-note").textContent="Chart data unavailable for "+mktSym+" right now — it returns on the next publish.";paintMarket();return;}
+  const last=mktBars[mktBars.length-1],first=mktBars[0];
+  const chg=100*(last[4]-first[4])/first[4];
+  $("mkt-price").textContent=mktFmt(last[4]);
+  const ce=$("mkt-chg");ce.textContent=(chg>=0?"+":"−")+Math.abs(chg).toFixed(2)+"% · "+mktBars.length+"h";
+  ce.className="mkt-chg "+(chg>=0?"pos":"neg");
+  $("mkt-meta").textContent=mktSym.replace("USD","/USD")+" · H1 · last candle "+saudiFromUtc(last[0].replace("T"," ").replace("Z",""));
+  $("mkt-note").textContent="Hourly candles, updated with each publish"+(mc.updated_label?" · chart data "+mc.updated_label:"")+". Hover or touch the chart for OHLC. Display only — desk decisions stay hourly, no real funds traded.";
+  paintMarket();
+}
+function paintMarket(){
+  const cv=$("mkt-canvas");if(!cv)return;
+  const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+  const dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
+  const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  if(!mktBars.length)return;
+  const dark=document.documentElement.getAttribute("data-theme")==="dark";
+  const padR=64,padL=8,padT=12,padB=22,iw=W-padL-padR,ih=H-padT-padB;
+  let hi=-1e18,lo=1e18;mktBars.forEach(b=>{hi=Math.max(hi,b[2]);lo=Math.min(lo,b[3]);});
+  const span=(hi-lo)||1;hi+=span*.06;lo-=span*.06;
+  const Y=v=>padT+ih*(hi-v)/(hi-lo),step=iw/mktBars.length,bw=Math.max(1.5,step*.62);
+  g.font="10.5px sans-serif";g.textBaseline="middle";
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);
+    g.strokeStyle=dark?"rgba(243,234,219,.12)":"rgba(45,73,59,.13)";g.beginPath();g.moveTo(padL,y);g.lineTo(padL+iw,y);g.stroke();
+    g.fillStyle=dark?"rgba(243,234,219,.65)":"rgba(45,73,59,.65)";g.fillText(mktFmt(v),padL+iw+6,y);}
+  const up=dark?"#7FB069":"#2E7D4F",dn="#E4572E";
+  mktBars.forEach((b,i)=>{const x=padL+step*(i+.5),c=b[4]>=b[1]?up:dn;
+    g.strokeStyle=c;g.fillStyle=c;g.beginPath();g.moveTo(x,Y(b[2]));g.lineTo(x,Y(b[3]));g.stroke();
+    const y1=Y(Math.max(b[1],b[4])),y2=Y(Math.min(b[1],b[4]));
+    g.fillRect(x-bw/2,y1,bw,Math.max(1,y2-y1));});
+  const last=mktBars[mktBars.length-1],ly=Y(last[4]);
+  g.strokeStyle=dark?"rgba(255,127,80,.8)":"rgba(228,87,46,.75)";g.setLineDash([4,4]);
+  g.beginPath();g.moveTo(padL,ly);g.lineTo(padL+iw,ly);g.stroke();g.setLineDash([]);
+  g.fillStyle=dark?"rgba(243,234,219,.65)":"rgba(45,73,59,.65)";
+  const t0=mktBars[0][0],t1=last[0];
+  g.fillText(saudiFromUtc(t0.replace("T"," ").replace("Z","")).replace(/ ·.*/,""),padL,H-10);
+  const end=saudiFromUtc(t1.replace("T"," ").replace("Z",""));
+  g.fillText(end,Math.max(padL,W-g.measureText(end).width-4),H-10);
+  if(mktHover>=0&&mktHover<mktBars.length){const x=padL+step*(mktHover+.5);
+    g.strokeStyle=dark?"rgba(243,234,219,.45)":"rgba(45,73,59,.45)";
+    g.beginPath();g.moveTo(x,padT);g.lineTo(x,padT+ih);g.stroke();}
+  cv._mkt={padL:padL,step:step};
+}
+(function(){const cv=document.getElementById("mkt-canvas");if(!cv)return;
+  function move(e){if(!cv._mkt||!mktBars.length)return;
+    const r=cv.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    const i=Math.floor((x-cv._mkt.padL)/cv._mkt.step);
+    mktHover=Math.max(0,Math.min(mktBars.length-1,i));paintMarket();
+    const b=mktBars[mktHover],tip=$("mkt-tip");
+    tip.innerHTML=esc(saudiFromUtc(b[0].replace("T"," ").replace("Z","")))+"<br>O "+mktFmt(b[1])+" H "+mktFmt(b[2])+"<br>L "+mktFmt(b[3])+" C "+mktFmt(b[4]);
+    tip.style.display="block";
+    tip.style.left=Math.min(r.width-150,Math.max(4,x+12))+"px";tip.style.top="14px";}
+  cv.addEventListener("pointermove",move);cv.addEventListener("touchmove",move,{passive:true});
+  cv.addEventListener("pointerleave",()=>{mktHover=-1;$("mkt-tip").style.display="none";paintMarket();});
+  window.addEventListener("resize",()=>paintMarket());
+})();
+
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");$("tab-"+b.dataset.tab).classList.add("active");
+  b.classList.add("active");$("tab-"+b.dataset.tab).classList.add("active");if(b.dataset.tab==="charts")requestAnimationFrame(()=>drawMarket(lastData));
 }));
 const SB_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/get_trackrecord_public";
 const SB_REFRESH_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/request_refresh_public";
