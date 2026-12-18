@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.35-public">
+<meta name="page-build" content="2026-12-18.36-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.35-public
+   Aurum Sentinel — redesign build 2026-12-18.36-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -647,7 +647,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
  .tv-ctl button{flex:0 0 auto;min-height:46px}}
 </style>
 </head>
-<body><aside class="sidebar" aria-label="Primary">
+<body><noscript><p style="padding:16px;font-family:sans-serif">Aurum Sentinel track record needs JavaScript to load live demo data.</p></noscript><aside class="sidebar" aria-label="Primary">
 <div class="side-orb" aria-hidden="true"></div>
 <div class="side-brand"><small>Aurum Sentinel</small>Track<br>Record</div>
 <div id="side-nav-slot"></div>
@@ -679,15 +679,15 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 </section><div class="kpis" id="kpis"><p class="note">Loading…</p></div>
 <div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
 <div class="tabs" id="tabs" role="tablist">
-<button data-tab="overview" class="active">Overview</button>
-<button data-tab="open">Open trades</button>
-<button data-tab="history">Trade history</button>
-<button data-tab="daily">Daily &amp; monthly</button>
-<button data-tab="stats">Statistics</button>
-<button data-tab="ai">AI &amp; decisions</button>
-<button data-tab="charts">Live charts</button>
-<button data-tab="versions">Version history</button>
-<button data-tab="method">System &amp; method</button>
+<button type="button" role="tab" aria-selected="true" data-tab="overview" class="active">Overview</button>
+<button type="button" role="tab" aria-selected="false" data-tab="open">Open trades</button>
+<button type="button" role="tab" aria-selected="false" data-tab="history">Trade history</button>
+<button type="button" role="tab" aria-selected="false" data-tab="daily">Daily &amp; monthly</button>
+<button type="button" role="tab" aria-selected="false" data-tab="stats">Statistics</button>
+<button type="button" role="tab" aria-selected="false" data-tab="ai">AI &amp; decisions</button>
+<button type="button" role="tab" aria-selected="false" data-tab="charts">Live charts</button>
+<button type="button" role="tab" aria-selected="false" data-tab="versions">Version history</button>
+<button type="button" role="tab" aria-selected="false" data-tab="method">System &amp; method</button>
 </div>
 <section class="tab active" id="tab-overview">
 <h2>Equity growth</h2><div class="hint">Account equity and balance, USD — marked at each desk cycle.</div>
@@ -700,6 +700,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 <h2>Live charts</h2><div class="hint">Truly live TradingView charts — desk pairs plus BTC &amp; ETH. Pick a symbol and timeframe; prices stream tick by tick. Display only, not a trading signal. Times Saudi Time.</div>
 <div class="mkt-ctl" id="mkt-ctl" role="group" aria-label="Chart symbol"></div>
 <div class="tv-ctl" id="tv-tf" role="group" aria-label="Chart timeframe"></div>
+<div class="panel" id="sessions-panel" style="margin:14px 0"><h3 style="margin:0 0 8px">Market sessions</h3><div class="hint">Free session clock — Saudi Time, updates every minute. FX/gold sessions; weekends closed.</div><div id="sessions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px"></div></div>
 <div class="tv-wrap"><div id="tv-chart" aria-label="TradingView live chart"></div></div>
 <div class="note" id="mkt-note">Live chart by TradingView (free widget). Desk decisions stay hourly; demo simulation, no real funds traded.</div>
 </section>
@@ -766,7 +767,7 @@ html[data-theme="dark"] .mkt-ctl button.active{background:#FF7F50;color:#2D1608;
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.35-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.36-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -966,8 +967,8 @@ const TV_TFS=[["1m","1"],["5m","5"],["15m","15"],["1H","60"],["4H","240"],["1D",
 let tvSym="OANDA:XAUUSD",tvTf="60",tvLoaded=false,tvKey="";
 function tvButtons(){
   const ctl=$("mkt-ctl"),tf=$("tv-tf");if(!ctl||!tf)return;
-  ctl.innerHTML=TV_SYMS.map(x=>'<button type="button" data-tv="'+x[1]+'" class="'+(x[1]===tvSym?"active":"")+'">'+x[0]+'</button>').join("");
-  tf.innerHTML=TV_TFS.map(x=>'<button type="button" data-tf="'+x[1]+'" class="'+(x[1]===tvTf?"active":"")+'">'+x[0]+'</button>').join("");
+  ctl.innerHTML=TV_SYMS.map(x=>'<button type="button" data-tv="'+x[1]+'" class="'+(x[1]===tvSym?"active":"")+'" aria-pressed="'+(x[1]===tvSym)+'">'+x[0]+'</button>').join("");
+  tf.innerHTML=TV_TFS.map(x=>'<button type="button" data-tf="'+x[1]+'" class="'+(x[1]===tvTf?"active":"")+'" aria-pressed="'+(x[1]===tvTf)+'">'+x[0]+'</button>').join("");
   ctl.querySelectorAll("button").forEach(b=>b.onclick=()=>{tvSym=b.dataset.tv;tvButtons();loadTV(true);});
   tf.querySelectorAll("button").forEach(b=>b.onclick=()=>{tvTf=b.dataset.tf;tvButtons();loadTV(true);});
 }
@@ -990,13 +991,21 @@ function loadTV(force){
   const sc=document.createElement("script");
   sc.src="https://s3.tradingview.com/tv.js";sc.async=true;
   sc.onload=make;
-  sc.onerror=()=>{tvLoaded=false;$("mkt-note").textContent="TradingView live chart could not load — check connection and reopen this tab.";};
+  setTimeout(()=>{if(!window.TradingView){tvLoaded=false;$("mkt-note").textContent="TradingView live chart is taking long to load — check connection, then switch symbol or reopen this tab.";}},12000);sc.onerror=()=>{tvLoaded=false;$("mkt-note").textContent="TradingView live chart could not load — check connection and reopen this tab.";};
   document.head.appendChild(sc);
 }
-function drawMarket(d){tvButtons();loadTV(false);}
+function drawMarket(d){tvButtons();loadTV(false);renderSessions();}
+/* Market sessions clock (free, client-side) */
+const SESSIONS=[["Sydney",21,6],["Tokyo",0,9],["London",8,17],["New York",13,22]]; // UTC hours approx
+function renderSessions(){const el=$("sessions");if(!el)return;const now=new Date();const utcH=now.getUTCHours()+now.getUTCMinutes()/60;const day=now.getUTCDay();const weekend=(day===0||day===6);
+ el.innerHTML=SESSIONS.map(s=>{let open=false;if(!weekend){open=s[1]<s[2]?(utcH>=s[1]&&utcH<s[2]):(utcH>=s[1]||utcH<s[2]);}
+  const fmt=h=>{const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));return d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Riyadh"});};
+  return '<div class="stat"><div class="l">'+s[0]+'</div><div class="v" style="color:'+(open?"#2e7d4f":"#b3543f")+'">'+(open?"● Open":"○ Closed")+'</div><div class="l">'+fmt(s[1])+" – "+fmt(s[2])+" Saudi</div></div>";}).join("");}
+renderSessions();setInterval(renderSessions,60000);
+
 
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("#tabs button").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-selected","false");});b.setAttribute("aria-selected","true");
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");$("tab-"+b.dataset.tab).classList.add("active");if(b.dataset.tab==="charts")requestAnimationFrame(()=>drawMarket(lastData));
 }));
