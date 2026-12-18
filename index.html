@@ -14,21 +14,21 @@
 <meta property="og:title" content="Aurum Sentinel — Track Record">
 <meta property="og:description" content="Live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds, every trade reconciled.">
 <meta property="og:url" content="https://aurumsent.github.io/aurum-sentinel/">
-<meta property="og:image" content="https://aurumsent.github.io/aurum-sentinel/og-image.svg">
+<meta property="og:image" content="https://aurumsent.github.io/aurum-sentinel/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aurum Sentinel — Track Record">
 <meta name="twitter:description" content="Live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds.">
-<meta name="twitter:image" content="https://aurumsent.github.io/aurum-sentinel/og-image.svg">
+<meta name="twitter:image" content="https://aurumsent.github.io/aurum-sentinel/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aurum Sentinel","url":"https://aurumsent.github.io/aurum-sentinel/","description":"Live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds.","sameAs":["https://x.com/Aurum_sent"]}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.45-public">
+<meta name="page-build" content="2026-12-18.46-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.45-public
+   Aurum Sentinel — redesign build 2026-12-18.46-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -893,6 +893,25 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 @media(max-width:700px){.news-bar{padding:0}.news-bar .lbl{font-size:10.5px}
  .market-news .news-timeline{height:400px}}
 @media(prefers-reduced-motion:reduce){.news-fallback .run{animation:none;padding-left:12px}}
+
+/* ===== BROWSER BUGS .46 ===== */
+td.buy,td.sell{display:table-cell!important;background:none!important;border:none!important;
+ border-radius:0!important;padding:11px 12px!important;white-space:nowrap}
+.chart-tip{max-width:min(280px,calc(100vw - 24px));pointer-events:none;overflow-wrap:anywhere}
+#tv-chart{min-height:440px;display:grid;place-items:center;color:var(--muted);font-size:13px}
+#tv-chart iframe{width:100%;height:100%}
+.mt5-phone{flex:none}
+.mt5-body{min-height:0}
+.mt5-order{grid-template-columns:1.25fr .9fr .9fr!important}
+.mt5-order label{min-width:0;overflow:visible;white-space:normal;line-height:1.25}
+.mt5-order input{min-width:0;width:100%;box-sizing:border-box;padding:7px 5px!important}
+.mt5-vol{min-width:0}.mt5-vol input{min-width:0;flex:1}
+.mt5-vol button{flex:0 0 26px!important}
+#view-ctl [data-range]{border-style:dashed}
+#view-ctl [data-range].active{background:var(--coral);color:#2D1608;border-color:var(--coral)}
+.tabs button:focus-visible{outline-offset:-3px}
+@media(max-width:700px){#tv-chart{min-height:380px}.mt5-order{gap:5px!important}
+ .mt5-order label{font-size:9px!important}.mt5-vol button{flex-basis:24px!important}}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA build v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation frozen until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
@@ -913,8 +932,8 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 </div></header>
 <div class="ticker" aria-hidden="true"><div class="ticker-in"><div class="ticker-track"><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span><span>XAUUSD</span><span>EURUSD</span><span>GBPUSD</span><span>USD/JPY</span><span>USD/CAD</span><span><b>Evidence over hype</b></span><span>Demo simulation</span><span>No real funds</span><span>AI confirm / veto</span><span>Offline-tested first</span></div></div></div>
 <div class="news-bar" aria-label="Live market news">
-<div class="lbl"><span class="live-dot"></span><span>Live market news · Gold · Macro · Trump — third-party TradingView headlines, not our prediction or advice</span><a class="news-jump" href="#market-news">All headlines ↓</a></div>
-<div class="box" id="news-tape"><div class="news-fallback"><span class="run">LIVE&nbsp;·&nbsp;Gold (XAU/USD)&nbsp;·&nbsp;EUR/USD&nbsp;·&nbsp;GBP/USD&nbsp;·&nbsp;USD/JPY&nbsp;·&nbsp;USD/CAD&nbsp;·&nbsp;BTC/USD&nbsp;·&nbsp;ETH/USD&nbsp;·&nbsp;US Dollar Index&nbsp;·&nbsp;US 10Y Yield&nbsp;·&nbsp;loading live prices &amp; headlines…</span></div></div>
+<div class="lbl"><span class="live-dot"></span><span>Live market news · Gold &amp; forex — third-party TradingView headlines, not our prediction or advice</span><a class="news-jump" href="#market-news">All headlines ↓</a></div>
+<div class="box" id="news-tape"><div class="news-fallback"><span class="run">LIVE&nbsp;·&nbsp;Gold (XAU/USD)&nbsp;·&nbsp;EUR/USD&nbsp;·&nbsp;GBP/USD&nbsp;·&nbsp;USD/JPY&nbsp;·&nbsp;USD/CAD&nbsp;·&nbsp;BTC/USD&nbsp;·&nbsp;ETH/USD&nbsp;·&nbsp;Silver&nbsp;·&nbsp;AUD/USD&nbsp;·&nbsp;loading live prices &amp; headlines…</span></div></div>
 </div>
 <div class="wrap">
 <div id="live-note" class="ok" style="display:block">Loading latest record…</div>
@@ -946,9 +965,9 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 </div>
 <section class="tab active" id="tab-overview">
 <div class="panel market-news" id="market-news">
-<h2>Market News — gold, macro &amp; Trump headlines</h2>
-<div class="hint">Realtime third-party headlines from TradingView (free widget): today's gold price drivers, macro and Trump/policy announcements, analyst predictions. External headlines, <b>not Aurum Sentinel predictions or financial advice</b>.</div>
-<div class="news-timeline" id="news-timeline-home"><div class="news-fallback"><span class="run">Loading live market headlines — gold, macro, Trump/policy, forex &amp; crypto…</span></div></div>
+<h2>Market News — gold &amp; forex headlines</h2>
+<div class="hint">Realtime third-party gold headlines from TradingView (free widget). External headlines, <b>not Aurum Sentinel predictions or financial advice</b>.</div>
+<div class="news-timeline" id="news-timeline-home"><div class="news-fallback"><span class="run">Loading live gold headlines…</span></div></div>
 <div class="note" id="news-note">News by TradingView. If headlines stay blank, your network/browser is blocking TradingView — the running bar above and Live charts use the same free feed.</div>
 </div>
 <h2>Equity growth</h2><div class="hint">Account equity and balance, USD — marked at each desk cycle.</div>
@@ -965,7 +984,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <div class="tv-wrap"><div id="tv-chart" aria-label="TradingView live chart"></div></div>
 <div class="note" id="mkt-note">Live chart by TradingView (free widget). Desk decisions stay hourly; demo simulation, no real funds traded.</div>
 
-<div class="note">Market news headlines (gold, macro &amp; Trump) are on the <b>Overview</b> tab under “Market News”, with the live running bar under the header.</div>
+<div class="note">Market news headlines (gold &amp; forex) are on the <b>Overview</b> tab under “Market News”, with the live running bar under the header.</div>
 </section>
 
 <section class="tab" id="tab-mt5">
@@ -1111,7 +1130,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.45-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.46-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1151,7 +1170,7 @@ function render(d){lastData=d;try{drawMarket(d);}catch(e){}
     const lbl=String(lv.marked_label||"").replace(/\s*Riyadh\s*$/,"")+" Saudi Time";
     $("live-panel").style.display="block";
     $("live-mark").innerHTML="Live mark <b>"+esc(lbl)+"</b> — floating <b class=\""+cls(lv.floating)+"\">"+signed(lv.floating)+"</b>, equity <b>"+money(lv.equity)+"</b>";
-    $("live-mark-note").textContent=lv.positions.map(p=>p.symbol+" "+price(p.symbol,p.price)+" ("+signed(p.floating)+")").join(" · ")+" — display only; official desk record above is marked hourly and desk decisions remain hourly. Press Refresh with PIN for a new live mark.";
+    $("live-mark-note").textContent=lv.positions.map(p=>p.symbol+" "+price(p.symbol,p.price)+" ("+signed(p.floating)+")").join(" · ")+" — display only; official desk record above is marked hourly and desk decisions remain hourly. Press Refresh for a new live mark.";
   }else{$("live-panel").style.display="none";}
   $("recon").innerHTML="Start "+money(r.start)+" · closed gross <b class=\""+cls(r.gross)+"\">"+signed(r.gross)+"</b> · slippage −"+money(r.slippage)+" → balance <b>"+money(r.balance)+"</b> · desk hourly floating <b class=\""+cls(r.floating)+"\">"+signed(r.floating)+"</b> → desk hourly equity <b>"+money(r.equity)+"</b>";
   $("costline").textContent="Costs under the FBS-realistic model: entry spread "+money(c.entry_spread)+" · exit spread "+money(c.exit_spread)+" · slippage "+money(c.slippage)+" (closed "+money(c.slippage_closed)+" + open "+money(c.slippage_open)+") · all-in "+money(c.all_in);
@@ -1170,10 +1189,10 @@ function render(d){lastData=d;try{drawMarket(d);}catch(e){}
   const s=d.stats;
   const stats=[
     ["Closed trades",s.trades],["Win rate",s.win_rate.toFixed(1)+"%"],
-    ["Wins / losses",s.wins+" / "+s.losses],["Profit factor",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],
+    ["Wins / losses (gross)",s.wins+" / "+s.losses],["Profit factor (gross)",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],
     ["Gross win",money(s.gross_win)],["Gross loss",money(s.gross_loss)],
     ["Avg gross / trade",money(s.avg_gross)],["Avg net / trade",money(s.avg_net)],
-    ["Best trade",money(s.best_gross)],["Worst trade",money(s.worst_gross)],
+    ["Best trade (gross)",money(s.best_gross)],["Worst trade (gross)",money(s.worst_gross)],
     ["Total slippage",money(s.total_slippage)],["Max drawdown",s.max_dd_pct.toFixed(2)+"%"]
   ];
   $("stats-grid").innerHTML=stats.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
@@ -1217,10 +1236,11 @@ function drawChart(pts){
     +dots
     +'<text x="'+PL+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'">'+esc(saudiFromUtc(first.time))+'</text>'
     +'<text x="'+(W-PR)+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">'+esc(saudiFromUtc(last.time))+'</text>'
-    +'</svg><div class="note">Gold line: equity. Muted line: balance. Dashed line: $10,000 start. Hover a dot for the mark.</div>';
+    +'</svg><div class="note">Bold line: equity. Muted line: balance. Dashed line: $10,000 start. Hover a dot for the mark.</div>';
 }
 
 let histState={sym:"ALL",sort:"closed",dir:-1,view:"cum",range:"all"};
+function shortDate(k){const m=String(k).match(/(\d+)\s+(\w{3})/);return m?m[1]+" "+m[2]:String(k).slice(0,6);}
 function barChart(el,items,fmt,clickSym){
   if(!items.length){el.innerHTML='<p class="note">No data yet.</p>';return;}
   const W=460,H=214,PL=10,PR=10,PT=24,PB=30,bw=(W-PL-PR)/items.length;
@@ -1237,7 +1257,7 @@ function barChart(el,items,fmt,clickSym){
      const vy=x.v>=0?y-7:y+h+14;
      return '<rect '+(clickSym?'data-sym="'+x.short+'" style="cursor:pointer" ':'')+'x="'+(cx-barW/2)+'" y="'+y+'" width="'+barW+'" height="'+h+'" rx="'+Math.min(7,barW/2)+'" fill="url(#'+gid+(x.v>=0?"p":"n")+')"><title>'+esc(x.label)+": "+fmt(x.v)+'</title></rect>'
      +'<text x="'+cx+'" y="'+vy+'" font-size="10" font-weight="600" fill="'+(x.v>=0?cssVar("--pos"):cssVar("--coral"))+'" text-anchor="middle">'+fmt(x.v)+'</text>'
-     +'<text x="'+cx+'" y="'+(H-10)+'" font-size="9.5" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+esc(x.short)+'</text>'}).join("")+'</svg>';
+     +(items.length<=8||i%2===0?'<text x="'+cx+'" y="'+(H-10)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+esc(x.short)+'</text>':"")}).join("")+'</svg>';
   if(clickSym)el.querySelectorAll("rect[data-sym]").forEach(r=>r.addEventListener("click",()=>{histState.sym=(histState.sym===r.dataset.sym?"ALL":r.dataset.sym);renderHistory(lastData);syncSymCtl();}));
 }
 function lineChart(el,vals,fmt,color,labels,base){
@@ -1263,7 +1283,7 @@ function drawMainChart(d){
   if(histState.view==="cum"){const v=(a.cum_net||[]).slice(-r);lineChart($("main-chart"),v,x=>signed(x,0),cssVar("--chart-equity"),v.map((_,i)=>"Trade "+( (a.cum_net.length-v.length)+i+1)));}
   else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)),10000);}
   else if(histState.view==="dd"){const s=(a.dd_series||[]).slice(-Math.max(r,2));lineChart($("main-chart"),s.map(x=>-x.dd_pct),x=>Math.abs(x).toFixed(1)+"%",cssVar("--coral"),s.map(x=>saudiFromUtc(x.time)));}
-  else barChart($("main-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
+  else barChart($("main-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(8)+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+x.date.slice(5,7)-1]})),x=>signed(x,0));
 }
 function syncSymCtl(){
   document.querySelectorAll("#sym-ctl button").forEach(b=>b.classList.toggle("active",b.dataset.sym===histState.sym));
@@ -1291,15 +1311,15 @@ function drawHistoryCharts(d){
   const hs=[["Closed trades",s.trades],["Win rate",s.win_rate.toFixed(1)+"%"],["Profit factor",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],["Avg net / trade",money(s.avg_net)],["Avg duration",(a.avg_duration_h||0)+"h"],["Avg R",((a.avg_r||0)>=0?"+":"")+(a.avg_r||0).toFixed(2)+"R"],["Best day",a.best_day?signed(a.best_day.equity_change):"—"],["Worst day",a.worst_day?signed(a.worst_day.equity_change):"—"]];
   $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
   drawMainChart(d);
-  barChart($("daily-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
-  barChart($("daily-dd-chart"),(a.daily_dd||[]).map(x=>({label:x.date+" worst drawdown",v:-x.max_dd_pct,short:x.date.slice(5)})),x=>Math.abs(x).toFixed(1)+"%");
+  barChart($("daily-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(8)+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+x.date.slice(5,7)-1]})),x=>signed(x,0));
+  barChart($("daily-dd-chart"),(a.daily_dd||[]).map(x=>({label:x.date+" worst drawdown",v:-x.max_dd_pct,short:x.date.slice(8)+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+x.date.slice(5,7)-1]})),x=>Math.abs(x).toFixed(1)+"%");
   barChart($("symbol-chart"),(d.by_symbol||[]).filter(x=>x.trades).map(x=>({label:x.symbol+" net — click to filter",v:x.net,short:x.symbol})),x=>signed(x,0),true);
   const rs=(a.r_multiples||[]).filter(x=>x!==null);
   barChart($("wl-chart"),[{label:"Wins (gross)",v:s.wins,short:"Wins"},{label:"Losses (gross)",v:-s.losses,short:"Losses"},{label:"Trades at or above +1R",v:rs.filter(x=>x>=1).length,short:"≥+1R"},{label:"Trades at or below -1R",v:-rs.filter(x=>x<=-1).length,short:"≤−1R"}],x=>Math.abs(x));
   document.querySelectorAll("#view-ctl button").forEach(b=>b.onclick=()=>{
     if(b.dataset.view){histState.view=b.dataset.view;document.querySelectorAll("#view-ctl [data-view]").forEach(x=>x.classList.toggle("active",x===b));}
     if(b.dataset.range){histState.range=b.dataset.range;document.querySelectorAll("#view-ctl [data-range]").forEach(x=>x.classList.toggle("active",x===b));}
-    drawMainChart(lastData);
+    if(lastData)renderHistory(lastData);
   });
 }
 
@@ -1330,6 +1350,7 @@ function loadTV(force){
       allow_symbol_change:false,save_image:false,container_id:"tv-chart",
       studies:["STD;EMA"]});
   }
+  $("tv-chart").textContent="Loading live TradingView chart…";
   if(window.TradingView){make();return;}
   if(tvLoaded)return;tvLoaded=true;
   const sc=document.createElement("script");
@@ -1355,11 +1376,9 @@ document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",
   if(b.dataset.tab==="charts")requestAnimationFrame(()=>drawMarket(lastData));
   /* auto-scroll to the section (mobile + desktop), header offset */
   requestAnimationFrame(()=>{
-    const hdr=document.querySelector("header,.topbar");
-    const off=(hdr&&getComputedStyle(hdr).position==="fixed")?hdr.offsetHeight+8:8;
-    const y=sec.getBoundingClientRect().top+window.scrollY-off;
-    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
-    const h=sec.querySelector("h2,h3");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
+    const y=sec.getBoundingClientRect().top+window.scrollY-12;
+    window.scrollTo({top:Math.max(0,y),behavior:"auto"});
+    b.scrollIntoView({block:"nearest",inline:"center"});
   });
 }));
 const SB_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/get_trackrecord_public";
@@ -1469,7 +1488,7 @@ refreshBtn.addEventListener("click",async()=>{
     if(lastData&&lastData.chart)drawChart(lastData.chart);
   }
   apply(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light",false);
-  btn.addEventListener("click",()=>apply(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true));
+  btn.addEventListener("click",()=>{const y=window.scrollY;apply(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true);requestAnimationFrame(()=>window.scrollTo(0,y));});
 })();
 
 /* ===== v2.23 interactive layer (additive; data engine above unchanged) ===== */
@@ -1490,7 +1509,7 @@ function applyFilters(d){
  const key=histState.sort;rows.sort((a,b)=>{const av=(key==="closed"||key==="opened")?a._i:a[key],bv=(key==="closed"||key==="opened")?b._i:b[key];return(av>bv?1:av<bv?-1:0)*histState.dir;});
  return rows;
 }
-function animateNums(scope){
+function animateNums(scope){return; /* .46: no count-up — showed zeros and truncated 9 / 15 to 9 */
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  scope.querySelectorAll(".kpi .v,.stat .v").forEach(el=>{
   const m=el.textContent.replace(/,/g,"").match(/([−+-]?)\$?([\d.]+)(%?)/);if(!m||el.dataset.done)return;el.dataset.done=1;
@@ -1502,12 +1521,17 @@ function animateNums(scope){
 }
 render=function(d){origRender(d);document.querySelectorAll(".kpi .v,.stat .v").forEach(el=>delete el.dataset.done);animateNums(document);};
 function filteredCharts(d,rows){
- const chrono=[...rows].sort((a,b)=>a._i-b._i);let cum=0;const cumVals=chrono.map(t=>cum=Math.round((cum+t.net)*100)/100);
+ const chronoAll=[...rows].sort((a,b)=>a._i-b._i);
+ const rng=histState.range==="all"?1e9:+histState.range;
+ const chrono=chronoAll.slice(-rng);
+ let cum=0;const cumVals=chrono.map(t=>cum=Math.round((cum+t.net)*100)/100);
  const titles={cum:"Cumulative net P/L — filtered trades",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L — filtered trades"};
  $("main-chart-title").textContent=titles[histState.view];
  if(histState.view==="cum")lineChart($("main-chart"),cumVals.length>1?cumVals:[0,...cumVals],x=>signed(x,0),cssVar("--chart-equity"),chrono.map(t=>t.symbol+" "+t.closed));
- else if(histState.view==="daily"){const by={};chrono.forEach(t=>{const k=t.closed.slice(0,17);by[k]=(by[k]||0)+t.net;});barChart($("main-chart"),Object.entries(by).map(([k,v])=>({label:k,v,short:k.slice(5,11)})),x=>signed(x,0));}
+ else if(histState.view==="daily"){const by={};chrono.forEach(t=>{const k=t.closed.slice(0,17);by[k]=(by[k]||0)+t.net;});barChart($("main-chart"),Object.entries(by).map(([k,v])=>({label:k,v,short:shortDate(k)})),x=>signed(x,0));}
  else origDrawMain(d);
+ {const byD={};rows.forEach(t=>{const k=t.closed.slice(0,17);byD[k]=(byD[k]||0)+t.net;});
+  barChart($("daily-chart"),Object.entries(byD).map(([k,v])=>({label:k+" net (filtered)",v,short:shortDate(k)})),x=>signed(x,0));}
  const wins=rows.filter(t=>t.net>0),losses=rows.filter(t=>t.net<0),grossW=wins.reduce((a,t)=>a+t.net,0),grossL=Math.abs(losses.reduce((a,t)=>a+t.net,0));
  const hs=[["Filtered trades",rows.length+" / "+d.closed.length],["Filtered net",signed(rows.reduce((a,t)=>a+t.net,0))],["Win rate",rows.length?(100*wins.length/rows.length).toFixed(1)+"%":"—"],["Profit factor",grossL?(grossW/grossL).toFixed(2):"—"],["Avg net",rows.length?money(rows.reduce((a,t)=>a+t.net,0)/rows.length):"—"],["Best trade",rows.length?signed(Math.max(...rows.map(t=>t.net))):"—"],["Worst trade",rows.length?signed(Math.min(...rows.map(t=>t.net))):"—"],["Avg R",rows.length?(rows.reduce((a,t)=>a+(t.r_multiple||0),0)/rows.length).toFixed(2)+"R":"—"]];
  $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
@@ -1570,12 +1594,14 @@ document.addEventListener("pointermove",e=>{
  const circles=[...svg.querySelectorAll("circle")];if(!circles.length)return;
  let best=null,bd=1e9;circles.forEach(c=>{const r=c.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2);if(Math.abs(dx)<bd){bd=Math.abs(dx);best=c;}});
  const title=best.querySelector("title");tip.textContent=title?title.textContent:"";
- tip.style.left=Math.min(innerWidth-290,e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";tip.classList.add("show");
+ tip.style.left=Math.max(8,Math.min(innerWidth-288,e.clientX+14))+"px";tip.style.top=Math.max(8,Math.min(innerHeight-70,e.clientY+14))+"px";tip.classList.add("show");
  let line=svg.querySelector(".crosshair");if(!line){line=document.createElementNS("http://www.w3.org/2000/svg","line");line.setAttribute("class","crosshair");svg.appendChild(line);}
  line.setAttribute("x1",best.getAttribute("cx"));line.setAttribute("x2",best.getAttribute("cx"));line.setAttribute("y1",0);line.setAttribute("y2",svg.viewBox.baseVal.height);
  circles.forEach(c=>c.setAttribute("r",c===best?5:3));
 });
 document.addEventListener("pointerleave",()=>$("chart-tip").classList.remove("show"),true);
+window.addEventListener("scroll",()=>$("chart-tip").classList.remove("show"),{passive:true});
+document.addEventListener("pointerout",e=>{if(!e.relatedTarget)$("chart-tip").classList.remove("show");});
 /* tabs: aria + hash + keyboard */
 const tabBtns=[...document.querySelectorAll("#tabs button")];
 tabBtns.forEach((b,i)=>{b.setAttribute("role","tab");b.title="Shortcut "+(i+1);b.addEventListener("click",()=>setTimeout(syncHash,0));});
@@ -1610,7 +1636,7 @@ document.addEventListener("keydown",e=>{
   $("hero-open").textContent=d.open.length;
   $("hero-open-sub").textContent=d.open.map(o=>o.symbol+" "+o.direction).join(" · ")||"flat — waiting for setup";
   $("hero-float").textContent=signed(fl);$("hero-float").className="v "+cls(fl);
-  $("hero-sub").textContent="Balance "+money(k.balance)+" · sample: "+k.trades+" closed trades, elapsed since "+m.started+" · program ends 5 Jun 2027 · "+"guard-checked hourly desk. Demo simulation, no real funds.";
+  $("hero-sub").textContent="Balance "+money(k.balance)+" · sample: "+k.trades+" closed trades, elapsed since "+d.meta.started+" · program ends 5 Jun 2027 · "+"guard-checked hourly desk. Demo simulation, no real funds.";
  }catch(e){}};
  if(lastData)render(lastData);
 })();
@@ -1648,8 +1674,9 @@ function mtSigned(v){return (v>0?"+":"")+mtMoney(v);}
 function seedFromSnapshot(){
  const d=(typeof lastData!=="undefined")?lastData:null;if(!d)return;
  const stamp=(d.market_charts&&d.market_charts.updated_label)||"";
- if(d!==deskRef){deskRef=d;renderDesk();}
- if(stamp===seedStamp)return;seedStamp=stamp;
+ const isNew=(d!==deskRef);
+ if(isNew){deskRef=d;renderDesk();}
+ if(!isNew&&stamp===seedStamp)return;seedStamp=stamp;
  const series=d.market_charts&&d.market_charts.series;
  SIM.forEach(x=>{
   let seed=null;
@@ -1740,7 +1767,7 @@ function renderMine(){
 function renderDesk(){
  const d=deskRef,od=$("mt5-desk-open"),cd=$("mt5-desk-closed");
  if(!od||!cd)return;
- if(!d){od.innerHTML='<div class="mt5-empty">Desk data loading…</div>';return;}
+ if(!d){od.innerHTML='<div class="mt5-empty">Desk data loading…</div>';cd.innerHTML='<div class="mt5-empty">Desk data loading…</div>';return;}
  const open=d.open||[];
  const flSum=open.reduce((a,o)=>a+(o.live_floating!==undefined?o.live_floating:o.floating),0);
  od.innerHTML=(open.length?open.map(o=>{
@@ -1754,12 +1781,13 @@ function renderDesk(){
  }).join(""):'<div class="mt5-empty">Desk is flat — no open positions.</div>')+
  '';
  const da=$("mt5-desk-acct");
- if(da){const bal=d.kpis.balance;
-  const fl=Math.round((d.live?d.live.floating:flSum)*100)/100;
-  const eq=d.live?d.live.equity:Math.round((bal+fl)*100)/100;
-  const mg=Math.round(open.reduce((a2,o)=>{const x=bySym[o.symbol];if(!x)return a2;
-   const px=o.live_price!==undefined?o.live_price:o.mark;
-   let n=o.lot*x.contract*px;if(x.conv)n/=px;return a2+n/100;},0)*100)/100;
+ const bal=d.kpis.balance;
+ const fl=Math.round((d.live?d.live.floating:flSum)*100)/100;
+ const eq=d.live?d.live.equity:Math.round((bal+fl)*100)/100;
+ const mg=Math.round(open.reduce((a2,o)=>{const x=bySym[o.symbol];if(!x)return a2;
+  const px=o.live_price!==undefined?o.live_price:o.mark;
+  let n=o.lot*x.contract*px;if(x.conv)n/=px;return a2+n/100;},0)*100)/100;
+ if(da){
   da.innerHTML='<div class="mt5-float-top"><span class="amt'+(fl<0?" neg":"")+'">'+
    mtMoney(fl)+' USD</span>'+
    '<button type="button" class="plus" id="mt5-plus" aria-label="New demo trade">+</button></div>'+
@@ -1834,7 +1862,6 @@ $("mt5-sell").onclick=()=>openPos("sell");
 $("mt5-vol-up").onclick=()=>{const i=$("mt5-vol");i.value=Math.min(10,(parseFloat(i.value)||0)+0.01).toFixed(2);};
 $("mt5-vol-dn").onclick=()=>{const i=$("mt5-vol");i.value=Math.max(0.01,(parseFloat(i.value)||0.02)-0.01).toFixed(2);};
 $("mt5-reset").onclick=()=>{
- if(!confirm("Clear your practice trades? Open and closed practice trades will be removed. Desk figures are unaffected."))return;
  acct={balance:10000,positions:[],history:[],nextId:1};save();renderMine();toast("Practice trades cleared");
 };
 const entryBtn=$("mt5-entry");
@@ -1843,7 +1870,8 @@ function tick(){
  seedFromSnapshot();
  SIM.forEach(x=>{x.prev=x.px;
   const shock=(Math.random()+Math.random()+Math.random()-1.5)/1.5;
-  x.px*=1+shock*x.vol;x.px+=(x.anchor-x.px)*0.002;
+  x.px*=1+shock*x.vol;x.px+=(x.anchor-x.px)*0.02;
+  const lim=x.anchor*0.0015;if(x.px>x.anchor+lim)x.px=x.anchor+lim;if(x.px<x.anchor-lim)x.px=x.anchor-lim;
   x.hist.push(x.px);if(x.hist.length>240)x.hist.shift();});
  checkStops();
  const tab=$("tab-mt5");
@@ -1875,7 +1903,7 @@ function embed(el,src,config){
   const fr=el.querySelector("iframe");tries++;
   if(fr){clearInterval(iv);if(fb)fb.style.display="none";}
   else if(tries>75){clearInterval(iv);
-   if(fb)fb.innerHTML='<span class="run">TradingView feed is blocked or slow on this connection — live headlines cannot load here. Gold · Macro · Trump headlines will appear automatically when the feed connects.</span>';}
+   if(fb)fb.innerHTML='<span class="run">TradingView feed is blocked or slow on this connection — live headlines cannot load here. Gold headlines will appear automatically when the feed connects.</span>';}
  },200);
 }
 let tapeKey="",tlKey="";
@@ -1890,15 +1918,15 @@ function loadTape(force){
    {proName:"FX:USDCAD",title:"USD/CAD"},
    {proName:"BITSTAMP:BTCUSD",title:"BTC/USD"},
    {proName:"BITSTAMP:ETHUSD",title:"ETH/USD"},
-   {proName:"TVC:DXY",title:"US Dollar Index"},
-   {proName:"TVC:US10Y",title:"US 10Y Yield"}],
+   {proName:"OANDA:XAGUSD",title:"Silver"},
+   {proName:"FX:AUDUSD",title:"AUD/USD"}],
   showSymbolLogo:true,isTransparent:false,displayMode:"adaptive",
   colorTheme:key,locale:"en"});
 }
 function loadTimeline(force){
  const key=theme();if(!force&&key===tlKey)return;tlKey=key;
  embed($("news-timeline-home"),"https://s3.tradingview.com/external-embedding/embed-widget-timeline.js",{
-  feedMode:"market",market:"forex",isTransparent:false,displayMode:"regular",
+  feedMode:"symbol",symbol:"OANDA:XAUUSD",isTransparent:false,displayMode:"regular",
   width:"100%",height:"100%",colorTheme:key,locale:"en"});
 }
 /* immediate load — news must be visible on first screen, no idle/tab delay */
@@ -1908,7 +1936,7 @@ if(jump)jump.addEventListener("click",e=>{e.preventDefault();
  const b=document.querySelector('#tabs button[data-tab="overview"]');if(b)b.click();
  setTimeout(()=>{const m=$("market-news");if(m)m.scrollIntoView({behavior:"smooth",block:"start"});},80);});
 const tb=$("theme-btn");
-if(tb)tb.addEventListener("click",()=>setTimeout(()=>{loadTape(true);loadTimeline(true);},350));
+if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{loadTape(true);loadTimeline(true);window.scrollTo(0,y);},350);});
 })();
 </script>
 </body>
