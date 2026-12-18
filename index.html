@@ -12,11 +12,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.28-public">
+<meta name="page-build" content="2026-12-18.29-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.28-public
+   Aurum Sentinel — redesign build 2026-12-18.29-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -552,6 +552,24 @@ header h1{font-size:clamp(34px,4vw,54px)}
  footer{margin-top:20px;padding-top:14px;font-size:11.5px;line-height:1.6}
  body>.wrap>.note:last-child{margin:6px 0 calc(10px + env(safe-area-inset-bottom))}
 }
+
+/* ===== VERSION HISTORY FONTS .29 ===== */
+#changelog{overflow:visible;max-width:100%}
+#changelog table{min-width:0;width:100%;table-layout:fixed;
+ font-family:var(--sans);font-size:14px;line-height:1.55;letter-spacing:normal}
+#changelog th{font-size:10px;letter-spacing:.14em;padding:11px 14px}
+#changelog td{padding:12px 14px;white-space:normal;vertical-align:top;
+ font-family:var(--sans);font-size:14px;line-height:1.55;overflow-wrap:break-word}
+#changelog th:nth-child(1),#changelog td:nth-child(1){width:110px;white-space:nowrap}
+#changelog th:nth-child(2),#changelog td:nth-child(2){width:130px;white-space:nowrap;color:var(--muted)}
+#changelog td:nth-child(3){color:var(--ink)}
+@media(max-width:700px){
+ #changelog table{font-size:13.5px;line-height:1.55}
+ #changelog th{font-size:9px;letter-spacing:.1em;padding:9px 10px}
+ #changelog td{padding:10px;font-size:13.5px;line-height:1.55;white-space:normal}
+ #changelog th:nth-child(1),#changelog td:nth-child(1){width:64px}
+ #changelog th:nth-child(2),#changelog td:nth-child(2){width:78px;white-space:normal;font-size:12px}
+}
 </style>
 </head>
 <body><aside class="sidebar" aria-label="Primary">
@@ -664,7 +682,7 @@ header h1{font-size:clamp(34px,4vw,54px)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.28-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.29-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
