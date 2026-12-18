@@ -24,11 +24,11 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-18.44-public">
+<meta name="page-build" content="2026-12-18.45-public">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 /* ============================================================
-   Aurum Sentinel — redesign build 2026-12-18.44-public
+   Aurum Sentinel — redesign build 2026-12-18.45-public
    Institutional ledger x trading terminal. Forest / cream / coral.
    ============================================================ */
 :root{
@@ -1083,6 +1083,11 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <section class="tab" id="tab-method">
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
+
+<div class="panel" id="validation-metrics"><h3>Strategy validation (v5.3 plan)</h3>
+<div class="note" style="font-size:13.5px;line-height:1.65">
+<p>Validation edition — no feature churn. Exact figures, 24 closed trades (small sample; evaluation frozen until 200 trades or 3 months): expectancy <b>-0.18R/trade</b>, net profit factor <b>0.83</b>, average MFE <b>+$62.66</b>, average MAE <b>-$40.05</b>, average giveback (MFE minus gross) <b>$62.23</b> — exit giveback is the dominant leak. Stressed costs (double spreads + 5x gold slippage + swap estimate) would take net from -$83.01 to about -$190. AI ablation runs via a shadow log of vetoed setups (log-only). Trade CSV: use Export filtered CSV in Trade history.</p>
+</div></div>
 <div class="panel" id="methodology-risk"><h3>Methodology &amp; risk</h3>
 <div class="note" style="font-size:13.5px;line-height:1.65">
 <p><b>Instruments &amp; timeframe.</b> XAU/USD, EUR/USD, GBP/USD, USD/JPY and USD/CAD on closed hourly (H1) bars, entries in the London/New York session window, exits monitored around the clock, positions force-closed before the weekend.</p>
@@ -1106,7 +1111,7 @@ html[data-theme="dark"] .mt5-nav-inner{box-shadow:0 4px 18px rgba(0,0,0,.55)}
 <h3 id="trade-title">Trade detail</h3><div class="note" id="trade-sub"></div><div class="trade-grid" id="trade-grid"></div>
 <div class="modal-actions"><span><button type="button" class="tool-btn" id="trade-prev">← Prev</button> <button type="button" class="tool-btn" id="trade-next">Next →</button></span>
 <span><button type="button" class="tool-btn" id="trade-copy">Copy trade</button> <button type="button" class="tool-btn" id="trade-close">Close (Esc)</button></span></div>
-</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.44-public · All times Saudi Time</div>
+</div></div><div class="chart-tip" id="chart-tip" role="status"></div><div class="toast" id="toast" aria-live="polite"></div><footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-18.45-public · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -1346,7 +1351,16 @@ renderSessions();setInterval(renderSessions,60000);
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll("#tabs button").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-selected","false");});b.setAttribute("aria-selected","true");
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");$("tab-"+b.dataset.tab).classList.add("active");if(b.dataset.tab==="charts")requestAnimationFrame(()=>drawMarket(lastData));
+  b.classList.add("active");const sec=$("tab-"+b.dataset.tab);sec.classList.add("active");
+  if(b.dataset.tab==="charts")requestAnimationFrame(()=>drawMarket(lastData));
+  /* auto-scroll to the section (mobile + desktop), header offset */
+  requestAnimationFrame(()=>{
+    const hdr=document.querySelector("header,.topbar");
+    const off=(hdr&&getComputedStyle(hdr).position==="fixed")?hdr.offsetHeight+8:8;
+    const y=sec.getBoundingClientRect().top+window.scrollY-off;
+    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+    const h=sec.querySelector("h2,h3");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
+  });
 }));
 const SB_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/get_trackrecord_public";
 const SB_REFRESH_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/request_refresh_public";
