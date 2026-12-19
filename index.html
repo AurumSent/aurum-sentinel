@@ -1340,6 +1340,104 @@ tbody tr{transition:background .18s ease}
  .hero-equity{animation:none}
  .reveal{opacity:1;transform:none}
  .panel,.kpi,.hero-tile,.chart-card,.fx-card,.sidebar .tabs button,.refresh-btn{transition:none}}
+/* aesthetic-taste-layer */
+/* ===== Aesthetic taste layer: variance7 motion5 density6 ===== */
+:root{--ink:#16261D;--muted:#43564A;--faint:#66766A;--rule:#C4BBA0;
+ --hair:rgba(11,61,46,.14);--gold-deep:#9A6E1F}
+html[data-theme="dark"]{--ink:#EDE5D2;--muted:#B9C4B4;--faint:#8FA093}
+/* Type scale: serif display, tight tracking, tabular figures */
+body{font-size:15.5px;line-height:1.55;text-rendering:optimizeLegibility;
+ -webkit-font-smoothing:antialiased}
+header h1{font-family:var(--serif);font-weight:600;letter-spacing:-.028em;line-height:1.02}
+.tab h2{font-family:var(--serif);font-weight:600;letter-spacing:-.024em;line-height:1.08}
+.hero-equity{font-family:var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi .v,.hero-tile .v,td,th{font-variant-numeric:tabular-nums}
+.eyebrow,.hero-label,.kpi .l,.panel h3{letter-spacing:.14em;text-transform:uppercase;
+ font-size:11px;font-weight:650}
+p,li{max-width:72ch}
+/* De-glass content: solid surfaces, hairline borders, quiet shadow.
+   Blur stays only on chrome (header wrap, sidebar, fab, theme pill). */
+.panel,.kpi,.hero-tile,.chart-card,.fx-card{
+ background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;
+ border:1px solid var(--hair);border-radius:14px;
+ box-shadow:0 1px 2px rgba(22,38,29,.05),0 10px 28px -18px rgba(22,38,29,.28)}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .kpi,html[data-theme="dark"] .hero-tile,
+html[data-theme="dark"] .chart-card,html[data-theme="dark"] .fx-card{
+ box-shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -18px rgba(0,0,0,.65)}
+.panel::after,.kpi::after,.hero-tile::after,.chart-card::after,.fx-card::after{
+ background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(217,164,65,.09),transparent 65%)}
+@media(hover:hover) and (pointer:fine){
+ .panel:hover,.kpi:hover,.hero-tile:hover,.chart-card:hover,.fx-card:hover{
+  transform:translateY(-2px);border-color:rgba(154,110,31,.45);
+  box-shadow:0 18px 38px -20px rgba(22,38,29,.4)}}
+/* Variance 7: asymmetric hero + offset tiles, no equal-card rows */
+@media(min-width:981px){
+ .hero{grid-template-columns:1.95fr .82fr .82fr;gap:18px;align-items:stretch}
+ .hero-tile:nth-child(3){transform:translateY(14px)}
+ .hero-tile:nth-child(4){transform:translateY(14px)}
+ .tab h2{max-width:22ch}
+ .tab h2::after{width:56px;height:2px;background:var(--gold-deep)}}
+/* Density 6: breathing room without bloat */
+.panel{padding:22px}
+.kpis{gap:14px}
+tbody td{padding-top:9px;padding-bottom:9px}
+thead th{letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+/* Motion 5: slower, calmer */
+.hero-equity{animation-duration:11s}
+.reveal{transform:translateY(10px)}
+.reveal.in{transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1)}
+.sidebar .tabs button:hover{transform:translateX(2px)}
+/* Colour discipline: gold as accent only */
+a{color:var(--gold-deep);text-underline-offset:3px}
+html[data-theme="dark"] a{color:#E3B95E}
+::selection{background:rgba(217,164,65,.35)}
+:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;border-radius:4px}
+@media(max-width:700px){
+ body{font-size:15px}
+ .panel{padding:16px;border-radius:12px}
+ .kpis{gap:10px}
+ .hero-tile:nth-child(3),.hero-tile:nth-child(4){transform:none}
+ .tab h2{letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){
+ .hero-equity{animation:none}.reveal{opacity:1;transform:none}}
+/* hybrid-67 */
+/* ===== Hybrid: Aurora hero (C) over editorial body (A) ===== */
+/* Hero becomes a dark aurora stage in both themes */
+.hero{position:relative;border-radius:24px;padding:26px;overflow:hidden;
+ background:
+  radial-gradient(640px 320px at 12% -10%,rgba(29,122,85,.85),transparent 60%),
+  radial-gradient(520px 300px at 92% 0%,rgba(217,164,65,.38),transparent 60%),
+  linear-gradient(150deg,#07271c,#0b3d2e 55%,#061a12);
+ border:1px solid rgba(217,164,65,.35);
+ box-shadow:0 30px 60px -30px rgba(6,26,18,.65)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(420px 200px at 70% 110%,rgba(240,198,109,.16),transparent 65%)}
+.hero-main,.hero-tile{position:relative;z-index:1}
+.hero-main{background:transparent;border:0;box-shadow:none;color:#f7f1e3;padding:6px 4px}
+.hero-label{display:inline-block;padding:6px 12px;border-radius:999px;
+ background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+ color:#f0c66d;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.hero-equity{color:#fffdf6;font-size:clamp(44px,6vw,72px);line-height:1.02;margin:14px 0 8px}
+.hero-sub{color:#d8e6dc;max-width:52ch;line-height:1.55}
+.hero-tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ border-radius:18px;color:#f7f1e3;box-shadow:0 18px 36px -22px rgba(0,0,0,.7)}
+.hero-tile .l{color:#f0c66d;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.hero-tile .v{color:#fffdf6;font-variant-numeric:tabular-nums}
+.hero-tile .s{color:#c9d8cd}
+.hero-tile::after{display:none}
+@media(hover:hover) and (pointer:fine){
+ .hero-tile:hover{transform:translateY(-3px);border-color:rgba(240,198,109,.55);
+  box-shadow:0 24px 42px -22px rgba(0,0,0,.75)}}
+/* Editorial body (A): ivory paper feel, serif heads, gold hairlines, solid cards */
+.tab h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+.panel,.kpi,.chart-card,.fx-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+.panel h3{border-bottom:1px solid rgba(154,110,31,.35);padding-bottom:8px}
+@media(max-width:700px){
+ .hero{padding:18px;border-radius:18px}
+ .hero-equity{font-size:clamp(36px,11vw,48px)}
+ .hero-tile{border-radius:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+@media(prefers-reduced-motion:reduce){.hero-tile:hover{transform:none}}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA version v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation continues until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
