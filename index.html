@@ -1448,6 +1448,20 @@ html[data-theme="dark"] .neg{color:#FF6B5E!important}
 .hero-tile .v.pos,.hero-equity.pos{color:#3DDC84!important}
 .hero-tile .v.neg,.hero-equity.neg{color:#FF7A6B!important}
 .kpi .v.pos,.kpi .v.neg{font-weight:800}
+
+/* pnl colours forced */
+.zero{color:#8A5A12!important}
+html[data-theme="dark"] .zero{color:#F0C66D!important}
+.hero-tile .v.zero,.hero-equity.zero{color:#F0C66D!important;-webkit-text-fill-color:#F0C66D!important}
+.hero-equity.pos,.hero-equity.neg,.hero-equity.zero{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important}
+.hero-equity.pos{-webkit-text-fill-color:#3DDC84!important}
+.hero-equity.neg{-webkit-text-fill-color:#FF7A6B!important}
+.kpi .v.zero{font-weight:800}
+.mt5-float-top .amt.pos{color:var(--mt-green)!important}
+.mt5-float-top .amt.zero{color:#B07D1E!important}
+.mt5-acct-lines .v.pos{color:#0E7A3E!important}
+.mt5-acct-lines .v.neg{color:#C0392B!important}
+.mt5-acct-lines .v.zero{color:#8A5A12!important}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA version v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation continues until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
@@ -1669,7 +1683,7 @@ html[data-theme="dark"] .neg{color:#FF6B5E!important}
 function $(id){return document.getElementById(id)}
 function money(n,dec){if(n===null||n===undefined)return "—";const d=(dec===undefined)?2:dec;return (n<0?"−$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function signed(n,dec){if(n===null||n===undefined)return "—";const d=(dec===undefined)?2:dec;return (n<0?"−$":"+$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
-function cls(n){return n>0?"pos":(n<0?"neg":"")}
+function cls(n){return n>0?"pos":(n<0?"neg":"zero")}
 function price(sym,n){if(n===null||n===undefined)return "—";const d=sym==="XAUUSD"?2:(String(sym).endsWith("JPY")?3:5);return Number(n).toFixed(d)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function saudiFromUtc(t){if(String(t).includes("Saudi"))return t;const d=new Date(String(t).replace(" UTC","Z").replace(" ","T"));return isNaN(d)?t:saudiLabel(d)}
@@ -2177,15 +2191,15 @@ document.addEventListener("keydown",e=>{
  const prevRender=render;
  render=function(d){prevRender(d);try{
   const k=d.kpis,lv=d.live,eq=lv?lv.equity:k.equity,fl=lv?lv.floating:k.floating;
-  $("hero-equity").textContent=money(eq);$("hero-equity").className="hero-equity "+cls(eq-10000);
-  $("hero-net").textContent=signed(eq-10000);$("hero-net").className="v "+cls(eq-10000);
+  $("hero-equity").textContent=money(eq);$("hero-equity").className="hero-equity "+cls(eq-10000);var hc=eq>10000?"#3DDC84":eq<10000?"#FF7A6B":"#F0C66D";$("hero-equity").style.setProperty("color",hc,"important");$("hero-equity").style.setProperty("-webkit-text-fill-color",hc,"important");$("hero-equity").style.setProperty("background","none","important");
+  $("hero-net").textContent=signed(eq-10000);$("hero-net").className="v "+cls(eq-10000);$("hero-net").style.setProperty("color",hc,"important");
   $("hero-net-sub").textContent=((eq-10000)/100).toFixed(2)+"% vs $10,000 start";
   $("hero-win").textContent=k.win_rate.toFixed(1)+"%";
   $("hero-win-sub").textContent=k.wins+"W / "+k.losses+"L (gross) · "+k.trades+" closed";
   $("hero-open").textContent=d.open.length;
   $("hero-open-sub").textContent=d.open.map(o=>o.symbol+" "+o.direction).join(" · ")||"flat — waiting for setup";
-  $("hero-float").textContent=signed(fl);$("hero-float").className="v "+cls(fl);
-  $("hero-sub").textContent="Balance "+money(k.balance)+" · sample: "+k.trades+" closed trades, elapsed since "+d.meta.started+" · program ends 5 Jun 2027 · "+"guard-checked hourly desk. Demo simulation, no real funds.";
+  $("hero-float").textContent=signed(fl);$("hero-float").className="v "+cls(fl);$("hero-float").style.setProperty("color",fl>0?"#3DDC84":fl<0?"#FF7A6B":"#F0C66D","important");
+  $("hero-sub").innerHTML="Balance <b class=\""+cls(k.balance-10000)+"\">"+money(k.balance)+"</b>"+" · sample: "+k.trades+" closed trades, elapsed since "+d.meta.started+" · program ends 5 Jun 2027 · "+"guard-checked hourly desk. Demo simulation, no real funds.";
  }catch(e){}};
  if(lastData)render(lastData);
 })();
@@ -2278,14 +2292,14 @@ function drawChart(){
 function acctLines(balance,equity,margin,free){
  const lvl=margin>0?mtMoney(equity/margin*100):"—";
  return '<div class="mt5-acct-lines">'+
- '<div class="row"><span class="l">Balance:</span><span class="v '+(balance>10000?'pos':balance<10000?'neg':'')+'">'+mtMoney(balance)+'</span></div>'+
- '<div class="row"><span class="l">Equity:</span><span class="v '+(equity>10000?'pos':equity<10000?'neg':'')+'">'+mtMoney(equity)+'</span></div>'+
+ '<div class="row"><span class="l">Balance:</span><span class="v '+(balance>10000?'pos':balance<10000?'neg':'zero')+'">'+mtMoney(balance)+'</span></div>'+
+ '<div class="row"><span class="l">Equity:</span><span class="v '+(equity>10000?'pos':equity<10000?'neg':'zero')+'">'+mtMoney(equity)+'</span></div>'+
  '<div class="row"><span class="l">Margin:</span><span class="v">'+mtMoney(margin)+'</span></div>'+
  '<div class="row"><span class="l">Free Margin:</span><span class="v">'+mtMoney(free)+'</span></div>'+
  '<div class="row"><span class="l">Margin Level (%):</span><span class="v">'+lvl+'</span></div></div>';
 }
 function sumHtml(t){
- return '<div class="mt5-float-top"><span class="amt'+(t.floating<0?" neg":"")+'">'+
+ return '<div class="mt5-float-top"><span class="amt '+cls(t.floating)+'">'+
   mtMoney(t.floating)+' USD</span></div>'+acctLines(t.balance,t.equity,t.margin,t.free);
 }
 function renderMine(){
@@ -2337,7 +2351,7 @@ function renderDesk(){
   const px=o.live_price!==undefined?o.live_price:o.mark;
   let n=o.lot*x.contract*px;if(x.conv)n/=px;return a2+n/100;},0)*100)/100;
  if(da){
-  da.innerHTML='<div class="mt5-float-top"><span class="amt'+(fl<0?" neg":"")+'">'+
+  da.innerHTML='<div class="mt5-float-top"><span class="amt '+cls(fl)+'">'+
    mtMoney(fl)+' USD</span>'+
    '<button type="button" class="plus" id="mt5-plus" aria-label="New demo trade">+</button></div>'+
    acctLines(bal,eq,mg,Math.round((eq-mg)*100)/100)+
