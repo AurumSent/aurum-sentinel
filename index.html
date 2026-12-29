@@ -1462,6 +1462,34 @@ html[data-theme="dark"] .zero{color:#F0C66D!important}
 .mt5-acct-lines .v.pos{color:#0E7A3E!important}
 .mt5-acct-lines .v.neg{color:#C0392B!important}
 .mt5-acct-lines .v.zero{color:#8A5A12!important}
+
+/* ui9-70 */
+:root{--ease-spring:cubic-bezier(.34,1.45,.64,1);--ease-out:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.22,.9,.28,1)}
+.tabs{backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 14px 34px -18px rgba(0,0,0,.55)}
+.tabs button{transition:transform .35s var(--ease-spring),background .25s var(--ease-soft),color .2s}
+.tabs button:active{transform:scale(.94)}
+button,.tool-btn,.action-btn,.refresh-btn,.theme-btn,.gate-go,.mt5-entry{transition:transform .3s var(--ease-spring),box-shadow .25s var(--ease-soft),border-color .2s,background .2s}
+button:active,.mt5-entry:active{transform:scale(.97)}
+.theme-btn #theme-icon{display:inline-block;transition:transform .5s var(--ease-spring)}
+.theme-btn:active #theme-icon{transform:rotate(40deg) scale(1.15)}
+.hero-tile,.kpi,.panel{transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.hero-tile:hover,.kpi:hover{transform:translateY(-3px)}}
+.hero-main{position:relative;overflow:hidden}
+.hero-main::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 42%,rgba(240,201,120,.13) 50%,transparent 58%);
+ transform:translateX(-120%);animation:ui9-sheen 7s var(--ease-soft) 1.2s 1}
+@keyframes ui9-sheen{to{transform:translateX(120%)}}
+.nb-name .ui9-ch{display:inline-block;animation:ui9-rise .7s var(--ease-spring) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes ui9-rise{from{opacity:0;transform:translateY(.45em) rotate(2deg)}to{opacity:1;transform:none}}
+.ui9-num{display:inline-flex;font-variant-numeric:tabular-nums}
+.ui9-d{display:inline-block;overflow:hidden;height:1em;line-height:1}
+.ui9-d>span{display:block;animation:ui9-roll .65s var(--ease-out) both;animation-delay:calc(var(--i)*28ms)}
+@keyframes ui9-roll{from{transform:translateY(var(--from,.9em));opacity:.15}to{transform:none;opacity:1}}
+:focus-visible{outline:2px solid #D9A441;outline-offset:2px}
+::selection{background:rgba(217,164,65,.35)}
+@media(prefers-reduced-motion:reduce){.hero-main::after,.nb-name .ui9-ch,.ui9-d>span{animation:none}
+ .tabs button,button,.hero-tile,.kpi,.panel{transition:none}}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA version v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation continues until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
@@ -2850,6 +2878,33 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
   {rootMargin:"0px 0px -6% 0px",threshold:.04});
  els.forEach(function(el){io.observe(el);});
  setTimeout(function(){els.forEach(function(el){el.classList.add("in");});},4000);
+})();
+</script>
+
+<script>/* ui9-70 native patterns; no third-party code */
+(function(){var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ /* React Bits-style one-shot title reveal */
+ var nb=document.querySelector(".nb-name");
+ if(nb&&!RM){var walk=function(n){[].slice.call(n.childNodes).forEach(function(c){
+   if(c.nodeType===3){var f=document.createDocumentFragment(),i=0;
+     c.textContent.split("").forEach(function(ch){if(ch===" "){f.appendChild(document.createTextNode(" "));return;}
+       var s=document.createElement("span");s.className="ui9-ch";s.style.setProperty("--i",i++);s.textContent=ch;f.appendChild(s);});
+     n.replaceChild(f,c);}else if(c.nodeType===1)walk(c);});};walk(nb);}
+ /* NumberFlow-style rolling digits on headline numbers */
+ if(RM||!window.MutationObserver)return;
+ ["hero-equity","hero-net","hero-win","hero-open","hero-float"].forEach(function(id){
+  var el=document.getElementById(id);if(!el)return;var prev=null,busy=false;
+  new MutationObserver(function(){if(busy)return;var t=el.textContent.trim();
+   if(!/^[-+$0-9][0-9,.%$R ]*$/.test(t)){prev=null;return;}
+   var v=parseFloat(t.replace(/[^0-9.\-]/g,"")),dir=(prev===null||isNaN(v)||v>=prev)?".9em":"-.9em";
+   if(prev!==null&&v!==prev){busy=true;el.setAttribute("aria-label",t);
+     var wrap=document.createElement("span");wrap.className="ui9-num";wrap.setAttribute("aria-hidden","true");var i=0;
+     t.split("").forEach(function(ch){var d=document.createElement("span");d.className="ui9-d";
+       d.style.setProperty("--i",i++);d.style.setProperty("--from",dir);
+       var s=document.createElement("span");s.textContent=ch;d.appendChild(s);wrap.appendChild(d);});
+     el.textContent="";el.appendChild(wrap);
+     setTimeout(function(){el.textContent=t;busy=false;},950);}
+   prev=v;}).observe(el,{childList:true,characterData:true,subtree:true});});
 })();
 </script>
 </body>
