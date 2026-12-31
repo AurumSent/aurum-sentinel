@@ -1707,6 +1707,36 @@ a{color:var(--coral-ink)}html[data-theme="dark"] a{color:#E4C766}
 @media(max-width:980px){.hero{grid-template-columns:1fr 1fr}.hero-main{grid-column:span 2}
  .sidebar{border-right:0;border-top:3px solid #C9A227}
  .sidebar .tabs button{text-align:center}}
+
+/* ---- audit fixes: navy not green, one PnL palette, no ticker/nav overlap ---- */
+.sidebar .tabs{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.side-orb{background:radial-gradient(circle at 32% 28%,#FFF3D6,#C9A227 42%,#0B1220 78%)!important}
+.mt5-phone{--mt-bg:#0B1220!important;--mt-ink:#F4EFE0!important;--mt-mut:#A9B4CC!important;
+ --mt-line:#2A3A5C!important;--mt-grey:#16263F!important;border-color:#C9A227!important}
+.mt5-status,.mt5-head,.mt5-body{background:#0B1220!important;color:#F4EFE0!important}
+.mt5-nav-inner{background:#0B1220!important;border-color:#2A3A5C!important}
+.mt5-nav button.active{background:#C9A227!important;color:#0B1220!important}
+.mt5-bs .buy{background:linear-gradient(140deg,#1B4F9C,#123A75)!important}
+.mt5-bs .sell{background:linear-gradient(140deg,#C0392B,#8E2418)!important}
+.news-bar{position:relative;z-index:10;margin-left:calc(var(--side) + 34px);margin-right:34px;
+ padding:14px 18px 16px!important}
+.news-bar .box{height:56px;border-radius:2px!important;border:1px solid #0B1220!important;overflow:hidden}
+.news-bar .lbl{flex-wrap:wrap;line-height:1.6}
+.tabs{top:10px;z-index:30}
+.pos,.amt.pos,.mt5-pl.pos,.v.pos,td.num.pos,b.pos{color:#0B7A3E!important;-webkit-text-fill-color:#0B7A3E!important}
+.neg,.amt.neg,.mt5-pl.neg,.v.neg,td.num.neg,b.neg{color:#C0392B!important;-webkit-text-fill-color:#C0392B!important}
+.zero,.amt.zero,.v.zero,td.num.zero,b.zero{color:#8A6D14!important;-webkit-text-fill-color:#8A6D14!important}
+html[data-theme="dark"] .pos,.hero-main .pos,.hero-tile .pos,.kpi:first-child .pos,
+.mt5-phone .pos,.mt5-pl{color:#2FD67B!important;-webkit-text-fill-color:#2FD67B!important}
+html[data-theme="dark"] .neg,.hero-main .neg,.hero-tile .neg,.kpi:first-child .neg,
+.mt5-phone .neg,.mt5-pl.neg{color:#FF7A6B!important;-webkit-text-fill-color:#FF7A6B!important}
+html[data-theme="dark"] .zero,.hero-main .zero,.hero-tile .zero,.kpi:first-child .zero,
+.mt5-phone .zero{color:#E4C766!important;-webkit-text-fill-color:#E4C766!important}
+.mt5-acct-lines .v.pos{color:#2FD67B!important}.mt5-acct-lines .v.neg{color:#FF7A6B!important}
+.mt5-acct-lines .v.zero{color:#E4C766!important}
+@media(max-width:980px){.news-bar{margin:12px 12px 0;padding:12px 14px 14px!important}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+
 @media(max-width:700px){header{padding:20px 16px 22px}header h1{font-size:44px}
  .nb-name{font-size:22px}.ms72-mast{flex-direction:column;gap:4px;margin-top:20px}
  .ms72-mast-r{text-align:left}.hero{grid-template-columns:1fr 1fr}
@@ -1717,7 +1747,7 @@ a{color:var(--coral-ink)}html[data-theme="dark"] a{color:#E4C766}
  .tabs button{min-height:44px}.tab h2,h2{font-size:30px}}
 </style>
 </head>
-<body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA version v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation continues until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
+<body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Thu 31 Dec 2026 · 15:39 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,816.64</li><li>Equity: $9,816.64 (floating $0.00, desk flat)</li><li>Sample: 46 closed trades (17W / 29L gross; 15W / 31L net), gross win rate 37.0%</li><li>Net profit factor: 0.82 · net P/L -$183.36 (-1.83% vs $10,000 start)</li><li>Frequency: about 13 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 31 Dec 2026 · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 6.31%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA version v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation continues until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
 <button type="button" class="side-brand" data-go-home aria-label="Home — back to Overview"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L52 11 V30 C52 44 43.5 54.5 32 60 C20.5 54.5 12 44 12 30 V11 Z" fill="#0B1220" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 9.2 L47.3 14.6 V30 C47.3 41 40.8 49.2 32 54.2 C23.2 49.2 16.7 41 16.7 30 V14.6 Z" fill="none" stroke="#F7F1E3" stroke-opacity=".30" stroke-width="1"/><path d="M22.5 43 L32 20.5" fill="none" stroke="#D9A441" stroke-width="3.6" stroke-linecap="round"/><path d="M32 20.5 L41.5 43" fill="none" stroke="#F7F1E3" stroke-width="3.6" stroke-linecap="round"/><path d="M26.8 35.5 H37.2" fill="none" stroke="#D9A441" stroke-width="2.8" stroke-linecap="round"/><path d="M32 11.8 L34.3 14.6 L32 17.4 L29.7 14.6 Z" fill="#F0C978"/></svg><span class="brand-word"><span class="bw-a">Aurum</span> <span class="bw-s">Sentinel</span></span><span class="brand-name">Track<br>Record</span><span class="brand-tag">Evidence-led demo desk</span></button>
 <div id="side-nav-slot"></div>
 <div class="side-foot">Demo simulation<br>No real funds<br>Evidence over hype</div>
@@ -3132,5 +3162,16 @@ if(tb)tb.addEventListener("click",()=>{const y=window.scrollY;setTimeout(()=>{if
    prev=v;}).observe(el,{childList:true,characterData:true,subtree:true});});
 })();
 </script>
-</body>
+<script>/* ms72 freshness age: never let a stale snapshot look live */
+(function(){var el=document.getElementById("updated-text");if(!el)return;
+ function tick(){var m=el.textContent.match(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})[^0-9]*(\d{1,2}):(\d{2})/);
+  if(!m)return;var mo="JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[2])/3;
+  var t=Date.UTC(+m[3],mo,+m[1],+m[4]-3,+m[5]);var age=Math.round((Date.now()-t)/60000);
+  var base=el.textContent.replace(/ · (updated )?(just now|\d+ min ago|\d+h \d+m ago|stale[^·]*)$/,"");
+  var lbl=age<2?"just now":age<90?age+" min ago":Math.floor(age/60)+"h "+(age%60)+"m ago";
+  el.textContent=base+" · "+lbl+(age>180?" · stale — tap Refresh":"");}
+ new MutationObserver(function(){if(!/min ago|just now|stale/.test(el.textContent))tick();})
+  .observe(el,{childList:true,characterData:true,subtree:true});
+ setInterval(tick,60000);})();
+</script></body>
 </html>
