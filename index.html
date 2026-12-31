@@ -6,7 +6,7 @@
 <title>Aurum Sentinel — Track Record</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://s3.tradingview.com; style-src 'unsafe-inline'; connect-src https://zvtuokfidksyyeazyvwl.supabase.co; frame-src https://www.tradingview.com https://s.tradingview.com; img-src data: https://www.tradingview.com; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Aurum Sentinel — live paper-trading track record of an AI Expert Advisor built in the open. Demo simulation, no real funds.">
-<meta name="theme-color" content="#0B3D2E">
+<meta name="theme-color" content="#0B1220">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%230B3D2E%22%2F%3E%3Cpath%20d%3D%22M32%204%20L52%2011%20V30%20C52%2044%2043.5%2054.5%2032%2060%20C20.5%2054.5%2012%2044%2012%2030%20V11%20Z%22%20fill%3D%22%23082E22%22%20stroke%3D%22%23D9A441%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%209.2%20L47.3%2014.6%20V30%20C47.3%2041%2040.8%2049.2%2032%2054.2%20C23.2%2049.2%2016.7%2041%2016.7%2030%20V14.6%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23F7F1E3%22%20stroke-opacity%3D%22.30%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M22.5%2043%20L32%2020.5%22%20fill%3D%22none%22%20stroke%3D%22%23D9A441%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2020.5%20L41.5%2043%22%20fill%3D%22none%22%20stroke%3D%22%23F7F1E3%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M26.8%2035.5%20H37.2%22%20fill%3D%22none%22%20stroke%3D%22%23D9A441%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2011.8%20L34.3%2014.6%20L32%2017.4%20L29.7%2014.6%20Z%22%20fill%3D%22%23F0C978%22%2F%3E%3C%2Fsvg%3E">
 <link rel="canonical" href="https://aurumsent.github.io/aurum-sentinel/">
 <meta property="og:type" content="website">
@@ -1490,6 +1490,45 @@ button:active,.mt5-entry:active{transform:scale(.97)}
 ::selection{background:rgba(217,164,65,.35)}
 @media(prefers-reduced-motion:reduce){.hero-main::after,.nb-name .ui9-ch,.ui9-d>span{animation:none}
  .tabs button,button,.hero-tile,.kpi,.panel{transition:none}}
+</style>
+
+<style>/* ms71 Market Sentinel theme */
+:root{--paper:#F4F1E8;--paper-2:#E9E4D4;--surface:#FFFDF7;--surface-2:#F1ECDD;
+--ink:#101A2E;--muted:#43506B;--faint:#6B7690;--forest:#0B1220;--forest-2:#131E36;
+--forest-3:#0B1220;--coral:#C9A227;--coral-soft:#E4C766;--coral-ink:#8A6D14;
+--rule:#CFC6A8;--rule-soft:#E2DCC6;--hair:rgba(11,18,32,.16);--pos:#0E7A3E;--neg:#C0392B;
+--chart-grid:#DDD6BE;--chart-axis:#43506B;--chart-start:#C9A227;--chart-balance:#8A94AC;
+--chart-equity:#0B1220;--chart-fill:#C9A227;
+--shadow:0 1px 2px rgba(11,18,32,.07),0 14px 34px -14px rgba(11,18,32,.28);
+--shadow-lift:0 2px 4px rgba(11,18,32,.08),0 24px 48px -18px rgba(11,18,32,.38)}
+html[data-theme="dark"]{--paper:#0B1220;--paper-2:#070D18;--surface:#121C30;--surface-2:#0E1728;
+--ink:#F2EFE6;--muted:#B9C0D4;--faint:#8B96B2;--rule:#2A3A5C;--rule-soft:#1E2C48;
+--hair:rgba(242,239,230,.14);--pos:#3DDC84;--neg:#FF7A6B;--coral-ink:#E4C766;
+--chart-grid:#1E2C48;--chart-axis:#B9C0D4;--chart-balance:#8B96B2;--chart-equity:#F2EFE6;
+--shadow:0 1px 2px rgba(0,0,0,.35),0 16px 36px -14px rgba(0,0,0,.7);
+--shadow-lift:0 2px 4px rgba(0,0,0,.4),0 26px 52px -18px rgba(0,0,0,.8)}
+body{background:linear-gradient(180deg,var(--paper),var(--paper-2))}
+.sidebar,.topbar,header{background:linear-gradient(160deg,#0B1220,#16233F)!important;color:#F2EFE6}
+.sidebar a,.topbar a,header a{color:#E9E4D4}
+.hero-main,.hero-tile{background:linear-gradient(145deg,#0B1220 55%,#1B2B4D)!important;color:#F2EFE6;
+border:1px solid rgba(201,162,39,.45);box-shadow:var(--shadow-lift)}
+.hero-main .l,.hero-tile .l{color:#C9BFA0}
+.panel,.kpi,.chart-card,.fx-card,.mt5-card{border:1px solid var(--rule-soft);border-radius:14px;box-shadow:var(--shadow)}
+.tabs{background:rgba(11,18,32,.92)!important;border:1px solid rgba(201,162,39,.4)}
+.tabs button{color:#D8D2BE}.tabs button.active{background:#C9A227!important;color:#0B1220!important;font-weight:700}
+button,.tool-btn,.action-btn,.refresh-btn{border-radius:10px}
+.refresh-btn,.gate-go{background:#C9A227!important;color:#0B1220!important;font-weight:700;border-color:#C9A227!important}
+a{color:var(--coral-ink)}html[data-theme="dark"] a{color:#E4C766}
+tbody tr:hover td{background:rgba(201,162,39,.10)!important}
+.pos{color:var(--pos)!important;-webkit-text-fill-color:var(--pos)!important}
+.neg{color:var(--neg)!important;-webkit-text-fill-color:var(--neg)!important}
+:focus-visible{outline:2px solid #C9A227;outline-offset:2px}
+::selection{background:rgba(201,162,39,.4)}
+@keyframes ms71-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel,.kpi,.hero-tile{animation:ms71-rise .55s cubic-bezier(.16,1,.3,1) both}
+.kpi:nth-child(2){animation-delay:.05s}.kpi:nth-child(3){animation-delay:.1s}.kpi:nth-child(4){animation-delay:.15s}
+@media(prefers-reduced-motion:reduce){.panel,.kpi,.hero-tile{animation:none}}
+@media(max-width:640px){.panel,.kpi{border-radius:12px}.tabs button{min-height:44px}}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:sans-serif;max-width:720px;margin:auto"><h1>Aurum Sentinel — Track Record</h1><p>Paper-trading demo simulation (not a broker account, no real funds). Static summary as of Fri 18 Dec 2026 · 18:03 Saudi Time; enable JavaScript for live figures.</p><ul><li>Balance: $9,914.46</li><li>Equity: $9,940.61 (floating $+26.15)</li><li>Sample: 24 closed trades (9W / 15L gross), win rate 37.5%</li><li>Net profit factor: 0.83 · expectancy -0.18R/trade · avg net win $+58.30 · avg net loss $-28.89</li><li>Frequency: 15.3 closed trades/week over elapsed sample</li><li>Actual elapsed range: 7 Dec 2026 – 18 Dec 2026 (11 days) · program window ends 5 Jun 2027 · $10,000 start</li><li>Max drawdown: 2.89%</li><li>Instruments: XAUUSD, EURUSD, GBPUSD, USDJPY, USDCAD</li></ul><p>Latest EA version v5.2 (18 Dec 2026); paper desk benchmark entries unchanged. Evaluation continues until 200 closed trades or 3 months. Past demo results do not predict future performance. Not financial advice.</p></div></noscript><aside class="sidebar" aria-label="Primary">
